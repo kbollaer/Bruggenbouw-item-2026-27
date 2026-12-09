@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200">
+  <!-- Voorbeeldfiguur: brug met 2 overspanningen (vooraanzicht). Zones in % in de inhoudsbestanden. -->
+  <rect width="400" height="200" fill="#eaf4fb"/>
+  <!-- grond en ophogingsmassieven -->
+  <rect x="0" y="150" width="400" height="50" fill="#cdb98f"/>
+  <rect x="0" y="60" width="20" height="90" fill="#cdb98f"/>
+  <rect x="380" y="60" width="20" height="90" fill="#cdb98f"/>
+  <!-- onderliggende wegen -->
+  <rect x="60" y="146" width="133" height="4" fill="#5a5a5a"/>
+  <rect x="207" y="146" width="133" height="4" fill="#5a5a5a"/>
+  <!-- funderingen -->
+  <rect x="10" y="150" width="60" height="12" fill="#8a8a8a"/>
+  <rect x="180" y="150" width="40" height="12" fill="#8a8a8a"/>
+  <rect x="330" y="150" width="60" height="12" fill="#8a8a8a"/>
+  <!-- landhoofden -->
+  <rect x="20" y="80" width="40" height="70" fill="#a9a9a9"/>
+  <rect x="340" y="80" width="40" height="70" fill="#a9a9a9"/>
+  <!-- pijler -->
+  <rect x="193" y="80" width="14" height="70" fill="#a9a9a9"/>
+  <!-- oplegtoestellen -->
+  <rect x="44" y="74" width="12" height="6" fill="#333"/>
+  <rect x="194" y="74" width="12" height="6" fill="#333"/>
+  <rect x="344" y="74" width="12" height="6" fill="#333"/>
+  <!-- brugdek en bovenliggende weg -->
+  <rect x="22" y="60" width="356" height="14" fill="#6b7f99"/>
+  <rect x="0" y="56" width="400" height="4" fill="#5a5a5a"/>
+</svg>

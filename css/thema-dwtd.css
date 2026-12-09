@@ -1,0 +1,336 @@
+/* Lay-out in de stijl van Dumb Ways to Die (eigen tekenwerk):
+   vlakke felle kleuren zonder omlijning, effen achtergrond per ronde, dikke witte letters die in beeld poppen,
+   een zwarte aftelbalk bovenaan, figuurtjes met dunne armpjes en beentjes die juichen of geplet worden. */
+:root {
+  --lettertype: "Arial Rounded MT Bold", "Nunito", "Varela Round", "Trebuchet MS", system-ui, sans-serif;
+  --inkt: #1d1d2b;
+  --k0: #29b6f6; --k1: #ff5a52; --k2: #ffb300; --k3: #43c463; --k4: #9b6bff; --k5: #ff7f2a;
+  --rondekleur: var(--k0);
+  --achtergrond-buiten: #12121c;
+  --achtergrond: #ffffff;
+  --vlak: #eef0f6;
+  --tekst: var(--inkt);
+  --tekst-zacht: #5d6077;
+  --rand: #c4c8d6;
+  --primair: var(--inkt);
+  --accent: #ffd23f;
+  --juist: #2fae3c; --juist-licht: rgba(47,174,60,.22);
+  --fout: #e8343a; --fout-licht: rgba(232,52,58,.2);
+  --timer: var(--inkt); --timer-bijna-op: #e8343a; --timer-achtergrond: rgba(255,255,255,.55);
+  --stuk: #ffd23f;
+  --hover: rgba(41,182,246,.18);
+  --radius: 1rem;
+  --schaduw: 0 5px 0 rgba(0,0,0,.18);
+  --tekstschaduw: 0 4px 0 rgba(0,0,0,.22);
+}
+#app[data-kleur="1"] { --rondekleur: var(--k1); } #app[data-kleur="2"] { --rondekleur: var(--k2); }
+#app[data-kleur="3"] { --rondekleur: var(--k3); } #app[data-kleur="4"] { --rondekleur: var(--k4); }
+#app[data-kleur="5"] { --rondekleur: var(--k5); }
+
+body { background: var(--achtergrond-buiten); font-family: var(--lettertype); }
+#app { background: var(--rondekleur); transition: background-color .25s; }
+.scherm { color: #fff; animation: schermIn .28s ease-out backwards; }
+@keyframes schermIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+
+/* Dikke witte letters met een zachte vlakke schaduw */
+.titel, .overgang-instructie, .juist-titel, .feedback-titel, .einde-titel, .eindscore, .instructie, .tussen-score, .plet-titel, .score {
+  color: #fff; text-shadow: var(--tekstschaduw); font-weight: 900; letter-spacing: .01em;
+}
+
+/* ---------- Figuurtjes van de bouwploeg ---------- */
+.fig-vorm { stroke: #fff; stroke-width: 4; paint-order: stroke; stroke-linejoin: round; }
+.fig-mini .fig-vorm { stroke-width: 5; }
+.fig { width: 4.6rem; height: auto; aspect-ratio: 60 / 80; overflow: visible; display: block; }
+.fig .fig-hupje { animation: wip 1.2s ease-in-out infinite; transform-origin: 30px 78px; animation-delay: calc(var(--i, 0) * -.27s); }
+.fig .fig-oog { animation: knipper 4.2s infinite; animation-delay: calc(var(--i, 0) * -1.3s); transform-box: fill-box; transform-origin: center; }
+.fig-blij .fig-arm-r { animation: zwaai 1.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.4s); }
+.fig-juich .fig-hupje { animation: juich .55s cubic-bezier(.3,0,.5,1) infinite alternate; animation-delay: calc(var(--i, 0) * -.15s); }
+.fig-juich .fig-arm { animation: wapper .3s ease-in-out infinite alternate; }
+.fig-bang .fig-hupje { animation: beef .5s ease-in-out infinite; }
+.fig-kapot { filter: saturate(.35) brightness(.92); }
+.fig-kapot .fig-hupje { animation: none; transform: rotate(-8deg) translateY(2px); }
+.fig-kapot .fig-oog { animation: none; }
+.fig-net-kapot .fig-hupje { animation: neer .6s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes wip { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-3px) scaleY(1.03); } }
+@keyframes knipper { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes zwaai { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-35deg); } }
+@keyframes juich { from { transform: translateY(0) scale(1.04, .94); } to { transform: translateY(-14px) scale(.97, 1.04); } }
+@keyframes wapper { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+@keyframes beef { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+@keyframes neer { 0% { transform: translateY(-8px) scale(1.15, .8); } 100% { transform: rotate(-8deg) translateY(2px); } }
+
+/* Levens in de statusbalk: kleine figuurtjes */
+.levens { display: inline-flex; gap: .1rem; align-items: flex-end; }
+.fig-mini { width: 1.75rem; flex: 0 1 1.75rem; min-width: 0; }
+.statusbalk .levens { max-width: calc(50% - 1.9rem); }
+.score { font-size: 1.35rem; }
+
+/* ---------- Startscherm ---------- */
+.scherm-start { background: #29b6f6; position: relative; isolation: isolate; }
+.start-achtergrond { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; z-index: -1; pointer-events: none; }
+#app .scherm > .start-achtergrond { max-width: none; width: auto; margin: 0; }
+.start-achtergrond .decor-brug { position: absolute; inset: 0; width: 100%; height: 100%; }
+.brugtype-label { position: absolute; right: .6rem; bottom: .5rem; color: #fff; font-weight: 900; font-size: .8rem; background: rgba(0,0,0,.25); padding: .15rem .6rem; border-radius: 999px; }
+.levens-keuze { display: flex; align-items: center; justify-content: center; gap: .35rem; flex-wrap: wrap; margin-top: 1.4rem; }
+.levens-label { color: #fff; font-weight: 900; text-transform: uppercase; letter-spacing: .1em; font-size: .9rem; margin-right: .3rem; text-shadow: 0 2px 0 rgba(0,0,0,.2); }
+.levens-optie { width: 2.4rem; height: 2.4rem; border-radius: 50%; border: none; background: rgba(255,255,255,.85); color: var(--inkt); font: inherit; font-weight: 900; font-size: 1.1rem;
+  box-shadow: 0 3px 0 rgba(0,0,0,.2); cursor: pointer; padding: 0; }
+.levens-optie.gekozen { background: var(--accent); transform: scale(1.12); box-shadow: 0 4px 0 #d9a300; }
+.hst-lijst { max-height: 32vh; overflow-y: auto; }
+.titel { font-size: clamp(2.6rem, 12vw, 4.2rem); line-height: 1; margin: 0; transform: rotate(-4deg); display: flex; flex-wrap: wrap; justify-content: center; }
+.titel-letter { display: inline-block; animation: letterWip 1.8s ease-in-out infinite; animation-delay: calc(var(--i) * -.12s); }
+@keyframes letterWip { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(3deg); } }
+.ondertitel { color: #fff; font-weight: 900; font-size: 1.15rem; text-shadow: 0 2px 0 rgba(0,0,0,.2); margin: .2rem 0 0; }
+.ploeg-start { display: flex; justify-content: center; align-items: flex-end; gap: .1rem; margin: .4rem 0 0; }
+.ploeg-start .fig { width: 3.4rem; }
+.info { color: #fff; font-weight: bold; }
+.knop-groot { font-weight: 900; }
+.scherm-start .knop-groot { background: var(--accent); color: var(--inkt); font-size: 2rem; padding: .8rem 3.5rem; border-radius: 999px; border: none;
+  box-shadow: 0 8px 0 #d9a300, 0 12px 18px rgba(0,0,0,.18); animation: klop 1.1s ease-in-out infinite; text-transform: uppercase; letter-spacing: .05em; }
+.scherm-start .knop-groot::before { content: "▶ "; font-size: .8em; }
+.scherm-start .knop-groot:active { transform: translateY(6px); box-shadow: 0 2px 0 #d9a300; }
+@keyframes klop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.hst-keuze { color: var(--inkt); border: none; box-shadow: var(--schaduw); background: #fff; border-radius: 1rem; }
+.decor-brug { display: block; pointer-events: none; overflow: hidden; }
+.decor-auto { animation: rijHeen var(--duur) linear var(--wacht) infinite; }
+.decor-terug .decor-auto { animation-name: rijTerug; }
+.decor-golven { animation: golf 3s ease-in-out infinite alternate; }
+.decor-baken { animation: baken 1s steps(2) infinite; }
+@keyframes rijHeen { from { transform: translate(-70px, var(--dek)); } to { transform: translate(860px, var(--dek)); } }
+@keyframes rijTerug { from { transform: translate(860px, calc(var(--dek) - 3px)) scale(-0.82, 0.82); } to { transform: translate(-70px, calc(var(--dek) - 3px)) scale(-0.82, 0.82); } }
+/* ophaalbrug: de kleppen gaan open voor een zeilboot */
+.brug-ophaal:not(.instort) .b-klep-l { animation: klepL 12s ease-in-out infinite; }
+.brug-ophaal:not(.instort) .b-klep-r { animation: klepR 12s ease-in-out infinite; }
+.b-boot { opacity: 0; transform-box: view-box; }
+.b-boot-achter { animation: bootAchter 12s linear infinite; }
+.b-boot-voor { animation: bootVoor 12s linear infinite; }
+@keyframes bootAchter { 0%, 21% { opacity: 0; transform: translate(400px, 230px) scale(.3); } 23% { opacity: 1; transform: translate(400px, 231px) scale(.34); } 44% { opacity: 1; transform: translate(400px, 244px) scale(.72); } 44.5%, 100% { opacity: 0; transform: translate(400px, 244px) scale(.72); } }
+@keyframes bootVoor { 0%, 44% { opacity: 0; transform: translate(400px, 244px) scale(.72); } 44.5% { opacity: 1; transform: translate(400px, 245px) scale(.73); } 62% { opacity: 1; transform: translate(400px, 290px) scale(1.2); } 70% { opacity: 0; transform: translate(400px, 320px) scale(1.35); } 100% { opacity: 0; } }
+@keyframes klepL { 0%, 8% { transform: none; } 22%, 62% { transform: rotate(-72deg); } 76%, 100% { transform: none; } }
+@keyframes klepR { 0%, 8% { transform: none; } 22%, 62% { transform: rotate(72deg); } 76%, 100% { transform: none; } }
+
+@keyframes golf { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+@keyframes baken { 50% { opacity: .25; } }
+
+/* ---------- Tussenscherm: score + bouwploeg, daarna de instructie ---------- */
+.scherm-overgang { justify-content: center; padding-bottom: 0; }
+.scherm-overgang > .tussen-midden { margin-top: auto; }
+.tussen-midden { display: grid; place-items: center; width: 100%; min-height: 40vh; }
+.tussen-midden > * { grid-area: 1 / 1; width: 100%; display: flex; flex-direction: column; align-items: center; gap: .4rem; }
+.tussen-blok { opacity: 0; pointer-events: none; }
+.fase-score .tussen-blok { opacity: 1; animation: pop .45s cubic-bezier(.2,1.6,.4,1) both; }
+.fase-instructie .tussen-blok { opacity: 0; transform: translateY(-40vh); transition: transform .3s ease-in, opacity .3s; animation: none; }
+.tussen-label { margin: 0; color: rgba(255,255,255,.85); font-weight: 900; text-transform: uppercase; letter-spacing: .25em; font-size: .9rem; }
+.tussen-score { margin: 0; font-size: clamp(4.5rem, 24vw, 7rem); line-height: 1; }
+.tussen-plus { margin: 0; color: var(--accent); font-weight: 900; font-size: 1.8rem; text-shadow: var(--tekstschaduw); animation: omhoog 1s ease-out both .15s; }
+.tussen-spreuk { margin: .3rem 0 0; color: #fff; font-weight: 900; font-size: 1.25rem; transform: rotate(-3deg); text-shadow: 0 3px 0 rgba(0,0,0,.2);
+  background: rgba(0,0,0,.14); padding: .3rem .9rem; border-radius: 999px; animation: pop .5s cubic-bezier(.2,1.6,.4,1) both .25s; }
+.leven-terug, .reeks-info { color: #fff; font-weight: 900; text-shadow: 0 2px 0 rgba(0,0,0,.25); margin: .2rem 0 0; }
+.leven-terug { font-size: 1.3rem; color: var(--accent); }
+.instructie-blok { opacity: 0; transform: scale(.4); pointer-events: none; }
+.fase-instructie .instructie-blok { opacity: 1; transform: none; animation: popIn .5s cubic-bezier(.2,1.7,.4,1) both; }
+@keyframes popIn { 0% { opacity: 0; transform: scale(.2) rotate(-12deg); } 100% { opacity: 1; transform: scale(1) rotate(-3deg); } }
+.soort-label { background: rgba(0,0,0,.2); color: #fff; padding: .25rem 1rem; border-radius: 999px; letter-spacing: .2rem; font-weight: 900; text-transform: uppercase; font-size: .85rem; margin: 0; width: fit-content; }
+.overgang-instructie { font-size: clamp(2.4rem, 13vw, 3.6rem); text-transform: uppercase; line-height: 1; margin: .2rem 0; }
+.overgang-instructie.instructie-lang { font-size: 1.5rem; text-transform: none; line-height: 1.2; }
+.overgang-tijd { color: #fff; font-weight: bold; margin: 0; }
+.ploeg-podium { position: relative; height: min(34vh, calc(min(100vw, 1000px) * 300 / 680)); min-height: 9rem; margin-top: auto; flex-shrink: 0; overflow: visible; }
+.ploeg-podium > .decor-brug, .einde-decor .decor-brug { overflow: visible; }
+#app .scherm > .ploeg-podium { width: calc(100% + 2 * var(--ruimte)); max-width: none; margin: auto calc(-1 * var(--ruimte)) 0; }
+.ploeg-podium > .decor-brug { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ploeg-rij { position: absolute; left: 0; right: 0; bottom: 30%; display: flex; justify-content: center; align-items: flex-end; gap: clamp(.2rem, 3vw, 1.2rem); z-index: 1; }
+.ploeg-podium .fig { width: min(4.4rem, 11vh, calc((100vw - 3rem) / var(--n, 3) - .6rem), calc((1000px - 3rem) / var(--n, 3) - .6rem)); position: relative; z-index: 1; margin-bottom: -.25rem; }
+.fase-instructie .ploeg-podium .fig-blij .fig-hupje, .fase-instructie .ploeg-podium .fig-juich .fig-hupje { animation: beef .5s ease-in-out infinite; }
+.podium-ligger-oud { position: absolute; left: calc(-1 * var(--ruimte)); right: calc(-1 * var(--ruimte)); bottom: 0; height: 2.6rem;
+  background: linear-gradient(rgba(0,0,0,.22) 0 .7rem, rgba(0,0,0,.34) .7rem 1.9rem, rgba(0,0,0,.22) 1.9rem); }
+.podium-ligger-oud::after { content: ""; position: absolute; inset: .2rem 0 auto; height: .3rem;
+  background: radial-gradient(circle, rgba(255,255,255,.55) .14rem, transparent .16rem) 0 0 / 1.6rem .3rem repeat-x; }
+.podium-brug { position: absolute; left: calc(-1 * var(--ruimte)); right: calc(-1 * var(--ruimte)); bottom: 0; width: calc(100% + 2 * var(--ruimte)); height: 5.5rem; display: block; }
+
+/* ---------- Spel: zwarte aftelbalk bovenaan, witte speelkaart ---------- */
+.scherm-spel { padding-top: 0; }
+#app .scherm-spel > .timer { margin: 0 calc(-1 * var(--ruimte)) .2rem; width: calc(100% + 2 * var(--ruimte)); max-width: none; height: .8rem;
+  border: none; border-radius: 0; background: var(--timer-achtergrond); }
+.scherm-spel > .statusbalk { margin-top: .3rem; }
+.timer-vulling { background: var(--timer); }
+.timer-vulling.bijna-op { background: var(--timer-bijna-op); animation: knipperBalk .4s steps(2) infinite; }
+@keyframes knipperBalk { 50% { opacity: .55; } }
+.instructie { font-size: clamp(1.3rem, 6.5vw, 1.8rem); text-transform: uppercase; line-height: 1.05; margin: 0; transform: rotate(-1.5deg); }
+.instructie.instructie-lang { font-size: 1.1rem; text-transform: none; transform: none; }
+.tijd-label { color: #fff; font-weight: bold; margin: 0; }
+.bediening { background: rgba(255,255,255,.95); color: var(--inkt); border: none; border-radius: .9rem; box-shadow: var(--schaduw); font-size: .85rem; line-height: 1.3; padding: .35rem .65rem; }
+.scherm-spel { gap: .35rem; }
+.scherm-spel .veld { background: #fff; color: var(--inkt); border: none; border-radius: 1.3rem; padding: .9rem; box-shadow: 0 6px 0 rgba(0,0,0,.18); flex: 1 0 auto;
+  animation: kaartIn .35s cubic-bezier(.2,1.4,.4,1) backwards; }
+@keyframes kaartIn { from { transform: translateY(30px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Knoppen en opties: vlak, met een donkere onderrand die indrukt */
+.knop { background: var(--inkt); color: #fff; border-radius: 999px; border: none; box-shadow: 0 5px 0 rgba(0,0,0,.35); font-weight: 900; }
+.knop:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,.35); }
+.knop-tweede { background: #fff; color: var(--inkt); box-shadow: 0 5px 0 rgba(0,0,0,.18); }
+.optie { background: var(--vlak); border: 3px solid transparent; border-radius: 1rem; font-weight: bold; color: var(--inkt); box-shadow: 0 4px 0 #c9cddc; }
+.optie:hover { background: #e3f4fd; }
+.optie:active { transform: translateY(3px); box-shadow: 0 1px 0 #c9cddc; }
+.stuk { border: none; box-shadow: 0 4px 0 #d9a300; }
+.doel { border: 3px dashed var(--rand); }
+
+/* ---------- Leven kwijt: de ligger valt ---------- */
+.scherm-plet { background: var(--fout); justify-content: center; align-items: center; text-align: center; overflow: hidden; }
+.plet-titel { font-size: clamp(3rem, 16vw, 4.6rem); margin: 0; text-transform: uppercase; animation: schud .5s both 1.15s; }
+.plet-podium { position: relative; width: 12rem; height: 15rem; display: flex; align-items: flex-end; justify-content: center; }
+.plet-podium .fig { width: 8rem; transform-origin: 50% 100%; }
+.plet-valler { position: absolute; left: 50%; width: 16rem; margin-left: -8rem; bottom: 3.1rem; z-index: 2; transform: translateY(-120vh); }
+.plet-valler .valobject { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 0 rgba(0,0,0,.25)); }
+.plet-valler .val-moot { width: 60%; margin: 0 auto; }
+.valt .plet-valler { animation: val .8s cubic-bezier(.5,0,1,.6) forwards; }
+.geplet .plet-valler { animation: neerkomen .3s ease-out forwards; transform: none; }
+.plet-schaduw { position: absolute; left: 50%; bottom: .2rem; width: 15rem; height: 1.6rem; margin-left: -7.5rem; border-radius: 50%; background: rgba(0,0,0,.35); transform: scale(.1); opacity: 0;
+  animation: schaduwGroei 1.15s ease-in forwards; }
+.geplet .plet-schaduw { animation: none; transform: scale(1); opacity: .45; }
+@keyframes schaduwGroei { to { transform: scale(1); opacity: .5; } }
+.plet-naam { color: #fff; font-weight: 900; margin: .2rem 0 0; opacity: 0; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.valt .plet-naam { animation: pop .4s cubic-bezier(.2,1.6,.4,1) both .1s; }
+.scherm-plet.geplet { animation: beving .4s linear both; }
+@keyframes beving { 0%, 100% { transform: none; } 20% { transform: translate(-6px, 4px); } 40% { transform: translate(6px, -4px); } 60% { transform: translate(-4px, 2px); } 80% { transform: translate(3px, -2px); } }
+.fig-geplet { animation: plat .3s cubic-bezier(.3,1.6,.5,1) both; }
+.fig-geplet .fig-hupje { transform: none !important; }
+.plet-stof { position: absolute; inset: auto 0 .6rem; height: 3rem; pointer-events: none; }
+.plet-stof i { position: absolute; bottom: 0; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: rgba(255,255,255,.85); opacity: 0; }
+.geplet .plet-stof i { animation: stof .7s ease-out both; }
+.plet-stof i:nth-child(1) { left: -1rem; --dx: -3rem; } .plet-stof i:nth-child(2) { left: 2rem; --dx: -1.5rem; }
+.plet-stof i:nth-child(3) { right: 2rem; --dx: 1.5rem; } .plet-stof i:nth-child(4) { right: -1rem; --dx: 3rem; }
+@keyframes val { from { transform: translateY(-120vh) rotate(-6deg); } to { transform: translateY(0) rotate(0); } }
+@keyframes neerkomen { 0% { transform: translateY(-1.2rem); } 60% { transform: translateY(.3rem); } 100% { transform: none; } }
+@keyframes plat { 0% { transform: scale(1.1, .6); } 100% { transform: scale(1.35, .32); } }
+@keyframes stof { 0% { opacity: .9; transform: translate(0, 0) scale(.4); } 100% { opacity: 0; transform: translate(var(--dx), -1.5rem) scale(1.4); } }
+
+/* ---------- Juist (bij spelletjes die de oplossing tonen) en feedback ---------- */
+.scherm-juist { background: var(--juist); }
+.fig-groot { width: 7rem; }
+#app .scherm > .fig-groot, #app .juist-inhoud > .fig-groot { width: 6rem; max-width: 6rem; }
+.juist-inhoud { display: flex; flex-direction: column; align-items: center; gap: var(--ruimte-klein); width: 100%; }
+.juist-titel { font-size: 4.2rem; margin: 0; text-transform: uppercase; animation: popIn .5s cubic-bezier(.2,1.6,.4,1) both; }
+.juist-punten { color: #fff; font-size: 1.8rem; font-weight: 900; text-shadow: var(--tekstschaduw); }
+.scherm-feedback { background: var(--fout); }
+.feedback-kop { display: flex; align-items: center; justify-content: center; gap: .6rem; }
+.fig-feedback { width: 3.6rem; }
+.feedback-titel { font-size: 3rem; margin: 0; text-transform: uppercase; animation: schud .5s both; }
+.blok { background: #fff; color: var(--inkt); border: none; border-radius: 1.1rem; box-shadow: var(--schaduw); }
+.bron { color: #fff; }
+.scherm-feedback .timer { border-radius: 999px; height: .6rem; }
+
+/* ---------- Einde: de brug stort in ---------- */
+.scherm-einde, .scherm-einde-anim { background: var(--inkt); }
+.scherm-einde-anim { justify-content: center; align-items: center; text-align: center; cursor: pointer; }
+#app .scherm-einde-anim > .einde-decor { max-width: none; width: calc(100% + 2 * var(--ruimte)); margin: 0 calc(-1 * var(--ruimte)); }
+.einde-decor { position: relative; height: min(44vh, calc(min(100vw, 1000px) * 300 / 680)); min-height: 10rem; overflow: hidden; }
+.einde-decor .decor-brug { position: absolute; inset: 0; width: 100%; height: 100%; }
+.einde-brugtype { color: var(--accent); font-weight: 900; font-size: 1.3rem; margin: .4rem 0 0; }
+.einde-overslaan { color: rgba(255,255,255,.6); font-size: .9rem; margin: 0; animation: knipperTekst 1.2s ease-in-out infinite 2.5s; opacity: 0; }
+@keyframes knipperTekst { 0%, 100% { opacity: .2; } 50% { opacity: .8; } }
+.ploeg-einde { position: absolute; left: 0; right: 0; bottom: 30%; display: flex; justify-content: center; gap: .3rem; }
+.ploeg-einde .fig { width: min(3.4rem, calc((100vw - 2rem) / 7)); animation: valMee 1.3s cubic-bezier(.55,0,1,.6) both; animation-delay: calc(1s + var(--i) * .07s); }
+.ploeg-einde .fig:nth-child(odd) { --draai: -160deg; } .ploeg-einde .fig:nth-child(even) { --draai: 140deg; }
+@keyframes valMee { 0% { transform: none; } 15% { transform: translateY(-14px); } 100% { transform: translateY(32vh) rotate(var(--draai, 120deg)); opacity: .85; } }
+.einde-inhoud { display: flex; flex-direction: column; align-items: center; gap: var(--ruimte-klein); width: 100%; }
+.nog-meer { list-style: none; color: var(--tekst-zacht); font-style: italic; }
+/* Instortanimaties: elk brugtype bezwijkt op zijn eigen manier */
+.instort g { transform-box: view-box; }
+.instort .b-plons circle { opacity: 0; transform-box: fill-box; transform-origin: center; animation: plons .9s ease-out both; animation-delay: calc(1.9s + var(--i) * .08s); }
+@keyframes plons { 0% { opacity: .85; transform: scale(.2); } 100% { opacity: 0; transform: scale(1.2) translateY(-10px); } }
+/* tuibrug: de tuien knappen een voor een, de dekhelften zakken rond de pylonen, de pylonen kantelen */
+.instort.brug-tui .b-kabel line { animation: knap .25s steps(2) both; animation-delay: calc(.3s + var(--k, 0) * .05s); }
+.instort.brug-tui .b-kabel-l { animation: weg .3s both .9s; } .instort.brug-tui .b-kabel-r { animation: weg .3s both 1.1s; }
+.instort.brug-tui .b-dek-l { animation: zakL 1.1s cubic-bezier(.6,0,.9,.6) both 1s; }
+.instort.brug-tui .b-dek-r { animation: zakR 1.1s cubic-bezier(.6,0,.9,.6) both 1.15s; }
+.instort.brug-tui .b-pyloon-l { animation: kantelL 1.2s cubic-bezier(.6,0,.9,.6) both 1.4s; }
+.instort.brug-tui .b-pyloon-r { animation: kantelR 1.2s cubic-bezier(.6,0,.9,.6) both 1.5s; }
+/* hangbrug: het dek gaat golven (zoals de Tacoma Narrows), de kabel breekt en het dek valt */
+.instort.brug-hang .b-dek-l, .instort.brug-hang .b-dek-r { animation: golfDek .35s ease-in-out 4 alternate both .2s, valDek 1s cubic-bezier(.6,0,.9,.6) both 1.6s; }
+.instort.brug-hang .b-dek-r { animation-direction: alternate-reverse, normal; }
+.instort.brug-hang .b-kabel { animation: kabelBreuk .5s ease-in both 1.5s; }
+.instort.brug-hang .b-toren-l { animation: kantelL 1.4s cubic-bezier(.6,0,.9,.6) both 2s; }
+/* boogbruggen: de boog breekt in de kruin, de helften klappen in, het dek valt */
+.instort.brug-boog .b-boog-l, .instort.brug-boogboven .b-boog-l { animation: boogL 1.2s cubic-bezier(.6,0,.9,.6) both .7s; }
+.instort.brug-boog .b-boog-r, .instort.brug-boogboven .b-boog-r { animation: boogR 1.2s cubic-bezier(.6,0,.9,.6) both .8s; }
+.instort.brug-boog .b-dek-l, .instort.brug-boogboven .b-dek-l { animation: zakL 1.2s cubic-bezier(.6,0,.9,.6) both .9s; }
+.instort.brug-boog .b-dek-r, .instort.brug-boogboven .b-dek-r { animation: zakR 1.2s cubic-bezier(.6,0,.9,.6) both 1s; }
+.instort.brug-boogboven .b-hangers { animation: weg .4s steps(3) both .4s; }
+.instort.brug-boogboven .b-boog-l { animation-name: boogvalL; } .instort.brug-boogboven .b-boog-r { animation-name: boogvalR; }
+@keyframes boogvalL { to { transform: translateY(80px) rotate(18deg); } }
+@keyframes boogvalR { to { transform: translateY(80px) rotate(-18deg); } }
+/* vakwerkbrug: de middenoverspanning knikt (V-vorm), de zijoverspanningen kantelen */
+.instort.brug-vakwerk .b-span-2l { animation: knikL 1s cubic-bezier(.6,0,.9,.6) both .5s; }
+.instort.brug-vakwerk .b-span-2r { animation: knikR 1s cubic-bezier(.6,0,.9,.6) both .5s; }
+.instort.brug-vakwerk .b-span-1 { animation: kantelL 1.2s ease-in both 1.3s; }
+.instort.brug-vakwerk .b-span-3 { animation: kantelR 1.2s ease-in both 1.4s; }
+/* betonnen balkbrug: de middelste ligger glijdt van zijn opleggingen, de buren volgen, pijlers kantelen */
+.instort.brug-balk .b-ligger-2 { animation: vrijeVal 1s cubic-bezier(.6,0,.9,.6) both .5s; }
+.instort.brug-balk .b-ligger-1 { animation: zakL 1s cubic-bezier(.6,0,.9,.6) both 1s; }
+.instort.brug-balk .b-ligger-3 { animation: zakR 1s cubic-bezier(.6,0,.9,.6) both 1.1s; }
+.instort.brug-balk .b-pijler-1 { animation: kantelR 1.2s ease-in both 1.2s; }
+.instort.brug-balk .b-pijler-2 { animation: kantelL 1.2s ease-in both 1.3s; }
+/* kokerligger (vrije uitbouw): het sluitstuk in het midden scheurt, beide consoles kantelen rond hun pijler */
+.instort.brug-koker .b-dek-l { animation: consoleL 1.4s cubic-bezier(.6,0,.9,.6) both .6s; }
+.instort.brug-koker .b-dek-r { animation: consoleR 1.4s cubic-bezier(.6,0,.9,.6) both .7s; }
+/* ophaalbrug: de kleppen slaan los en vallen in het water */
+.instort.brug-ophaal .b-klep-l { animation: klepVal 1.2s cubic-bezier(.6,0,.9,.6) both .5s; }
+.instort.brug-ophaal .b-klep-r { animation: klepValR 1.2s cubic-bezier(.6,0,.9,.6) both .6s; }
+.instort.brug-ophaal .b-dek-l { animation: zakL 1.2s cubic-bezier(.6,0,.9,.6) both 1.3s; }
+@keyframes knap { 50% { stroke: #ffd23f; } 100% { stroke: #ffd23f; opacity: .3; } }
+@keyframes weg { to { opacity: 0; transform: translateY(-14px); } }
+@keyframes zakL { to { transform: translateY(70px) rotate(14deg); } }
+@keyframes zakR { to { transform: translateY(70px) rotate(-14deg); } }
+@keyframes kantelL { to { transform: rotate(-16deg) translateY(10px); } }
+@keyframes kantelR { to { transform: rotate(16deg) translateY(10px); } }
+@keyframes golfDek { from { transform: translateY(-6px) rotate(-1.5deg); } to { transform: translateY(6px) rotate(1.5deg); } }
+@keyframes valDek { to { transform: translateY(90px) rotate(10deg); opacity: .9; } }
+@keyframes kabelBreuk { 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-30px) scaleY(1.2); } }
+@keyframes boogL { to { transform: rotate(32deg) translateY(16px); } }
+@keyframes boogR { to { transform: rotate(-32deg) translateY(16px); } }
+@keyframes knikL { to { transform: rotate(34deg) translateY(20px); } }
+@keyframes knikR { to { transform: rotate(-34deg) translateY(20px); } }
+@keyframes vrijeVal { to { transform: translateY(110px) rotate(6deg); } }
+@keyframes consoleL { to { transform: translateY(46px) rotate(15deg); } }
+@keyframes consoleR { to { transform: translateY(46px) rotate(-15deg); } }
+@keyframes klepVal { to { transform: translateY(70px) rotate(60deg); } }
+@keyframes klepValR { to { transform: translateY(70px) rotate(-60deg); } }
+@keyframes valIn { from { transform: translateY(-8rem); opacity: 0; } to { transform: none; opacity: 1; } }
+.einde-titel { font-size: clamp(3rem, 15vw, 4.4rem); margin: 0; text-transform: uppercase; color: var(--fout); animation: schud .6s both 1s; }
+.eindscore { font-size: 4rem; margin: 0; }
+.highscore-nieuw { color: var(--accent); font-weight: 900; font-size: 1.4rem; animation: klop .8s ease-in-out infinite; }
+.brug-naam { color: var(--k4); font-weight: 900; }
+.scherm-einde .blok, .scherm-einde .blok * { color: var(--inkt); text-shadow: none; }
+.brug-foto { margin: .4rem 0; }
+.brug-foto img { width: 100%; border-radius: .8rem; display: block; }
+.brug-foto figcaption { font-size: .8rem; color: var(--tekst-zacht); margin-top: .25rem; }
+
+@keyframes pop { 0% { transform: scale(.3) rotate(-8deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+@keyframes omhoog { 0% { transform: translateY(10px) scale(.6); opacity: 0; } 30% { opacity: 1; transform: translateY(0) scale(1.15); } 100% { transform: translateY(-14px) scale(1); opacity: 1; } }
+@keyframes schud { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-10px) rotate(-3deg); } 40% { transform: translateX(10px) rotate(3deg); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
+
+/* Muziek aan/uit */
+.geluid-knop { position: fixed; left: 50%; top: .55rem; transform: translateX(-50%); z-index: 50; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  border: none; background: #fff; font-size: 1.1rem; box-shadow: 0 3px 0 rgba(0,0,0,.25); cursor: pointer; padding: 0; line-height: 1; }
+.geluid-knop.geluid-uit { background: #d6d8e0; }
+/* Lange woorden mogen afbreken, zodat de vakken op een gsm binnen de witte kaart blijven */
+.doelen { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.doel, .stuk { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.optie { min-width: 0; overflow-wrap: break-word; }
+/* ruimte voor de muziekknop bovenaan */
+.scherm-einde, .scherm-start, .scherm-overgang, .scherm-plet { padding-top: 3.4rem; }
+.scherm-start > * { flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) { .fig *, .titel-letter, .knop-groot, .decor-auto { animation: none !important; } }
+
+/* Alles op één scherm: een te hoog speelveld wordt kleiner gezoomd (engine.js, pasIn).
+   Een stuk dat gesleept wordt (position: fixed) krijgt de omgekeerde zoom, zodat het onder de vinger blijft. */
+.geschaald .sleept { zoom: calc(1 / var(--veld-zoom, 1)); }
+.scherm-feedback .feedback-inhoud { display: flex; flex-direction: column; gap: var(--ruimte-klein); width: 100%; }
+.scherm-feedback { gap: .5rem; }
+
+/* Wolken op het startscherm: achter het menu en de brug, traag drijvend */
+.start-wolken { position: absolute; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
+#app .scherm > .start-wolken { max-width: none; width: auto; margin: 0; }
+.wolk { position: absolute; left: 0; width: calc(9rem * var(--grootte, .6) + 3rem); height: auto; opacity: .92;
+  animation: drijf var(--duur, 50s) linear var(--wacht, 0s) infinite; }
+@keyframes drijf { from { transform: translateX(-12rem); } to { transform: translateX(min(100vw, 1000px)); } }

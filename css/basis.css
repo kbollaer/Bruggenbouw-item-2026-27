@@ -1,0 +1,181 @@
+/*
+ * basis.css – INDELING en werking. Geen kleuren of lettertypes hier: die staan in thema.css.
+ * Groepsleden passen dit bestand normaal niet aan.
+ */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  display: flex;
+  justify-content: center;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Op een gsm de volle breedte; op een laptop of projector breder (figuren worden groter), gecentreerd */
+#app {
+  width: min(100vw, 1000px);
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.scherm {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruimte-klein);
+  padding: var(--ruimte);
+  overflow-y: auto;
+}
+/* Gecentreerde schermen die toch kunnen scrollen als de inhoud te lang is */
+.scherm-start, .scherm-overgang, .scherm-juist, .scherm-einde { align-items: center; text-align: center; }
+.scherm-start > :first-child, .scherm-overgang > :nth-child(2), .scherm-juist > :nth-child(2), .scherm-einde > :first-child { margin-top: auto; }
+.scherm-start > :last-child, .scherm-overgang > :last-child, .scherm-juist > :last-child, .scherm-einde > :last-child { margin-bottom: auto; }
+.scherm-overgang > .statusbalk, .scherm-juist > .statusbalk { align-self: stretch; }
+
+.statusbalk { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+
+.timer { width: 100%; height: 0.7rem; overflow: hidden; flex-shrink: 0; }
+.timer-vulling { height: 100%; width: 100%; }
+
+.veld {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruimte-klein);
+  position: relative;
+}
+/* Verticaal centreren met auto-marges i.p.v. justify-content: center. Is de inhoud hoger dan het
+   scherm, dan begint ze zo bovenaan en scrol je naar beneden, in plaats van dat ze naar boven
+   uitsteekt onder de titel en de aftelbalk. */
+#app .veld > :first-child { margin-top: auto; }
+#app .veld > :last-child { margin-bottom: auto; }
+.vergrendeld { pointer-events: none; }
+
+.knop, .optie {
+  font: inherit;
+  min-height: 3rem;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.knop:disabled { cursor: default; }
+.knop-groot { min-width: 12rem; }
+.knoppenrij { display: flex; gap: var(--ruimte-klein); flex-wrap: wrap; justify-content: center; }
+
+.opties { display: grid; gap: var(--ruimte-klein); }
+.optie { width: 100%; text-align: center; }
+.stap { display: flex; align-items: center; gap: 0.5rem; text-align: left; }
+.stap-nr { min-width: 1.6rem; font-weight: bold; }
+
+.kaart { padding: var(--ruimte); display: flex; flex-direction: column; gap: var(--ruimte-klein); }
+.kaart-afbeelding { max-width: 100%; max-height: 30vh; object-fit: contain; align-self: center; }
+
+/* Figuren met zones (aanduiden, slepen met figuur) */
+.figuur { position: relative; width: 100%; user-select: none; touch-action: none; }
+.figuur img { display: block; width: 100%; height: auto; pointer-events: none; }
+.zone { position: absolute; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; }
+
+/* Slepen */
+.doelen { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ruimte-klein); }
+.doel {
+  min-height: 4.5rem;
+  padding: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+.doel-op-figuur { position: absolute; min-height: 0; padding: 0; justify-content: center; overflow: visible; }
+.stukken { display: flex; flex-wrap: wrap; gap: var(--ruimte-klein); justify-content: center; min-height: 3rem; }
+.stuk {
+  padding: 0.5rem 0.75rem;
+  text-align: center;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.stuk.sleept { position: fixed; z-index: 1000; cursor: grabbing; pointer-events: none; }
+.stuk.geplaatst { cursor: default; }
+.doel-op-figuur .stuk { font-size: 0.7rem; padding: 0.15rem 0.3rem; white-space: nowrap; }
+
+/* Schuifregelaar */
+.schuif { display: flex; flex-direction: column; gap: var(--ruimte-klein); }
+.schuif input[type=range] { width: 100%; height: 2.5rem; touch-action: none; }
+.schuif-grenzen { display: flex; justify-content: space-between; }
+.schuif-waarde { text-align: center; margin: 0; }
+
+/* Feedback en einde */
+.blok { width: 100%; padding: var(--ruimte-klein) var(--ruimte); text-align: left; }
+.blok h3 { margin: 0 0 0.3rem; }
+.blok p { margin: 0.2rem 0; }
+.blok ul { margin: 0.2rem 0; padding-left: 1.2rem; }
+.meerregelig { white-space: pre-line; }
+
+.testbanner, .foutmeldingen { width: 100%; padding: 0.5rem; text-align: left; }
+.foutmeldingen ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+
+/* Illustratie boven het speelveld en afbeelding in de uitleg */
+.vraag-blok { display: flex; flex-direction: column; gap: var(--ruimte-klein); }
+.illustratie { display: block; width: 100%; max-height: 32vh; object-fit: contain; }
+.uitleg-afbeelding { display: block; width: 100%; height: auto; margin-top: var(--ruimte-klein); }
+.doelen-compact .doel { min-height: 2.6rem; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; padding: 0.25rem; }
+.doelen-compact .doel-label { flex-basis: 100%; text-align: center; font-size: 0.85rem; }
+.doelen-compact .stuk { padding: 0.2rem 0.6rem; }
+
+/* Tekst en knoppen op een leesbare breedte houden op brede schermen; figuren mogen de volle breedte gebruiken */
+#app .scherm > *, #app .veld > * { width: 100%; max-width: 680px; margin-left: auto; margin-right: auto; }
+#app .veld > .figuur, #app .veld > .figuur-rand, #app .veld > .vraag-blok { max-width: 100%; }
+.vraag-blok > .vraag { max-width: 680px; margin-left: auto; margin-right: auto; width: 100%; }
+.illustratie { max-height: 40vh; }
+
+/* Tekenen */
+.teken-figuur { width: 100%; touch-action: manipulation; user-select: none; }
+.teken-svg { display: block; width: 100%; height: auto; }
+
+/* Verbinden */
+.verbind-bord { position: relative; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: clamp(1.2rem, 5vw, 2.5rem); align-items: start; }
+.verbind-bord.verbind-fotos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.verbind-kolom { min-width: 0; display: flex; flex-direction: column; gap: var(--ruimte-klein); position: relative; z-index: 1; }
+.verbind-item { display: flex; align-items: center; gap: 0.5rem; text-align: left; min-height: 2.8rem; padding: 0.4rem 0.5rem; font-size: 0.85rem; }
+.verbind-L { justify-content: space-between; }
+.verbind-tekst { flex: 1; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.verbind-item { width: 100%; }
+.figuur-rand { position: relative; width: 100%; touch-action: none; user-select: none; }
+.tik-fout { position: absolute; width: 1.2rem; height: 1.2rem; margin: -0.6rem 0 0 -0.6rem; border-radius: 50%; border: 3px solid var(--fout, #c62828); pointer-events: none; }
+.verbind-afb { display: block; width: 100%; height: auto; border-radius: 4px; margin-bottom: 0.25rem; }
+.verbind-bol { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; border-radius: 50%; }
+.verbind-lijnen { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 2; overflow: visible; }
+
+/* Invullen */
+.invul-velden { display: flex; flex-direction: column; gap: var(--ruimte); }
+.invul-rij { display: flex; flex-direction: column; gap: 0.35rem; }
+.teller { display: flex; align-items: center; gap: var(--ruimte-klein); align-self: flex-start; padding: 0.25rem; }
+.teller-knop { min-width: 3rem; min-height: 3rem; font-size: 1.6rem; padding: 0; }
+.teller-waarde { min-width: 2.5rem; text-align: center; font-size: 1.6rem; font-weight: bold; }
+.invul-getal-rij { display: flex; align-items: center; gap: var(--ruimte-klein); }
+.invul-getal { font: inherit; font-size: 1.4rem; width: 9rem; min-height: 3rem; padding: 0.3rem 0.6rem; }
+
+/* Lastschema */
+.ls-figuur { position: relative; width: 100%; user-select: none; touch-action: none; }
+.ls-svg { display: block; width: 100%; height: auto; }
+.ls-vak { position: absolute; display: flex; align-items: center; justify-content: center; overflow: visible; }
+.ls-vak .stuk { padding: 0.1rem 0.3rem; font-size: 0.75rem; white-space: nowrap; }
+.ls-icoon { display: block; width: 2.6rem; height: auto; }
+.ls-vak .ls-icoon { width: 100%; max-width: 3.2rem; }
+
+/* Flashcard met afbeeldingen als antwoord */
+.opties-beeld { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.optie-beeld { padding: 0.4rem; display: flex; align-items: center; justify-content: center; }
+.optie-beeld img { display: block; width: 100%; max-height: 26vh; object-fit: contain; pointer-events: none; }
+.knoppen-rij { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+.knoppen-rij .knop { flex: 1 1 10rem; }
+.rs-figuur { width: 100%; }
+.rs-svg { width: 100%; height: auto; display: block; touch-action: none; user-select: none; }
+.rs-stap { display: flex; flex-direction: column; gap: var(--ruimte-klein); }

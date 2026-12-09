@@ -1,0 +1,177 @@
+/*
+ * thema.css – UITZICHT: kleuren, lettertypes, afrondingen, schaduwen.
+ * Dit is een neutrale voorlopige stijl. Op het einde van het project wordt dit
+ * bestand herwerkt; de minigames gebruiken enkel deze variabelen en klassen.
+ */
+:root {
+  --lettertype: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --achtergrond-buiten: #d9dee5;
+  --achtergrond: #ffffff;
+  --vlak: #f1f3f6;
+  --tekst: #1d1f24;
+  --tekst-zacht: #5c6573;
+  --rand: #9aa4b1;
+
+  --primair: #1f5fa8;
+  --primair-tekst: #ffffff;
+  --accent: #f2b705;
+
+  --juist: #1e8e3e;
+  --juist-licht: rgba(30, 142, 62, 0.22);
+  --fout: #c62828;
+  --fout-licht: rgba(198, 40, 40, 0.22);
+
+  --timer: #1f5fa8;
+  --timer-bijna-op: #c62828;
+  --timer-achtergrond: #dde2e8;
+
+  --stuk: #ffe08a;
+  --hover: rgba(31, 95, 168, 0.18);
+
+  --radius: 0.6rem;
+  --ruimte: 1rem;
+  --ruimte-klein: 0.6rem;
+}
+
+body { background: var(--achtergrond-buiten); font-family: var(--lettertype); color: var(--tekst); }
+#app { background: var(--achtergrond); box-shadow: 0 0 2rem rgba(0, 0, 0, 0.15); }
+
+.titel { font-size: 2rem; margin: 0; }
+.ondertitel, .info, .bron { color: var(--tekst-zacht); }
+.bron { font-size: 0.85rem; }
+
+.statusbalk { font-weight: bold; font-size: 1.1rem; }
+.levens { color: var(--fout); letter-spacing: 0.15rem; font-size: 1.3rem; }
+
+.soort-label { text-transform: uppercase; letter-spacing: 0.2rem; font-weight: bold; color: var(--primair); margin: 0; }
+.soort-flashcard { color: var(--accent); }
+.overgang-instructie { font-size: 2rem; margin: 0.5rem 0; }
+.overgang-tijd { color: var(--tekst-zacht); margin: 0; }
+
+.instructie { font-size: 1.3rem; font-weight: bold; text-align: center; margin: 0; text-transform: uppercase; }
+.vraag { font-size: 1.05rem; margin: 0; }
+
+.timer { background: var(--timer-achtergrond); border-radius: 999px; }
+.timer-vulling { background: var(--timer); border-radius: 999px; }
+.timer-vulling.bijna-op { background: var(--timer-bijna-op); }
+
+.knop { background: var(--primair); color: var(--primair-tekst); border: none; border-radius: var(--radius); font-weight: bold; font-size: 1.1rem; }
+.knop:disabled { opacity: 0.45; }
+.knop-tweede { background: var(--vlak); color: var(--tekst); }
+
+.optie { background: var(--vlak); color: var(--tekst); border: 2px solid var(--rand); border-radius: var(--radius); }
+.optie:disabled { opacity: 1; }
+
+.kaart { background: var(--vlak); border-radius: var(--radius); }
+
+.is-juist { background: var(--juist-licht) !important; border-color: var(--juist) !important; outline: 3px solid var(--juist); }
+.is-fout  { background: var(--fout-licht) !important;  border-color: var(--fout) !important;  outline: 3px solid var(--fout); }
+.schuif-waarde.is-juist, .schuif-waarde.is-fout { outline: none; border-radius: var(--radius); }
+
+.zone { border-radius: 4px; }
+.zone-debug { outline: 2px dashed var(--fout); background: var(--fout-licht); color: var(--fout); }
+
+.doel { border: 2px dashed var(--rand); border-radius: var(--radius); }
+.doel-label { font-weight: bold; color: var(--tekst-zacht); }
+.doel.hover { background: var(--hover); border-color: var(--primair); }
+.doel-op-figuur { border-color: rgba(31, 95, 168, 0.55); }
+.stuk { background: var(--stuk); border-radius: var(--radius); font-weight: 600; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15); }
+.stuk.sleept { box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); }
+
+.schuif-waarde { font-size: 2.5rem; font-weight: bold; }
+.schuif input[type=range] { accent-color: var(--primair); }
+
+.juist-titel { font-size: 3rem; color: var(--juist); margin: 0; }
+.juist-punten { font-size: 1.4rem; font-weight: bold; margin: 0; }
+.feedback-titel { color: var(--fout); margin: 0; text-align: center; font-size: 2rem; }
+.blok { background: var(--vlak); border-radius: var(--radius); }
+
+.einde-titel { font-size: 2.2rem; margin: 0; color: var(--fout); }
+.eindscore { font-size: 3rem; font-weight: bold; margin: 0; }
+.highscore-nieuw { color: var(--juist); font-weight: bold; margin: 0; }
+.brug-naam { font-size: 1.3rem; font-weight: bold; color: var(--primair); }
+
+.testbanner { background: var(--accent); border-radius: var(--radius); font-weight: bold; text-align: center; }
+.foutmeldingen { background: var(--fout-licht); border: 2px solid var(--fout); border-radius: var(--radius); font-size: 0.85rem; }
+.foutmelding { color: var(--fout); font-weight: bold; }
+.vraag-hint { margin: 0; color: var(--tekst-zacht); font-size: 0.9rem; }
+.illustratie, .uitleg-afbeelding { background: #fff; border-radius: var(--radius); }
+.teken-omtrek { fill: #e6e6e6; stroke: var(--tekst); stroke-width: 5; stroke-linejoin: round; }
+.teken-dekking { fill: none; stroke: #9a9a9a; stroke-width: 3; stroke-dasharray: 12 10; }
+.teken-vast { stroke: #8a8a8a; }
+.teken-vrij { stroke: var(--primair); }
+.teken-steunpunt { fill: none; stroke: var(--tekst); stroke-width: 4; }
+.teken-label { font-size: 38px; font-weight: 700; fill: var(--tekst); font-family: inherit; }
+.teken-raster line { stroke: var(--tekst); stroke-width: 4; }
+.teken-knoop { fill: var(--achtergrond); stroke: var(--primair); stroke-width: 4; cursor: pointer; }
+.teken-knoop.gekozen { fill: var(--accent); }
+.teken-lijn { stroke-width: 9; stroke-linecap: round; }
+.is-juist-lijn { stroke: var(--juist); }
+.is-fout-lijn { stroke: var(--fout); }
+.teken-oplossing { stroke-dasharray: 18 12; opacity: 0.8; }
+.verbind-bol { background: var(--achtergrond); border: 3px solid var(--primair); }
+.verbind-item.gekozen { border-color: var(--accent); }
+.verbind-item.gekozen .verbind-bol { background: var(--accent); }
+.verbind-L .verbind-tekst { font-weight: bold; }
+.verbind-lijn { stroke-width: 4; stroke-linecap: round; }
+.verbind-oplossing { stroke-dasharray: 10 7; opacity: 0.8; }
+.invul-label { font-weight: bold; }
+.teller { border-radius: var(--radius); }
+.invul-getal { border: 2px solid var(--rand); border-radius: var(--radius); background: var(--achtergrond); color: var(--tekst); }
+.invul-getal:focus { outline: 3px solid var(--primair); border-color: var(--primair); }
+.ls-balk { stroke: var(--tekst); stroke-width: 6; }
+.ls-lijn { stroke: var(--tekst); stroke-width: 3; fill: none; }
+.ls-lijn-dik { stroke: var(--tekst); stroke-width: 5; }
+.ls-vul { fill: var(--tekst); }
+.ls-vak { border: 2px dashed var(--rand); border-radius: var(--radius); }
+.ls-vak.hover { background: var(--hover); border-color: var(--primair); }
+.ls-fase { font-weight: bold; }
+/* type rijstroken */
+.rs-rijweg { fill: #5a5a5a; }
+.rs-ander { fill: #cfcfcf; }
+.rs-tekst { font-size: 34px; font-weight: 700; fill: var(--tekst); }
+.rs-maat { font-size: 32px; fill: var(--tekst); }
+.rs-steun { fill: none; stroke: var(--tekst); stroke-width: 5; }
+.rs-grens { stroke: #fff; stroke-width: 3; }
+.rs-strook { fill: var(--primair); opacity: 0.9; cursor: grab; }
+.rs-nr { font-size: 46px; font-weight: 700; fill: #fff; pointer-events: none; }
+.rs-strook-opl { fill: rgba(30, 142, 62, 0.15); stroke: var(--juist, #2e7d32); stroke-width: 4; stroke-dasharray: 10 8; }
+.rs-nr-opl { font-size: 46px; font-weight: 700; fill: var(--juist, #2e7d32); }
+.rs-il { fill: none; stroke: var(--juist, #2e7d32); stroke-width: 5; }
+.rs-il-as { stroke: #9a9a9a; stroke-width: 2; }
+.rs-hulp { font-size: 0.95rem; margin: 0; }
+.rs-klem { stroke: var(--tekst); stroke-width: 8; }
+.rs-scharnier { fill: #fff; stroke: var(--tekst); stroke-width: 4; }
+.rs-punt { stroke: var(--tekst); stroke-width: 2; stroke-dasharray: 6 6; }
+.rs-strook-uit { fill: #9a9a9a; }
+
+/* Lange instructie (volledige vraag als instructie): gewone letters, links uitgelijnd */
+.instructie.instructie-lang { text-transform: none; text-align: left; font-size: 1.04rem; line-height: 1.35; }
+.overgang-instructie.instructie-lang { font-size: 1.3rem; line-height: 1.35; }
+
+/* Bedieningsuitleg onder de instructie (wat moet je doen bij slepen, aanduiden, verbinden, tekenen ...) */
+.bediening { margin: 0; padding: 0.45rem 0.7rem; background: var(--vlak); border-left: 4px solid var(--accent);
+  border-radius: 0.3rem; font-size: 0.92rem; line-height: 1.35; color: var(--tekst); }
+.bediening::before { content: "Zo werkt het: "; font-weight: bold; }
+.tijd-label { margin: -0.2rem 0 0; text-align: right; font-size: 0.8rem; color: var(--tekst-zacht); }
+
+/* Hoofdstukkeuze op het startscherm */
+.hst-keuze { width: 100%; max-width: 34rem; margin: 0.5rem auto 0; text-align: left; background: var(--vlak);
+  border-radius: var(--radius); padding: 0.6rem 0.8rem; }
+.hst-keuze summary { font-weight: bold; cursor: pointer; }
+.hst-knoppen { margin: 0.6rem 0; justify-content: flex-start; }
+.hst-knoppen .knop { padding: 0.4rem 1rem; min-height: 0; }
+.hst-lijst { display: grid; gap: 0.15rem; max-height: 45vh; overflow-y: auto; }
+.hst-item { display: grid; grid-template-columns: auto 3.4rem 1fr auto; gap: 0.5rem; align-items: center;
+  padding: 0.3rem 0.2rem; border-radius: 0.3rem; cursor: pointer; font-size: 0.95rem; }
+.hst-item:hover { background: var(--hover); }
+.hst-item input { width: 1.2rem; height: 1.2rem; accent-color: var(--primair); }
+.hst-nr { font-weight: bold; }
+.hst-aantal { color: var(--tekst-zacht); font-size: 0.85rem; }
+.hst-knoppen .knop { flex: 0 0 auto; }
+.hst-knoppen .knop { background: var(--achtergrond); border: 1px solid var(--rand); }
+
+/* Leven terug na een reeks juiste antwoorden */
+.leven-terug { margin: 0; font-size: 1.2rem; font-weight: bold; color: var(--juist); text-align: center; }
+.reeks-info { margin: 0; font-size: 0.9rem; color: var(--tekst-zacht); text-align: center; }

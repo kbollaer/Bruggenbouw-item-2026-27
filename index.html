@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Bruggenbouw – het spel</title>
+  <!-- basis.css = indeling (niet aanpassen), thema.css = kleuren en lettertypes (pas op het einde aan) -->
+  <link rel="stylesheet" href="css/basis.css">
+  <link rel="stylesheet" href="css/thema.css">
+  <link rel="stylesheet" href="css/interactief.css">
+  <!-- lay-out in Dumb Ways to Die-stijl -->
+  <link rel="stylesheet" href="css/thema-dwtd.css">
+</head>
+<body>
+  <main id="app" aria-live="polite"></main>
+
+  <!-- 1. Instellingen en motor -->
+  <script src="js/config.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/decor.js"></script>
+  <script src="js/muziek.js"></script>
+
+  <!-- 2. Kant-en-klare minigametypes -->
+  <script src="js/types/flashcard.js"></script>
+  <script src="js/types/aanduiden.js"></script>
+  <script src="js/types/slepen.js"></script>
+  <script src="js/types/volgorde.js"></script>
+  <script src="js/types/schuifregelaar.js"></script>
+  <script src="js/types/tekenen.js"></script>
+  <script src="js/types/verbinden.js"></script>
+  <script src="js/types/invullen.js"></script>
+  <script src="js/types/lastschema.js"></script>
+  <script src="js/types/rijstroken.js"></script>
+  <!-- interactieve spelvormen van Tibe -->
+  <script src="js/types/interactief.js"></script>
+  <script src="js/types/doe.js"></script>
+  <script src="js/types/kerflookup.js"></script>
+  <script src="js/types/cycli.js"></script>
+
+  <!-- 3. Inhoud: elk groepslid werkt enkel in zijn eigen bestand -->
+  <script src="inhoud/eline.js"></script>
+  <script src="inhoud/tibe.js"></script>
+  <script src="inhoud/tibe-hviii.js"></script>
+  <script src="inhoud/tibe-hix.js"></script>
+  <script src="inhoud/tibe-hx.js"></script>
+  <script src="inhoud/tibe-hxi.js"></script>
+  <script src="inhoud/tibe-hxi-aanvullend.js"></script>
+  <script src="inhoud/tibe-hxii.js"></script>
+  <script src="inhoud/tibe-hxiii.js"></script>
+  <script src="inhoud/kidd.js"></script>
+  <script src="inhoud/mountassir.js"></script>
+</body>
+</html>
