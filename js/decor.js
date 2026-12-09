@@ -61,6 +61,25 @@
   var PLOEG = ['balk', 'bout', 'pyloon'];
 
   function oog(x, y, stemming, i) {
+    if (stemming === 'verliefd') {
+      return '<path class="fig-oog" d="M' + x + ' ' + (y + 3) + ' l-3.6 -3.6 a2 2 0 0 1 3.6 -2.2 a2 2 0 0 1 3.6 2.2 z" fill="#ff4f7b"/>';
+    }
+    if (stemming === 'slaperig') {
+      return '<path class="fig-oog" d="M' + (x - 3.5) + ' ' + y + ' q3.5 2.5 7 0" fill="none" stroke="' + INKT + '" stroke-width="2" stroke-linecap="round"/>';
+    }
+    if (stemming === 'duizelig') {
+      return '<path class="fig-oog fig-spiraal" style="transform-box:view-box;transform-origin:' + x + 'px ' + y + 'px" d="M' + x + ' ' + y + ' m0 -1 a1 1 0 1 1 -1 1 a2 2 0 1 1 2 2 a3 3 0 1 1 -3 -3 a4 4 0 1 1 4 4" fill="none" stroke="' + INKT + '" stroke-width="1.3" stroke-linecap="round"/>';
+    }
+    if (stemming === 'lach') return oog(x, y, 'juich', i);
+    if (stemming === 'boos') {
+      return '<g class="fig-oog"><ellipse cx="' + x + '" cy="' + (y + 1) + '" rx="3.6" ry="3.4" fill="#fff"/><circle cx="' + x + '" cy="' + (y + 1.6) + '" r="1.9" fill="' + INKT + '"/>' +
+        '<path d="M' + (x - 4.5) + ' ' + (y - (i ? 5.5 : 3)) + ' L' + (x + 4.5) + ' ' + (y - (i ? 3 : 5.5)) + '" stroke="' + INKT + '" stroke-width="2.4" stroke-linecap="round"/></g>';
+    }
+    if (stemming === 'verdrietig') {
+      return '<g class="fig-oog"><ellipse cx="' + x + '" cy="' + y + '" rx="4" ry="4.6" fill="#fff"/><circle cx="' + x + '" cy="' + (y + 1.2) + '" r="2" fill="' + INKT + '"/>' +
+        '<path d="M' + (x - 4) + ' ' + (y - (i ? 4.5 : 6.5)) + ' L' + (x + 4) + ' ' + (y - (i ? 6.5 : 4.5)) + '" stroke="' + INKT + '" stroke-width="1.8" stroke-linecap="round"/></g>';
+    }
+    if (stemming === 'verrast') return oog(x, y, 'bang', i);
     if (stemming === 'kapot') {
       return '<path class="fig-oog" d="M' + (x - 3) + ' ' + (y - 3) + ' l6 6 M' + (x + 3) + ' ' + (y - 3) + ' l-6 6" stroke="' + INKT + '" stroke-width="2.2" stroke-linecap="round"/>';
     }
@@ -75,6 +94,13 @@
   }
   function mond(x, y, stemming) {
     switch (stemming) {
+      case 'lach': return '<path d="M' + (x - 6) + ' ' + (y - 1) + ' q6 10 12 0 z" fill="' + INKT + '"/><path d="M' + (x - 3) + ' ' + (y + 3) + ' q3 2.5 6 0" fill="#ff7b8a"/>';
+      case 'verliefd': return '<path d="M' + (x - 3.5) + ' ' + y + ' q3.5 3.5 7 0" fill="none" stroke="' + INKT + '" stroke-width="2" stroke-linecap="round"/><circle cx="' + (x - 8) + '" cy="' + (y - 2) + '" r="2.2" fill="#ff8fab" opacity=".7"/><circle cx="' + (x + 8) + '" cy="' + (y - 2) + '" r="2.2" fill="#ff8fab" opacity=".7"/>';
+      case 'boos': return '<path d="M' + (x - 4) + ' ' + (y + 2.5) + ' q4 -4 8 0" fill="none" stroke="' + INKT + '" stroke-width="2.2" stroke-linecap="round"/>';
+      case 'verdrietig': return '<path d="M' + (x - 4) + ' ' + (y + 3) + ' q4 -3.5 8 0" fill="none" stroke="' + INKT + '" stroke-width="2" stroke-linecap="round"/>';
+      case 'slaperig': return '<ellipse cx="' + x + '" cy="' + (y + 1) + '" rx="1.8" ry="1.4" fill="' + INKT + '"/>';
+      case 'duizelig': return '<path d="M' + (x - 5) + ' ' + (y + 1) + ' q2.5 -3 5 0 t5 0" fill="none" stroke="' + INKT + '" stroke-width="1.8" stroke-linecap="round"/>';
+      case 'verrast': return '<ellipse cx="' + x + '" cy="' + (y + 1.5) + '" rx="3" ry="4" fill="' + INKT + '"/>';
       case 'juich': return '<path d="M' + (x - 5) + ' ' + y + ' q5 8 10 0 z" fill="' + INKT + '"/><path d="M' + (x - 2.5) + ' ' + (y + 3.2) + ' q2.5 2 5 0" fill="#ff7b8a"/>';
       case 'bang': return '<ellipse cx="' + x + '" cy="' + (y + 1) + '" rx="2.6" ry="3.4" fill="' + INKT + '"/>';
       case 'kapot': return '<path d="M' + (x - 5) + ' ' + (y + 1) + ' q1.7 -2 3.3 0 t3.3 0 t3.3 0" fill="none" stroke="' + INKT + '" stroke-width="1.8" stroke-linecap="round"/>';
@@ -84,7 +110,11 @@
   function arm(a, kant, stemming) {
     // kant: -1 links, 1 rechts. Eindpunt van de hand volgens de stemming.
     var ex, ey, c;
-    if (stemming === 'juich') { ex = a[0] + kant * 9; ey = a[1] - 20; }
+    if (stemming === 'juich' || stemming === 'lach' || stemming === 'verrast') { ex = a[0] + kant * 9; ey = a[1] - 20; }
+    else if (stemming === 'boos') { ex = a[0] + kant * 4; ey = a[1] + 9; }
+    else if (stemming === 'verliefd') { ex = a[0] - kant * 4; ey = a[1] + 6; }
+    else if (stemming === 'verdrietig' || stemming === 'slaperig') { ex = a[0] + kant * 3; ey = a[1] + 14; }
+    else if (stemming === 'duizelig') { ex = a[0] + kant * 13; ey = a[1] + (kant < 0 ? -6 : 8); }
     else if (stemming === 'bang') { ex = a[0] + kant * 13; ey = a[1] - 12; }
     else if (stemming === 'kapot') { ex = a[0] + kant * 10; ey = a[1] + 8; }
     else { ex = a[0] + kant * 7; ey = a[1] + 13; }
@@ -106,12 +136,63 @@
     var lijf = f.lijf.replace(/fill="K"/g, 'fill="' + f.kleur + '" class="fig-vorm"').replace(/fill="K2"/g, 'fill="' + f.donker + '" class="fig-vorm"');
     var barst = stemming === 'kapot' ? '<path d="M34 16 l-4 9 l5 4 l-6 10" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>' : '';
     return maak(
-      '<svg class="fig fig-' + naam + ' fig-' + stemming + (opties.klasse ? ' ' + opties.klasse : '') + '" xmlns="' + NS + '" viewBox="0 0 60 80" aria-hidden="true">' +
+      '<svg class="fig fig-' + naam + ' fig-' + stemming + (opties.klasse ? ' ' + opties.klasse : '') + '" xmlns="' + NS + '" viewBox="0 0 60 80" aria-hidden="true">' + effect(stemming) +
       '<ellipse class="fig-schaduw" cx="30" cy="78.5" rx="16" ry="2.4" fill="#000" opacity=".18"/>' +
       '<g class="fig-hupje">' + benen(f.been) + arm(f.arm[0], -1, stemming) + arm(f.arm[1], 1, stemming) +
       '<g class="fig-lijf">' + lijf + barst + oog(f.ogen[0][0], f.ogen[0][1], stemming, 0) + oog(f.ogen[1][0], f.ogen[1][1], stemming, 1) + mond(f.mond[0], f.mond[1], stemming) + '</g>' +
       '</g></svg>');
   }
+
+  // Visueel effect boven het hoofd bij een emotie (hartjes, stoom, tranen, Zzz, sterretjes, haha, uitroepteken)
+  function effect(stemming) {
+    switch (stemming) {
+      case 'verliefd': return '<g class="eff eff-hart">' + [[14, 6, 1], [44, 2, .8], [30, -4, 1.2]].map(function (h, i) {
+        return '<path style="--i:' + i + '" d="M' + h[0] + ' ' + h[1] + ' l-4 -4 a2.3 2.3 0 0 1 4 -2.6 a2.3 2.3 0 0 1 4 2.6 z" fill="#ff4f7b" transform="scale(' + h[2] + ')" transform-origin="' + h[0] + ' ' + h[1] + '"/>'; }).join('') + '</g>';
+      case 'boos': return '<g class="eff eff-stoom" fill="#e9eef3">' + [[10, 8], [50, 8]].map(function (p, i) {
+        return '<g style="--i:' + i + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="4"/><circle cx="' + (p[0] + (i ? 3 : -3)) + '" cy="' + (p[1] - 5) + '" r="3"/><circle cx="' + (p[0] + (i ? 5 : -5)) + '" cy="' + (p[1] - 10) + '" r="2"/></g>'; }).join('') + '</g>';
+      case 'verdrietig': return '<g class="eff eff-traan" fill="#4fb3ff">' + [[22, 42], [38, 42]].map(function (p, i) {
+        return '<path style="--i:' + i + '" d="M' + p[0] + ' ' + p[1] + ' q-2.5 4 0 5.5 q2.5 -1.5 0 -5.5 z"/>'; }).join('') + '</g>';
+      case 'slaperig': return '<g class="eff eff-zzz" fill="#ffffff" font-weight="900" font-family="system-ui,sans-serif" stroke="' + INKT + '" stroke-width=".6">' +
+        '<text style="--i:0" x="40" y="10" font-size="9">Z</text><text style="--i:1" x="47" y="2" font-size="7">z</text><text style="--i:2" x="52" y="-5" font-size="5.5">z</text></g>';
+      case 'duizelig': return '<g class="eff eff-sterren" style="transform-origin:30px 6px">' + [0, 120, 240].map(function (h) {
+        var x = 30 + 14 * Math.cos(h * Math.PI / 180), y = 6 + 4 * Math.sin(h * Math.PI / 180);
+        return '<path d="M' + x + ' ' + (y - 4) + ' l1.2 2.8 3 .3 -2.3 2 .7 3 -2.6 -1.6 -2.6 1.6 .7 -3 -2.3 -2 3 -.3 z" fill="#ffd23f" stroke="' + INKT + '" stroke-width=".5"/>'; }).join('') + '</g>';
+      case 'lach': return '<g class="eff eff-haha" fill="#ffffff" font-weight="900" font-family="system-ui,sans-serif" stroke="' + INKT + '" stroke-width=".6" font-size="8">' +
+        '<text style="--i:0" x="-6" y="14">HA</text><text style="--i:1" x="46" y="8">HA</text></g>';
+      case 'verrast': return '<g class="eff eff-uitroep"><path d="M27 -10 h6 l-1 12 h-4 z" fill="#ffd23f" stroke="' + INKT + '" stroke-width="1"/><circle cx="30" cy="6" r="2.4" fill="#ffd23f" stroke="' + INKT + '" stroke-width="1"/></g>';
+      case 'juich': return '';
+      default: return '';
+    }
+  }
+  var EMOTIES = ['verliefd', 'boos', 'verdrietig', 'slaperig', 'duizelig', 'lach', 'verrast', 'juich', 'bang'];
+
+  /* ---------- Reddende engel met harp ---------- */
+  function engel() {
+    return maak('<svg class="engel" xmlns="' + NS + '" viewBox="0 0 120 150" aria-hidden="true">' +
+      '<g class="engel-vleugel engel-vleugel-l" style="transform-origin:52px 70px"><path d="M52 70 Q18 40 6 66 Q20 66 14 80 Q28 76 26 92 Q40 82 52 84 Z" fill="#ffffff" stroke="#bfe3fb" stroke-width="2"/></g>' +
+      '<g class="engel-vleugel engel-vleugel-r" style="transform-origin:68px 70px"><path d="M68 70 Q102 40 114 66 Q100 66 106 80 Q92 76 94 92 Q80 82 68 84 Z" fill="#ffffff" stroke="#bfe3fb" stroke-width="2"/></g>' +
+      '<path d="M44 64 L76 64 L88 128 Q60 136 32 128 Z" fill="#e8f6ff"/><path d="M45 92 H75" stroke="#ffd23f" stroke-width="4"/>' +
+      '<circle cx="60" cy="46" r="16" fill="#ffe0bd"/>' +
+      '<path d="M53 46 q3 -3 6 0 M61 46 q3 -3 6 0" fill="none" stroke="' + INKT + '" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M54 53 q6 5 12 0" fill="none" stroke="' + INKT + '" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="50" cy="52" r="2.6" fill="#ff9fb3" opacity=".8"/><circle cx="70" cy="52" r="2.6" fill="#ff9fb3" opacity=".8"/>' +
+      '<path d="M44 40 Q60 22 76 40 Q70 30 60 30 Q50 30 44 40 Z" fill="#ffd56b"/>' +
+      '<ellipse class="engel-halo" cx="60" cy="22" rx="15" ry="4.5" fill="none" stroke="#ffd23f" stroke-width="3.5"/>' +
+      '<g class="engel-harp"><path d="M70 74 Q96 70 92 104 L76 112 Q78 92 70 74 Z" fill="none" stroke="#e0a400" stroke-width="4.5" stroke-linejoin="round"/>' +
+      '<g stroke="#fff3c4" stroke-width="1.2"><line x1="74" y1="80" x2="77" y2="108"/><line x1="79" y1="77" x2="81" y2="106"/><line x1="84" y1="76" x2="85" y2="104"/><line x1="89" y1="78" x2="89" y2="102"/></g></g>' +
+      '<circle cx="74" cy="92" r="4" fill="#ffe0bd"/><circle cx="46" cy="88" r="4" fill="#ffe0bd"/>' +
+      '</svg>');
+  }
+
+  /* ---------- Kleine vliegtuigjes (startscherm), neus naar rechts ---------- */
+  var VLIEGTUIGEN = {
+    propeller: '<svg class="vliegtuig" xmlns="' + NS + '" viewBox="0 0 60 26"><path d="M8 13 Q8 9 14 9 H44 Q52 9 54 13 Q52 17 44 17 H14 Q8 17 8 13 Z" fill="#ef4b3f"/><path d="M24 13 L34 2 H38 L34 13 Z" fill="#c8362c"/><path d="M24 13 L34 24 H38 L34 13 Z" fill="#c8362c"/><path d="M6 13 L2 5 H7 L12 11 Z" fill="#c8362c"/><circle cx="46" cy="12" r="2" fill="#bfe8ff"/><rect class="prop" x="54" y="5" width="2.2" height="16" rx="1" fill="#4a5163"/></svg>',
+    lijnvliegtuig: '<svg class="vliegtuig" xmlns="' + NS + '" viewBox="0 0 80 26"><path d="M6 13 Q6 9 12 9 H66 Q76 10 78 13 Q76 16 66 17 H12 Q6 17 6 13 Z" fill="#ffffff"/><path d="M6 13 L2 2 H9 L18 10 Z" fill="#2f80ed"/><path d="M34 14 L46 24 H52 L46 14 Z" fill="#c9d0db"/><path d="M34 12 L46 4 H50 L44 12 Z" fill="#dfe4ea"/><g fill="#7fb8e8">' +
+      [22, 28, 34, 40, 46, 52, 58].map(function (x) { return '<rect x="' + x + '" y="11" width="3" height="2.4" rx="1"/>'; }).join('') + '</g><path d="M68 11 Q74 11 76 13 H68 Z" fill="#7fb8e8"/><rect x="6" y="15" width="60" height="2" fill="#2f80ed"/></svg>',
+    zakenjet: '<svg class="vliegtuig" xmlns="' + NS + '" viewBox="0 0 64 22"><path d="M8 11 Q8 8 13 8 H50 Q60 9 62 11 Q60 13 50 14 H13 Q8 14 8 11 Z" fill="#f4f4f6"/><path d="M8 11 L3 2 H8 L16 9 Z" fill="#4a5163"/><path d="M28 12 L38 20 H43 L37 12 Z" fill="#9aa3b2"/><ellipse cx="18" cy="8" rx="6" ry="2.6" fill="#9aa3b2"/><path d="M52 9.5 Q58 10 60 11 H52 Z" fill="#7fb8e8"/><path d="M8 13 H50" stroke="#ffc21a" stroke-width="1.6"/></svg>',
+    dubbeldekker: '<svg class="vliegtuig" xmlns="' + NS + '" viewBox="0 0 56 30"><rect x="18" y="4" width="20" height="3" rx="1.5" fill="#ffc21a"/><rect x="16" y="20" width="24" height="3" rx="1.5" fill="#ffc21a"/><path d="M24 7 L22 20 M32 7 L34 20" stroke="#6b4423" stroke-width="1.4"/><path d="M8 15 Q8 11 14 11 H40 Q46 11 48 15 Q46 18 40 18 H14 Q8 18 8 15 Z" fill="#3fbf5a"/><path d="M8 15 L3 8 H8 L13 13 Z" fill="#2c9a44"/><circle cx="30" cy="11" r="2.4" fill="#4a5163"/><rect class="prop" x="48" y="7" width="2.2" height="16" rx="1" fill="#4a5163"/></svg>'
+  };
+  function vliegtuig(soort) { return maak(VLIEGTUIGEN[soort] || VLIEGTUIGEN.propeller); }
 
   /* ---------- Auto's (vlak, zonder omlijning) ---------- */
   var KLEUREN = ['#ef4b3f', '#ffffff', '#2f80ed', '#ffc21a', '#3fbf5a', '#9b6bff', '#ff7a1a'];
@@ -399,5 +480,6 @@
 
   window.Spel = window.Spel || {};
   Spel.decor = { figuur: figuur, ploeg: PLOEG, cast: Object.keys(FIG), brug: brug, brugtypes: BRUGTYPES, balk: balk, vallend: vallend,
-    vallers: Object.keys(VALLERS), podiumBrug: podiumBrug, instorting: instorting, wolk: wolk, werkman: werkman };
+    vallers: Object.keys(VALLERS), podiumBrug: podiumBrug, instorting: instorting, wolk: wolk,
+    emoties: EMOTIES, engel: engel, vliegtuig: vliegtuig, vliegtuigen: Object.keys(VLIEGTUIGEN), werkman: werkman };
 })();

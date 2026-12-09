@@ -52,6 +52,8 @@
   };
 
   // Getal in Belgische notatie (komma als decimaalteken)
+  // Punten: altijd een geheel getal met duizendtallen (1.250 pt)
+  Spel.punten = function (x) { return Math.round(Number(x) || 0).toLocaleString('nl-BE', { maximumFractionDigits: 0 }); };
   Spel.getal = function (x, decimalen) {
     var d = decimalen === undefined ? 1 : decimalen;
     return Number(x).toLocaleString('nl-BE', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -308,7 +310,74 @@
       : el('span', { class: 'levens', 'aria-label': vol + ' levens' }, '♥'.repeat(vol) + '♡'.repeat(leeg));
     return el('div', { class: 'statusbalk' },
       levens,
-      el('span', { class: 'score', text: Spel.getal(st.score, 1) + ' pt' }));
+      el('span', { class: 'score', text: Spel.punten(st.score) + ' pt' }));
+  }
+
+  // Startscherm: tik op een figuurtje en het toont een willekeurige emotie, met een uitdrukking, iets visueels en een geluidje
+  function emotieFiguur(n, i, emotie) {
+    var f = Spel.decor.figuur(n, emotie || (i === 2 ? 'juich' : 'blij'), { klasse: emotie ? 'fig-emotie' : '' });
+    f.style.setProperty('--i', i);
+    f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0');
+    f.setAttribute('aria-label', 'Tik op ' + n);
+    var doe = function (e) {
+      if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      var lijst = Spel.decor.emoties.filter(function (x) { return x !== f.dataset.emotie; });
+      var nieuw = kies(lijst);
+      var g = emotieFiguur(n, i, nieuw);
+      g.dataset.emotie = nieuw;
+      f.replaceWith(g);
+      if (Spel.geluid) Spel.geluid(nieuw === 'juich' ? 'juich' : nieuw);
+      clearTimeout(f._terug);
+      g._terug = setTimeout(function () { if (g.isConnected) g.replaceWith(emotieFiguur(n, i)); }, 2600);
+    };
+    f.addEventListener('click', doe);
+    f.addEventListener('keydown', doe);
+    return f;
+  }
+
+  // Startscherm: om de C.vliegtuigInterval seconden een kans C.vliegtuigKans dat er een klein vliegtuigje overvliegt,
+  // achter de tekst maar voor de brug, met een witte rookpluim die vervaagt
+  function vliegtuigen(sch, achter) {
+    var lucht = el('div', { class: 'start-lucht', 'aria-hidden': 'true' });
+    sch.insertBefore(lucht, achter.nextSibling);
+    var iv = setInterval(function () {
+      if (!lucht.isConnected) { clearInterval(iv); return; }
+      if (Math.random() < (C.vliegtuigKans || 0)) vlieg(lucht);
+    }, (C.vliegtuigInterval || 20) * 1000);
+    return lucht;
+  }
+  function vlieg(lucht) {
+    var soort = kies(Spel.decor.vliegtuigen);
+    var maten = { propeller: 38, lijnvliegtuig: 54, zakenjet: 42, dubbeldekker: 36 };
+    var w = maten[soort] || 40, B = lucht.clientWidth, H = lucht.clientHeight;
+    var naarRechts = Math.random() < 0.5;
+    var hoogte = H * (0.06 + Math.random() * 0.4);
+    var stijg = (Math.random() - 0.5) * H * 0.12;       // vliegt licht schuin
+    var duur = (soort === 'lijnvliegtuig' || soort === 'zakenjet' ? 9 : 13) + Math.random() * 4;
+    var v = el('div', { class: 'vlieger vlieger-' + soort });
+    v.appendChild(Spel.decor.vliegtuig(soort));
+    v.style.width = w + 'px';
+    lucht.appendChild(v);
+    var t0 = performance.now(), laatstePluim = 0;
+    (function stap(nu) {
+      if (!lucht.isConnected) return;
+      var f = (nu - t0) / (duur * 1000);
+      if (f >= 1) { v.remove(); return; }
+      var x = naarRechts ? -w - 10 + f * (B + 2 * w + 20) : B + 10 - f * (B + 2 * w + 20);
+      var y = hoogte + stijg * f + Math.sin(f * 9) * 2;
+      v.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)' + (naarRechts ? '' : ' scaleX(-1)');
+      if (nu - laatstePluim > 70) {
+        laatstePluim = nu;
+        var staart = naarRechts ? x + 2 : x + w - 2;
+        var p = el('i', { class: 'rookpluim' });
+        var r = 3 + Math.random() * 2;
+        p.style.cssText = 'left:' + (staart - r).toFixed(1) + 'px;top:' + (y + w * 0.2 - r).toFixed(1) + 'px;width:' + 2 * r + 'px;height:' + 2 * r + 'px';
+        lucht.insertBefore(p, lucht.firstChild);
+        setTimeout(function () { p.remove(); }, 3200);
+      }
+      requestAnimationFrame(stap);
+    })(t0);
   }
 
   function startscherm() {
@@ -330,7 +399,7 @@
       st.pool = st.alle.filter(function (i) { return gekozen[Spel.hoofdstukVan(i)]; });
       if (!testmodus) bewaarKeuze(lijst);
       startKnop.disabled = !st.pool.length;
-      info.textContent = st.pool.length + ' van ' + st.alle.length + ' spelletjes gekozen' + (hs ? ' · highscore ' + Spel.getal(hs, 1) + ' pt' : '');
+      info.textContent = st.pool.length + ' van ' + st.alle.length + ' spelletjes gekozen' + (hs ? ' · highscore ' + Spel.punten(hs) + ' pt' : '');
       vakjes.forEach(function (v) { v.input.checked = !!gekozen[v.h]; });
     }
     var lijstEl = el('div', { class: 'hst-lijst' });
@@ -357,7 +426,7 @@
       titel.appendChild(el('span', { class: 'titel-letter', style: '--i:' + i, text: c }));
     });
     var ploeg = Spel.decor ? el('div', { class: 'ploeg-start' }, Spel.decor.cast.map(function (n, i) {
-      var f = Spel.decor.figuur(n, i === 2 ? 'juich' : 'blij'); f.style.setProperty('--i', i); return f;
+      return emotieFiguur(n, i);
     })) : null;
     // Aantal levens kiezen (1 tot 6)
     var levensKeuze = el('div', { class: 'levens-keuze', role: 'group', 'aria-label': 'Aantal levens' }, el('span', { class: 'levens-label', text: 'Levens' }));
@@ -393,6 +462,7 @@
         el('span', { class: 'brugtype-label', text: Spel.decor.brugtypes[type] }));
       var sch = app.querySelector('.scherm-start');
       sch.insertBefore(achter, sch.firstChild);
+      vliegtuigen(sch, achter);
       // wolken drijven traag door de lucht, achter het menu (bovenaan en boven de brug, niet achter de knoppen)
       var wolken = el('div', { class: 'start-wolken' });
       sch.insertBefore(wolken, sch.firstChild);
@@ -447,7 +517,7 @@
     var item = kiesItem();
     app.dataset.kleur = st.gespeeld % 6;   // elke ronde een andere achtergrondkleur (thema)
     var tussen = !!extra && !!Spel.decor;
-    var scoreEl = el('p', { class: 'tussen-score', text: Spel.getal(tussen && extra.vorige != null ? extra.vorige : st.score, 1) });
+    var scoreEl = el('p', { class: 'tussen-score', text: Spel.punten(tussen && extra.vorige != null ? extra.vorige : st.score) });
     var podium = null;
     if (Spel.decor) {
       var rij = el('div', { class: 'ploeg-rij' }, st.ploeg.map(function (n, i) {
@@ -462,7 +532,8 @@
     var scoreBlok = el('div', { class: 'tussen-blok' },
       el('p', { class: 'tussen-label', text: 'score' }),
       scoreEl,
-      tussen && extra.punten ? el('p', { class: 'tussen-plus', text: '+' + Spel.getal(extra.punten, 1) }) : null,
+      tussen && extra.punten ? el('p', { class: 'tussen-plus', text: '+' + Spel.punten(extra.punten) }) : null,
+      tussen && extra.reeksBonus ? el('p', { class: 'tussen-reeks', text: 'Reeks ×' + extra.reeks + '  +' + Spel.punten(extra.reeksBonus) }) : null,
       tussen ? spreukEl(kies(extra.fout ? SPREUK_FOUT : SPREUK_JUIST)) : null,
       tussen && extra.leven ? extra.leven : null);
     var instrBlok = el('div', { class: 'instructie-blok' },
@@ -483,7 +554,7 @@
       var van = extra.vorige != null ? extra.vorige : st.score, naar = st.score, t0 = performance.now(), D = 600, laatsteTel = 0;
       (function tel(nu) {
         var f = Math.min(1, ((nu || t0) - t0) / D);
-        scoreEl.textContent = Spel.getal(van + (naar - van) * f, 1);
+        scoreEl.textContent = Spel.punten(van + (naar - van) * f);
         if (naar > van && Spel.geluid && nu - laatsteTel > 70 && f < 1) { Spel.geluid('tel'); laatsteTel = nu; }
         if (f < 1) requestAnimationFrame(tel);
       })();
@@ -545,7 +616,7 @@
         el('div', { class: 'stop-kaart' },
           Spel.decor ? Spel.decor.figuur((st.ploeg && st.ploeg[0]) || 'kegel', 'bang', { klasse: 'stop-fig' }) : null,
           el('h2', { text: 'Spel verlaten?' }),
-          el('p', { text: 'Je score van ' + Spel.getal(st.score, 1) + ' pt gaat verloren.' }),
+          el('p', { text: 'Je score van ' + Spel.punten(st.score) + ' pt gaat verloren.' }),
           el('p', { class: 'stop-let-op', text: 'Let op: de tijd loopt intussen gewoon door!' }),
           el('div', { class: 'knoppenrij' }, nee, ja)));
       nee.addEventListener('click', function () { venster.remove(); });
@@ -590,7 +661,9 @@
     st.gespeeld++;
     var vorige = st.score;
     if (ok) {
-      var punten = C.puntPerSpel + (item.geenTimer ? 0 : C.maxBonus * rest / limiet);
+      st.juistNa = (st.juistNa || 0) + 1;
+      var reeksBonus = Math.min(Math.max(0, st.juistNa - 1) * (C.reeksBonus || 0), C.maxReeksBonus || 0);
+      var punten = Math.round(C.puntPerSpel + (item.geenTimer ? C.maxBonus / 2 : C.maxBonus * rest / limiet)) + reeksBonus;
       st.score += punten;
       st.geslaagd++;
       // Reeks: na levenTerugNaReeks juiste antwoorden na elkaar een verloren leven terug
@@ -600,18 +673,17 @@
         if (st.reeks >= nodig) { st.levens++; st.reeks = 0; stressMuziek(); if (Spel.geluid) Spel.geluid('leven'); leven = el('p', { class: 'leven-terug', text: nodig + ' keer juist na elkaar: je krijgt een leven terug! ♥' }); }
         else { var nog = nodig - st.reeks; leven = el('p', { class: 'reeks-info', text: 'Nog ' + nog + ' keer juist na elkaar voor een extra leven' }); }
       } else st.reeks = 0;
-      st.juistNa = (st.juistNa || 0) + 1;
       if (Spel.muziek && Spel.muziek.tempo) Spel.muziek.tempo(1 + Math.min(st.juistNa, 10) * 0.03);   // muziek versnelt bij een reeks
       if (Spel.geluid && !(leven && leven.className === 'leven-terug')) Spel.geluid('juich');
       // showCorrect: ook bij een juist antwoord de oplossing en uitleg tonen (de speler tikt zelf op Verder)
       var toon = !!item.showCorrect;
-      var verder = function () { volgendeRonde({ vorige: vorige, punten: punten, leven: leven }); };
+      var verder = function () { volgendeRonde({ vorige: vorige, punten: punten, leven: leven, reeksBonus: reeksBonus, reeks: st.juistNa }); };
       if (!toon) { verder(); return; }
       var jsch = scherm('juist',
         statusbalk(),
         Spel.decor ? Spel.decor.figuur(kies(Spel.decor.cast), 'juich', { klasse: 'fig-groot' }) : null,
         el('h2', { class: 'juist-titel', text: 'Juist!' }),
-        el('p', { class: 'juist-punten', text: '+' + Spel.getal(punten, 1) + ' pt' }),
+        el('p', { class: 'juist-punten', text: '+' + Spel.punten(punten) + ' pt' }),
         leven,
         toon ? el('div', { class: 'blok' },
           el('p', { class: 'meerregelig', text: info.juist || juistTekst(item) || '' }),
@@ -632,11 +704,11 @@
     st.juistNa = 0;
     if (Spel.muziek && Spel.muziek.tempo) Spel.muziek.tempo(1);
     st.fouten.push(item);
-    plet(item, info);
+    plet(item, info, Math.random() < (C.engelKans || 0));
   }
 
   // Een leven kwijt: een stalen ligger valt op een figuurtje van de bouwploeg (cartoon), daarna de feedback
-  function plet(item, info) {
+  function plet(item, info, engel) {
     if (!Spel.decor) { feedback(item, info); return; }
     var naam = st.ploeg[Math.max(0, st.levens)] || Spel.decor.ploeg[0];
     var fig = Spel.decor.figuur(naam, 'bang', { klasse: 'fig-groot' });
@@ -653,7 +725,36 @@
       var kapot = Spel.decor.figuur(naam, 'kapot', { klasse: 'fig-groot fig-geplet' });
       fig.replaceWith(kapot); s.classList.add('geplet');
     }, 350 + 800);
+    if (engel && Spel.decor.engel) { redEngel(s, naam, item, info); return; }
     setTimeout(function () { feedback(item, info, true); }, (C.pletDuur || 1.6) * 1000);
+  }
+
+  // Zeldzaam (kans C.engelKans): een reddende engel daalt uit de hemel en wekt het geplette figuurtje weer tot leven met haar harp
+  function redEngel(s, naam, item, info) {
+    var podium = s.querySelector('.plet-podium');
+    var hemel = el('div', { class: 'engel-licht' });
+    var engel = el('div', { class: 'engel-wrap' }, Spel.decor.engel());
+    setTimeout(function () {
+      s.classList.add('engel-komt');
+      podium.appendChild(hemel); podium.appendChild(engel);
+      var naamEl = s.querySelector('.plet-naam'); if (naamEl) naamEl.textContent = 'Wacht… wat hoor ik daar?';
+    }, 2000);
+    setTimeout(function () { if (Spel.geluid) Spel.geluid('harp'); engel.classList.add('speelt'); }, 3300);
+    setTimeout(function () {
+      // het leven komt terug
+      st.levens = Math.min(st.max, st.levens + 1);
+      stressMuziek();
+      var oud = s.querySelector('.fig-geplet');
+      var levend = Spel.decor.figuur(naam, 'juich', { klasse: 'fig-groot fig-herrezen' });
+      if (oud) oud.replaceWith(levend);
+      podium.appendChild(el('div', { class: 'engel-glitter' }, [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return el('i', { style: '--i:' + i }); })));
+      s.classList.add('gered');
+      var t = s.querySelector('.plet-titel'); if (t) t.textContent = 'Gered!';
+      var naamEl = s.querySelector('.plet-naam'); if (naamEl) naamEl.textContent = 'Een reddende engel geeft je je leven terug!';
+      if (Spel.geluid) Spel.geluid('leven');
+    }, 4600);
+    setTimeout(function () { engel.classList.add('vertrekt'); }, 6000);
+    setTimeout(function () { feedback(item, Object.assign({}, info, { gered: true }), true); }, 7000);
   }
 
   function feedback(item, info, stil) {
@@ -666,8 +767,10 @@
       statusbalk(),
       inhoud,
       el('div', { class: 'feedback-kop' },
-        Spel.decor ? Spel.decor.figuur(st.ploeg[Math.max(0, st.levens)] || 'balk', 'kapot', { klasse: 'fig-feedback' }) : null,
+        Spel.decor ? (info.gered ? Spel.decor.figuur(st.ploeg[Math.max(0, st.levens - 1)] || 'balk', 'blij', { klasse: 'fig-feedback' })
+          : Spel.decor.figuur(st.ploeg[Math.max(0, st.levens)] || 'balk', 'kapot', { klasse: 'fig-feedback' })) : null,
         el('h2', { class: 'feedback-titel', text: info.reden === 'tijd' ? 'Tijd op!' : 'Fout!' })),
+      info.gered ? el('p', { class: 'engel-melding', text: 'De engel heeft je leven gered – maar het antwoord was wel fout:' }) : null,
       juist ? el('div', { class: 'blok' }, el('h3', { text: 'Juiste antwoord' }), el('p', { class: 'meerregelig', text: juist })) : null,
       info.bericht ? el('p', { class: 'meerregelig', text: info.bericht }) : null,
       item.feedbackAfbeelding ? el('img', { class: 'interactief-oplossing', src: item.feedbackAfbeelding, alt: '' }) : null,
@@ -707,7 +810,7 @@
   }
 
   function einde() {
-    var score = Math.round(st.score * 10) / 10;
+    var score = Math.round(st.score);
     var hs = leesHighscore();
     var nieuw = !testmodus && score > hs;
     if (nieuw) bewaarHighscore(score);
@@ -744,10 +847,10 @@
     });
     var MAX = 6, extra = volgorde.length - MAX;
     var inhoud = el('div', { class: 'einde-inhoud' },
-      el('p', { class: 'eindscore', text: Spel.getal(score, 1) + ' pt' }),
+      el('p', { class: 'eindscore', text: Spel.punten(score) + ' pt' }),
       el('p', { class: 'info', text: st.geslaagd + ' van ' + st.gespeeld + ' spelletjes geslaagd' }),
       nieuw ? el('p', { class: 'highscore-nieuw', text: 'Nieuwe highscore!' })
-            : (hs ? el('p', { class: 'info', text: 'Highscore: ' + Spel.getal(hs, 1) + ' pt' }) : null),
+            : (hs ? el('p', { class: 'info', text: 'Highscore: ' + Spel.punten(hs) + ' pt' }) : null),
       el('div', { class: 'blok brug-vergelijking' },
         el('h3', { text: 'Jouw brug' }),
         el('p', { class: 'brug-naam', text: brug.naam }),
@@ -820,7 +923,7 @@
 
   /* ---------- Highscore (lokaal per toestel) ---------- */
 
-  var HS_SLEUTEL = 'bruggenbouw-spel-highscore';
+  var HS_SLEUTEL = 'bruggenbouw-spel-highscore-v2';   // v2: nieuwe puntentelling (100 pt per spel)
   function leesHighscore() {
     try { return parseFloat(localStorage.getItem(HS_SLEUTEL)) || 0; } catch (e) { return 0; }
   }

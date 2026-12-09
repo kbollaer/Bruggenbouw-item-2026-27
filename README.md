@@ -28,7 +28,7 @@ Leerspel voor het vak Bruggenbouw (UGent), in de stijl van *Dumb Ways to Die*: k
 | Levens | 3, doorspelen tot ze op zijn; na 4 juiste antwoorden na elkaar krijg je een verloren leven terug (`levenTerugNaReeks`) |
 | Volgorde | eerst een minigame, dan een flashcard, daarna willekeurig |
 | Tijd | 40 s + 1 s per woord op het scherm; spelletjes met een eigen `tijd`: 90 s + 1 s per woord (nooit minder dan die eigen tijd); geen versnelling; `geenTimer: true` = geen aftelklok |
-| Score | 1 punt per geslaagd spel + tot 0,5 bonus voor de resterende tijd |
+| Score | 100 punten per geslaagd spel + tot 50 tijdbonus + reeksbonus (10 per juist antwoord na elkaar, max. 100) |
 | Na een fout | feedbackscherm (timer staat stil): juiste antwoord, uitleg, bron; **Verder** meteen klikbaar, na 20 s automatisch verder |
 | Hoofdstukken | op het startscherm aan te vinken (onthouden op het toestel); hoofdstuk = veld `hoofdstuk`, anders afgeleid uit de id of de bron |
 | Zo werkt het | kader onder de instructie met de bediening van de spelvorm; eigen tekst met het veld `bediening` |

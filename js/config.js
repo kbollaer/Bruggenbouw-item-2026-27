@@ -44,9 +44,17 @@ window.SPEL_CONFIG = {
     'mountassir-ht24-v24', 'mountassir-ht24-v30'
   ],
 
-  // Score: 1 punt per geslaagd spel + bonus tot maxBonus, evenredig met de resterende tijd.
-  puntPerSpel: 1,
-  maxBonus: 0.5,
+  // Score: 100 punten per geslaagd spel + tijdbonus tot maxBonus (evenredig met de resterende tijd)
+  // + reeksbonus: per juist antwoord na elkaar reeksBonus extra, tot maxReeksBonus.
+  puntPerSpel: 100,
+  maxBonus: 50,
+  reeksBonus: 10,
+  maxReeksBonus: 100,
+  // Kans dat bij een fout antwoord een reddende engel het leven terug geeft
+  engelKans: 1 / 40,
+  // Startscherm: elke vliegtuigInterval seconden een kans vliegtuigKans dat er een vliegtuigje overvliegt
+  vliegtuigKans: 1 / 5,
+  vliegtuigInterval: 20,
 
   // Duur van de tussenschermen (s)
   overgangDuur: 1.5,     // scherm met de instructie vóór elk spel
@@ -66,11 +74,11 @@ window.SPEL_CONFIG = {
    */
   brugSchaal: [
     { vanaf: 0,  naam: 'Kokerbrug', foto: 'img/bruggen/kokerbrug.jpg', fotoBron: 'Kokerbrug – syllabus fig. 2.5',                    tekst: 'Overspanning 10–20 m. Solide, maar je raakt nog niet over de autosnelweg.' },
-    { vanaf: 3,  naam: 'Iron Bridge (1779)', foto: 'img/bruggen/iron-bridge.jpg', fotoBron: 'Ironbridge, Engeland – syllabus fig. 2.2',            tekst: 'De eerste gietijzeren brug, centrale overspanning 30 m. Het begin van de industriële revolutie in de bruggenbouw.' },
-    { vanaf: 6,  naam: 'Meervoudige balk-plaatbrug', foto: 'img/bruggen/balk-plaatbrug.jpg', fotoBron: 'Plaatbrug – syllabus fig. 2.6',    tekst: 'Prefab voorgespannen liggers tot 45 m: het werkpaard van Vlaanderen.' },
-    { vanaf: 10, naam: 'Sunshine Skyway Bridge (1987)', foto: 'img/bruggen/sunshine-skyway.jpg', fotoBron: 'Sunshine Skyway Bridge, VS – syllabus fig. 2.17', tekst: 'Tuibrug met een centrale overspanning van 366 m.' },
-    { vanaf: 15, naam: 'Sydney Harbour Bridge (1932)', foto: 'img/bruggen/sydney-harbour.jpg', fotoBron: 'Sydney Harbour Bridge, Australië – syllabus fig. 2.13',  tekst: 'Stalen boogbrug met een overspanning van 503 m.' },
-    { vanaf: 20, naam: 'Stonecutters Bridge (2009)', foto: 'img/bruggen/stonecutters.jpg', fotoBron: 'Stonecutters Bridge, Hong Kong – syllabus fig. 2.3',    tekst: 'Tuibrug in Hong Kong met een centrale overspanning van 1018 m.' },
-    { vanaf: 30, naam: '1915 Çanakkale Bridge (2022)', foto: 'img/bruggen/canakkale.jpg', fotoBron: '1915 Çanakkale Bridge, Turkije – syllabus fig. 2.14',  tekst: 'Hangbrug met een centrale overspanning van 2023 m: wereldtop!' }
+    { vanaf: 300, naam: 'Iron Bridge (1779)', foto: 'img/bruggen/iron-bridge.jpg', fotoBron: 'Ironbridge, Engeland – syllabus fig. 2.2',            tekst: 'De eerste gietijzeren brug, centrale overspanning 30 m. Het begin van de industriële revolutie in de bruggenbouw.' },
+    { vanaf: 600, naam: 'Meervoudige balk-plaatbrug', foto: 'img/bruggen/balk-plaatbrug.jpg', fotoBron: 'Plaatbrug – syllabus fig. 2.6',    tekst: 'Prefab voorgespannen liggers tot 45 m: het werkpaard van Vlaanderen.' },
+    { vanaf: 1000, naam: 'Sunshine Skyway Bridge (1987)', foto: 'img/bruggen/sunshine-skyway.jpg', fotoBron: 'Sunshine Skyway Bridge, VS – syllabus fig. 2.17', tekst: 'Tuibrug met een centrale overspanning van 366 m.' },
+    { vanaf: 1500, naam: 'Sydney Harbour Bridge (1932)', foto: 'img/bruggen/sydney-harbour.jpg', fotoBron: 'Sydney Harbour Bridge, Australië – syllabus fig. 2.13',  tekst: 'Stalen boogbrug met een overspanning van 503 m.' },
+    { vanaf: 2000, naam: 'Stonecutters Bridge (2009)', foto: 'img/bruggen/stonecutters.jpg', fotoBron: 'Stonecutters Bridge, Hong Kong – syllabus fig. 2.3',    tekst: 'Tuibrug in Hong Kong met een centrale overspanning van 1018 m.' },
+    { vanaf: 3000, naam: '1915 Çanakkale Bridge (2022)', foto: 'img/bruggen/canakkale.jpg', fotoBron: '1915 Çanakkale Bridge, Turkije – syllabus fig. 2.14',  tekst: 'Hangbrug met een centrale overspanning van 2023 m: wereldtop!' }
   ]
 };

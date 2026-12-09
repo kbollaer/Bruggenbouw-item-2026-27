@@ -376,3 +376,83 @@ body { background: var(--achtergrond-buiten); font-family: var(--lettertype); }
 .stop-kaart .knoppenrij { margin-top: .8rem; }
 .stop-kaart .knop { flex: 1 1 7rem; white-space: nowrap; font-size: .95rem; padding: .6rem .8rem; }
 .stop-ja { background: var(--fout); }
+
+/* ---------- Emoties van de figuurtjes (startscherm) ---------- */
+.ploeg-start .fig { cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
+.ploeg-start .fig:focus-visible { filter: drop-shadow(0 0 4px #fff); }
+.fig-emotie { animation: emotiePop .35s cubic-bezier(.3,1.6,.5,1); }
+@keyframes emotiePop { 0% { transform: scale(.75, 1.2); } 100% { transform: none; } }
+.fig .eff > * { transform-box: fill-box; transform-origin: center; }
+.eff-hart > * { animation: hartOp 1.3s ease-out infinite; animation-delay: calc(var(--i) * .3s); }
+@keyframes hartOp { 0% { opacity: 0; transform: translateY(6px) scale(.4); } 25% { opacity: 1; transform: translateY(0) scale(1.1); } 100% { opacity: 0; transform: translateY(-14px) scale(.9); } }
+.eff-stoom > g { animation: stoom .9s ease-out infinite; animation-delay: calc(var(--i) * .2s); transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes stoom { 0% { opacity: 0; transform: translateY(4px) scale(.5); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-8px) scale(1.2); } }
+.fig-boos .fig-hupje { animation: beef .18s linear infinite; }
+.fig-boos .fig-vorm { filter: saturate(1.4) hue-rotate(-12deg); }
+.eff-traan > * { animation: traan 1s ease-in infinite; animation-delay: calc(var(--i) * .45s); }
+@keyframes traan { 0% { opacity: 0; transform: translateY(0) scale(.6); } 20% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: translateY(26px); } }
+.fig-verdrietig .fig-hupje { animation: snik .7s ease-in-out infinite; transform-origin: 30px 78px; }
+@keyframes snik { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2px) scaleY(.97); } }
+.eff-zzz > * { animation: zzz 1.8s ease-out infinite; animation-delay: calc(var(--i) * .4s); }
+@keyframes zzz { 0% { opacity: 0; transform: translate(-3px, 4px) scale(.5); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(5px, -8px) scale(1.1); } }
+.fig-slaperig .fig-hupje { animation: knik 1.8s ease-in-out infinite; transform-origin: 30px 78px; }
+@keyframes knik { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(6deg); } }
+.fig-slaperig .fig-oog, .fig-verliefd .fig-oog, .fig-duizelig .fig-oog { animation: none; }
+.eff-sterren { animation: draai 1.1s linear infinite; transform-box: view-box; }
+.fig-spiraal { animation: draai .8s linear infinite !important; }
+@keyframes draai { to { transform: rotate(360deg); } }
+.fig-duizelig .fig-hupje { animation: tol 1.1s ease-in-out infinite; transform-origin: 30px 78px; }
+@keyframes tol { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+.eff-haha > * { animation: haha .5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.25s); }
+@keyframes haha { from { transform: translateY(0) rotate(-8deg); } to { transform: translateY(-4px) rotate(8deg); } }
+.fig-lach .fig-hupje { animation: juich .3s ease-in-out infinite alternate; }
+.eff-uitroep { animation: uitroep .45s cubic-bezier(.3,1.8,.5,1) both; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes uitroep { from { transform: scale(0); } to { transform: scale(1); } }
+.fig-verrast .fig-hupje { animation: schrik .35s ease-out both; transform-origin: 30px 78px; }
+@keyframes schrik { 0% { transform: translateY(0); } 40% { transform: translateY(-10px) scale(.95, 1.08); } 100% { transform: none; } }
+.fig-verliefd .fig-hupje { animation: wiegen 1.4s ease-in-out infinite; transform-origin: 30px 78px; }
+@keyframes wiegen { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+/* ---------- Vliegtuigjes op het startscherm: achter de tekst, voor de brug ---------- */
+.start-lucht { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+#app .scherm > .start-lucht { max-width: none; width: auto; margin: 0; }
+.vlieger { position: absolute; left: 0; top: 0; will-change: transform; }
+.vlieger .vliegtuig { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 1px 0 rgba(0,0,0,.12)); }
+.vliegtuig .prop { transform-box: fill-box; transform-origin: center; animation: prop .12s linear infinite; }
+@keyframes prop { 50% { transform: scaleY(.15); } }
+.rookpluim { position: absolute; border-radius: 50%; background: #fff; opacity: 0; animation: rook 3.1s ease-out forwards; }
+@keyframes rook { 0% { opacity: .85; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.6) translateY(-2px); } }
+
+/* ---------- Puntentelling ---------- */
+.tussen-reeks { margin: .1rem 0 0; color: #fff; font-weight: 900; font-size: 1rem; background: #ff7a3d; display: inline-block; padding: .1rem .7rem; border-radius: 999px;
+  transform: rotate(-3deg); box-shadow: 0 3px 0 rgba(0,0,0,.18); animation: popIn .4s .25s cubic-bezier(.3,1.6,.5,1) backwards; }
+
+/* ---------- Reddende engel ---------- */
+.plet-podium { position: relative; isolation: isolate; }
+.engel-licht { position: absolute; left: 50%; bottom: 0; width: 9rem; height: 100vh; transform: translateX(-50%); pointer-events: none; z-index: -1;
+  background: linear-gradient(to top, rgba(255,246,190,.85), rgba(255,246,190,.35) 60%, rgba(255,246,190,0)); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+  animation: lichtAan 1s ease-out both; }
+@keyframes lichtAan { from { opacity: 0; } to { opacity: 1; } }
+.engel-wrap { position: absolute; left: 50%; bottom: 6.5rem; width: 6.6rem; margin-left: -10.2rem; z-index: 3; animation: engelDaal 1.3s cubic-bezier(.2,.8,.3,1) both; }
+.engel-wrap .engel { display: block; width: 100%; height: auto; overflow: visible; animation: zweef 1.6s 1.3s ease-in-out infinite alternate; }
+@keyframes engelDaal { from { transform: translateY(-80vh); } to { transform: none; } }
+@keyframes zweef { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+.engel-vleugel { animation: fladder .35s ease-in-out infinite alternate; }
+.engel-vleugel-r { animation-direction: alternate-reverse; }
+@keyframes fladder { from { transform: rotate(-10deg); } to { transform: rotate(8deg); } }
+.engel-wrap.speelt .engel-harp line { animation: tokkel .12s linear infinite alternate; }
+@keyframes tokkel { to { transform: translateX(.8px); } }
+.engel-wrap.speelt::after { content: "♪ ♫ ♪"; position: absolute; right: -2.2rem; top: 2.2rem; font-size: 1.3rem; font-weight: 900; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.2);
+  animation: noten 1.2s ease-out infinite; }
+@keyframes noten { 0% { opacity: 0; transform: translateY(10px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-24px) rotate(10deg); } }
+.engel-wrap.vertrekt { animation: engelWeg 1s ease-in both; }
+@keyframes engelWeg { to { transform: translateY(-90vh); } }
+.scherm-plet.gered .plet-schaduw, .scherm-plet.gered .plet-valler, .scherm-plet.gered .plet-stof { opacity: 0; transition: opacity .4s; }
+.fig-herrezen { animation: herrijs .7s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes herrijs { from { transform: scale(.4, .2); filter: brightness(2); } to { transform: none; filter: none; } }
+.engel-glitter { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.engel-glitter i { position: absolute; left: 50%; bottom: 4rem; width: .7rem; height: .7rem; background: #ffd23f; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: glitter 1.2s ease-out both; animation-delay: calc(var(--i) * .05s); --hoek: calc(var(--i) * 45deg); }
+@keyframes glitter { from { opacity: 1; transform: rotate(var(--hoek)) translateY(0) scale(.5); } to { opacity: 0; transform: rotate(var(--hoek)) translateY(-5rem) scale(1.3); } }
+.engel-melding { font-weight: 900; color: #b8860b; background: #fff6c4; border-radius: .8rem; padding: .3rem .8rem; margin: .3rem auto; }
+.scherm-plet.gered { background-color: #3fbf5a; transition: background-color .6s; }

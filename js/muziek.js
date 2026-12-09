@@ -158,7 +158,21 @@
       ruis(t + 0.42, 0.3, 0.45, 300, hoofd);
       var b = toon(260, t + 0.6, 0.35, 'triangle', 0.18, hoofd); b.frequency.setValueAtTime(260, t + 0.6); b.frequency.exponentialRampToValueAtTime(130, t + 0.9);
     },
-    start: function (t) { ['G4', 'C5', 'E5', 'G5', 'C6'].forEach(function (n, i) { toon(hz(N[n]), t + i * 0.07, 0.14, 'square', 0.07, hoofd); }); }
+    start: function (t) { ['G4', 'C5', 'E5', 'G5', 'C6'].forEach(function (n, i) { toon(hz(N[n]), t + i * 0.07, 0.14, 'square', 0.07, hoofd); }); },
+    // Kleine geluidjes bij de emoties van de figuurtjes (MIDI-nummers)
+    verliefd: function (t) { [76, 79, 84].forEach(function (m, i) { var o = toon(hz(m), t + i * 0.1, 0.22, 'sine', 0.16, hoofd); o.frequency.exponentialRampToValueAtTime(hz(m + 2), t + i * 0.1 + 0.18); }); },
+    boos: function (t) { var o = toon(140, t, 0.32, 'sawtooth', 0.09, hoofd); o.frequency.linearRampToValueAtTime(110, t + 0.3); ruis(t + 0.05, 0.28, 0.12, 2500, hoofd); },
+    verdrietig: function (t) { var o = toon(hz(67), t, 0.55, 'triangle', 0.16, hoofd); o.frequency.exponentialRampToValueAtTime(hz(60), t + 0.5); },
+    slaperig: function (t) { var o = toon(180, t, 0.6, 'sine', 0.14, hoofd); o.frequency.linearRampToValueAtTime(120, t + 0.55); },
+    duizelig: function (t) { for (var i = 0; i < 6; i++) toon(hz(72 + (i % 2 ? 4 : 0) + i), t + i * 0.05, 0.08, 'square', 0.05, hoofd); },
+    lach: function (t) { [0, 1, 2].forEach(function (i) { var o = toon(hz(74 - i * 2), t + i * 0.11, 0.08, 'square', 0.07, hoofd); o.frequency.exponentialRampToValueAtTime(hz(70 - i * 2), t + i * 0.11 + 0.07); }); },
+    verrast: function (t) { var o = toon(400, t, 0.18, 'square', 0.08, hoofd); o.frequency.exponentialRampToValueAtTime(1300, t + 0.15); },
+    bang: function (t) { for (var i = 0; i < 5; i++) toon(hz(80 + (i % 2)), t + i * 0.04, 0.05, 'square', 0.05, hoofd); },
+    // Harp van de reddende engel: snelle opwaartse arpeggio's
+    harp: function (t) {
+      [60, 64, 67, 72, 76, 79, 84, 88, 91, 96].forEach(function (m, i) { toon(hz(m), t + i * 0.07, 0.9, 'triangle', 0.12, hoofd); toon(hz(m) * 2, t + i * 0.07, 0.4, 'sine', 0.03, hoofd); });
+      [72, 76, 79, 84].forEach(function (m) { toon(hz(m), t + 0.95, 1.4, 'sine', 0.06, hoofd); });
+    }
   };
   function geluid(naam) {
     if (!aan || !init() || !GELUIDEN[naam]) return;

@@ -1394,7 +1394,7 @@ Spel.registreer([
       "De excentrische ophanging is mogelijk doordat de verticale lijfplaten verhinderen dat er een torsiemoment ontstaat."
     ],
     "juist": 1,
-    "afbeelding": "img/mountassir-ht22-v29.png"
+    "afbeelding": "img/mountassir-ht22-v29-autos.png"
   },
   {
     "id": "mountassir-ht22-v30",
