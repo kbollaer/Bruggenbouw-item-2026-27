@@ -7,7 +7,13 @@
 (function () {
   'use strict';
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* geen offline */ }); });
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () { /* geen offline */ }); });
+    // Nieuwe versie van het spel geïnstalleerd? Herlaad meteen als de speler in het menu staat (nooit midden in een spel).
+    var hadController = !!navigator.serviceWorker.controller, herladen = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController || herladen) { hadController = true; return; }
+      if (document.querySelector('.scherm-start')) { herladen = true; location.reload(); }
+    });
   }
   var alsApp = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   var iOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
