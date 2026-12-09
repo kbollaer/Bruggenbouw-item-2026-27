@@ -3,10 +3,10 @@
  * Code (html/js/css): eerst online proberen, zodat aanpassingen meteen doorkomen; offline de bewaarde versie.
  * Afbeeldingen: uit de bewaarde versie als die er is (sneller, minder mobiele data), anders downloaden en bewaren.
  */
-var CACHE = 'bruggenbouw-v1';
+var CACHE = 'bruggenbouw-v2';
 var KERN = ['./', 'index.html', 'manifest.webmanifest',
   'css/basis.css', 'css/thema.css', 'css/interactief.css', 'css/thema-dwtd.css',
-  'js/config.js', 'js/engine.js', 'js/decor.js', 'js/muziek.js', 'js/app.js'];
+  'js/config.js', 'js/engine.js', 'js/decor.js', 'js/muziek.js', 'js/app.js', 'js/rekenmachine.js'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(KERN); }).then(function () { return self.skipWaiting(); }));

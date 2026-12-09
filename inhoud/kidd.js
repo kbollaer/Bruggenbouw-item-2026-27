@@ -644,7 +644,9 @@ var KiddSpel = (function () {
   /* 6. Brede verticale schuifregelaar met maatstreepjes */
   function verticaal(item, veld, klaar) {
     klaar = eenmaal(klaar); vraag(item, veld);
-    var H = 280, waarde = item.startwaarde !== undefined ? item.startwaarde : item.min;
+    // lager als er ook een rekenmachine onder staat, zodat alles op een gsm-scherm past zonder te klein te worden
+    var metRm = item.rekenmachine === true || ((window.SPEL_CONFIG || {}).rekenmachine || []).indexOf(item.id) >= 0;
+    var H = metRm ? 200 : 280, waarde = item.startwaarde !== undefined ? item.startwaarde : item.min;
     var rij = h('div', { style: 'display:flex;gap:1.5rem;align-items:center;justify-content:center;margin:0.5rem 0' });
     var spoor = h('div', { style: 'position:relative;width:110px;height:' + H + 'px;touch-action:none;cursor:pointer' });
     spoor.appendChild(h('div', { style: 'position:absolute;left:62px;top:0;bottom:0;width:28px;border-radius:14px;background:var(--timer-achtergrond)' }));
@@ -936,73 +938,14 @@ var KiddSpel = (function () {
     });
   }
 
-  /* 12. Schuifregelaar met een rekenmachine (× en ÷) die bij elke tik draait, verschuift of (één keer) krimpt */
+  /* 12. Schuifregelaar met de rekenmachine die tegenwerkt (gedeeld: js/rekenmachine.js) */
   function rekenmachine(item, veld, klaar) {
     klaar = eenmaal(klaar); vraag(item, veld);
     var r = schuif(item); veld.appendChild(r.el); r.zet();
-    var scherm = h('div', { style: 'background:var(--vlak);border:2px solid var(--rand);border-radius:8px;padding:0.3rem 0.6rem;text-align:right;font-size:1.3rem;font-variant-numeric:tabular-nums;min-height:2.2rem;overflow:hidden' });
-    var acc = null, op = null, invoer = '0', nieuw = true;
-    function toon() { scherm.textContent = invoer.replace('.', ','); }
-    function waarde() { return parseFloat(invoer); }
-    function reken() {
-      if (op === null || acc === null) { acc = waarde(); return; }
-      var v = waarde(); acc = op === '×' ? acc * v : (v === 0 ? NaN : acc / v);
-      invoer = isFinite(acc) ? String(Math.round(acc * 1e6) / 1e6) : 'Fout';
-    }
-    function druk(t) {
-      if (t === 'C') { acc = null; op = null; invoer = '0'; nieuw = true; }
-      else if (t === '×' || t === '÷') { reken(); acc = waarde(); op = t; nieuw = true; }
-      else if (t === '=') { reken(); op = null; acc = null; nieuw = true; }
-      else if (t === ',') { if (nieuw) { invoer = '0.'; nieuw = false; } else if (invoer.indexOf('.') < 0) invoer += '.'; }
-      else { invoer = (nieuw || invoer === '0') ? t : invoer + t; nieuw = false; }
-      toon();
-    }
-    var toetsen = h('div', { style: 'display:grid;grid-template-columns:repeat(4,1fr);gap:0.25rem;margin-top:0.3rem' });
-    ['7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', 'C', '0', ',', '=', ''].forEach(function (t) {
-      if (!t) { toetsen.appendChild(h('span')); return; }
-      var b = h('button', { type: 'button', class: 'optie', text: t, style: 'padding:0.4rem 0;font-weight:bold;font-size:1.05rem;min-height:0' + ('×÷=C'.indexOf(t) >= 0 ? ';background:var(--hover)' : '') });
-      b.addEventListener('click', function () { druk(t); verstoor(); });
-      toetsen.appendChild(b);
-    });
-    var BH = 330;
-    var vak = h('div', { style: 'position:relative;height:' + BH + 'px;margin-top:0.5rem;border:2px dashed var(--rand);border-radius:var(--radius);overflow:hidden' });
-    var calc = h('div', { style: 'position:absolute;left:0;top:0;width:190px;box-sizing:border-box;padding:8px;background:var(--stuk, #fff);border:2px solid var(--tekst);border-radius:14px;box-shadow:0 6px 14px rgba(0,0,0,0.25);transform-origin:50% 50%' },
-      h('div', { text: 'Rekenmachine', style: 'font-size:0.8rem;color:var(--tekst-zacht);margin-bottom:0.2rem' }), scherm, toetsen);
-    vak.appendChild(calc); veld.appendChild(vak);
-    toon();
-    var BW = vak.clientWidth || 330, cw = calc.offsetWidth, ch = calc.offsetHeight;
-    var st = { x: BW / 2, y: BH / 2, r: 0, k: 1 }, geschaald = false, anim = { raf: 0 };
-    function toepassen() { calc.style.transform = 'translate(' + (st.x - cw / 2) + 'px,' + (st.y - ch / 2) + 'px) rotate(' + st.r + 'deg) scale(' + st.k + ')'; }
-    function grens(rot, k) {
-      var a = rot * Math.PI / 180, ca = Math.abs(Math.cos(a)), sa = Math.abs(Math.sin(a));
-      var hw = (cw * ca + ch * sa) / 2 * k, hh = (cw * sa + ch * ca) / 2 * k;
-      return { x0: Math.min(hw, BW / 2), x1: Math.max(BW - hw, BW / 2), y0: Math.min(hh, BH / 2), y1: Math.max(BH - hh, BH / 2) };
-    }
-    function klem(p, rot, k) { var g = grens(rot, k); return { x: Math.min(g.x1, Math.max(g.x0, p.x)), y: Math.min(g.y1, Math.max(g.y0, p.y)) }; }
-    function willekeurig(rot, k) { var g = grens(rot, k); return { x: g.x0 + Math.random() * (g.x1 - g.x0), y: g.y0 + Math.random() * (g.y1 - g.y0) }; }
-    function verstoor() {
-      var keuzes = ['draai', 'recht', 'krom', 'draai+recht', 'draai+krom'];
-      if (!geschaald) keuzes.push('schaal', 'schaal+draai+krom');
-      var keuze = keuzes[Math.floor(Math.random() * keuzes.length)];
-      var van = { x: st.x, y: st.y, r: st.r, k: st.k }, doel = { r: st.r, k: st.k };
-      if (keuze.indexOf('draai') >= 0) doel.r = st.r + (Math.random() < 0.5 ? -1 : 1) * (40 + Math.random() * 320);
-      if (keuze.indexOf('schaal') >= 0) { doel.k = Math.random() < 0.5 ? 1 / 2 : 1 / 3; geschaald = true; }
-      var verplaats = keuze.indexOf('recht') >= 0 || keuze.indexOf('krom') >= 0;
-      var eind = verplaats ? willekeurig(doel.r, doel.k) : { x: st.x, y: st.y };
-      var krom = keuze.indexOf('krom') >= 0, ctrl = { x: Math.random() * BW, y: Math.random() * BH };
-      cancelAnimationFrame(anim.raf);
-      anim = tween(650, function (t) {
-        var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-        var rot = van.r + (doel.r - van.r) * e, k = van.k + (doel.k - van.k) * e, p;
-        if (krom) p = { x: (1 - e) * (1 - e) * van.x + 2 * e * (1 - e) * ctrl.x + e * e * eind.x, y: (1 - e) * (1 - e) * van.y + 2 * e * (1 - e) * ctrl.y + e * e * eind.y };
-        else p = { x: van.x + (eind.x - van.x) * e, y: van.y + (eind.y - van.y) * e };
-        var q = klem(p, rot, k); st = { x: q.x, y: q.y, r: rot, k: k }; toepassen();
-      });
-    }
-    toepassen();
+    var rm = Spel.rekenmachine(); veld.appendChild(rm.el);
     var b = knop('Bevestig'); veld.appendChild(b);
     b.addEventListener('click', function () { klaar(binnen(item, r.waarde()), { juist: juistTekstSchuif(item) }); });
-    return function () { cancelAnimationFrame(anim.raf); };
+    return function () { rm.opruim(); };
   }
 
   return {
@@ -4096,7 +4039,7 @@ Spel.registreer([
     eenheid: 'mm',
     startwaarde: 50,
     antwoord: '120 mm',
-    bediening: 'Reken met de rekenmachine (× en ÷), maar opgelet: bij elke tik draait, verschuift of krimpt ze. Stel de doorbuiging in met de schuifregelaar en tik op Bevestig.',
+    bediening: 'Reken met de rekenmachine, maar opgelet: bij elke tik draait, verschuift, groeit of krimpt ze. Stel de doorbuiging in met de schuifregelaar en tik op Bevestig.',
     uitleg: 'Basiscontrole f/L ≤ 1/250 → f ≤ 30 000 mm / 250 = 120 mm. SB260 legt voor betonnen bruggen strengere, projectspecifieke eisen op (bv. L/700 onder de frequente verkeerslast).',
     bron: 'Syllabus H IV §7.1; SB260 hfdst. 31'
   },

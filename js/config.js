@@ -30,6 +30,20 @@ window.SPEL_CONFIG = {
   basistijdExtra: 90,
   tijdPerWoord: 1,
 
+  // Spelletjes met een rekenmachine die tegenwerkt (js/rekenmachine.js). Het spel zet ze zelf onder het speelveld;
+  // in de inhoudsbestanden hoeft niets te veranderen. Een spel kan ook zelf `rekenmachine: true` hebben.
+  rekenmachine: [
+    // Tibe
+    'hviii-v32', 'hviii-v41', 'hviii-v44', 'hxi-v20', 'hxi-v22', 'hxi-v23', 'hxi-v24', 'hxi-doc28', 'hxi-doc29',
+    // Eline
+    'eline-rijstroken-1', 'eline-rijstroken-2', 'eline-rijstroken-3', 'eline-rijstroken-4', 'eline-rijstroken-5', 'eline-rijstroken-6', 'eline-rijstroken-7',
+    // Kidd (kidd-doorbuiging-wegbrug heeft de rekenmachine al in het spel zelf)
+    'kidd-xv-044-parabolische-boog-heeft-spatkracht', 'kidd-xvii-093-betonnen-dek-30-cm', 'kidd-xiv-011-wegvakwerkbrug-heeft-overspanning-l',
+    'kidd-xvi-078-hangbrug-heeft-centrale-overspanning', 'kidd-xv-052-boog-verstijvingsligger-eiboog-3eidek',
+    // Mountassir
+    'mountassir-ht24-v24', 'mountassir-ht24-v30'
+  ],
+
   // Score: 1 punt per geslaagd spel + bonus tot maxBonus, evenredig met de resterende tijd.
   puntPerSpel: 1,
   maxBonus: 0.5,

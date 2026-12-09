@@ -468,7 +468,7 @@
     // Brede spelvormen (Tibe) krijgen een breder speelveld
     if (BREED.indexOf(item.type) >= 0) app.classList.add('interactief-breed');
 
-    var t0 = performance.now(), gemeld = false, opruim = null, raf = null;
+    var t0 = performance.now(), gemeld = false, opruim = null, raf = null, rm = null;
 
     function klaar(ok, info) {
       if (gemeld) return;
@@ -477,6 +477,7 @@
       var rest = Math.max(0, limiet - (performance.now() - t0) / 1000);
       veld.classList.add('vergrendeld');
       if (typeof opruim === 'function') { try { opruim(); } catch (e) { console.error(e); } }
+      if (rm) rm.opruim();
       var wacht = (info && info.toonOplossing) ? (C.oplossingDuur || 4) : C.naAntwoordDuur;   // langer als het spel de oplossing toont
       // info.skip: de speler slaat het spel over (zonder punten, zonder levensverlies)
       setTimeout(function () { if (info && info.skip) { volgendeRonde(); return; } afhandelen(item, !!ok, rest, limiet, info || {}); }, wacht * 1000);
@@ -505,6 +506,10 @@
     limiet = tijdslimiet(item, woorden);
     Spel.huidigeTijd = { woorden: woorden, limiet: limiet };
     if (tijdEl) tijdEl.textContent = Math.round(limiet) + ' s';
+    // Rekenmachine (na het tellen van de woorden, zodat de toetsen geen extra tijd opleveren)
+    if (!gemeld && Spel.rekenmachine && (item.rekenmachine === true || (C.rekenmachine || []).indexOf(item.id) >= 0)) {
+      rm = Spel.rekenmachine(); veld.appendChild(rm.el);
+    }
     t0 = performance.now();
     if (!gemeld && !item.geenTimer) raf = requestAnimationFrame(tik);
     houdPassend(app.querySelector('.scherm-spel'), veld, 0.5);
