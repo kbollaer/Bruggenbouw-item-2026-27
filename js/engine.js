@@ -406,6 +406,22 @@
   var SPREUK_FOUT = ['Oei, dat kraakte', 'Terug naar de tekentafel', 'Wie heeft dit berekend?', 'Pech!',
     'Even de syllabus erbij nemen?', 'Dat was geen goede las', 'Zelfs de kegel schrikt', 'Daar gaat een ligger'];
   function kies(lijst) { return lijst[Math.floor(Math.random() * lijst.length)]; }
+  // Het zinnetje komt telkens ergens anders: schuin of recht, links, rechts of in het midden, soms boven de score
+  var SPREUK_PLAATS = [
+    { kant: 'flex-start', rot: -7, dx: '.4rem' }, { kant: 'flex-end', rot: 6, dx: '-.4rem' }, { kant: 'center', rot: 0, dx: '0' },
+    { kant: 'flex-start', rot: 0, dx: '.8rem' }, { kant: 'flex-end', rot: 0, dx: '-.8rem' }, { kant: 'center', rot: -10, dx: '0' },
+    { kant: 'center', rot: 8, dx: '0' }, { kant: 'flex-start', rot: 4, dx: '0' }, { kant: 'flex-end', rot: -5, dx: '0' }];
+  var vorigePlaats = -1;
+  function spreukEl(tekst) {
+    var i; do { i = Math.floor(Math.random() * SPREUK_PLAATS.length); } while (i === vorigePlaats);
+    vorigePlaats = i;
+    var p = SPREUK_PLAATS[i], e = el('p', { class: 'tussen-spreuk', text: tekst });
+    e.style.alignSelf = p.kant;
+    e.style.setProperty('--rot', p.rot + 'deg');
+    e.style.setProperty('--dx', p.dx);
+    if (Math.random() < 0.3) e.style.order = '-1';   // af en toe boven de score
+    return e;
+  }
 
   // Tussenscherm: eerst de score en de levens (bouwploeg op een ligger), dan vliegt de instructie in beeld.
   // extra: { vorige, punten, leven, fout } – na een ronde; zonder extra (eerste ronde) meteen de instructie.
@@ -429,7 +445,7 @@
       el('p', { class: 'tussen-label', text: 'score' }),
       scoreEl,
       tussen && extra.punten ? el('p', { class: 'tussen-plus', text: '+' + Spel.getal(extra.punten, 1) }) : null,
-      tussen ? el('p', { class: 'tussen-spreuk', text: kies(extra.fout ? SPREUK_FOUT : SPREUK_JUIST) }) : null,
+      tussen ? spreukEl(kies(extra.fout ? SPREUK_FOUT : SPREUK_JUIST)) : null,
       tussen && extra.leven ? extra.leven : null);
     var instrBlok = el('div', { class: 'instructie-blok' },
       el('p', { class: 'soort-label soort-' + item.soort, text: item.soort === 'flashcard' ? 'Flashcard' : 'Minigame' }),

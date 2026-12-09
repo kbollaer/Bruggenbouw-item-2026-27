@@ -238,8 +238,12 @@ var KiddSpel = (function () {
     var F = 0.68, G = 0.73;   // verkorting van de diepte-as en van de hoogte
     var kaarten = Spel.schud(item.uitspraken.slice()), n = kaarten.length;
     var nogFout = kaarten.filter(function (u) { return !u.klopt; }).length, af = false, bezig = false, anims = [];
-    var TW = 190, TD = 64, GAP = 10, MX = 10, MY = 12, T = 12;
-    var kol = 2, rijen = Math.ceil(n / kol);
+    var kol = n === 1 ? 1 : 2, GAP = 10, MX = 10, MY = 12, T = 12;
+    var TW = kol === 1 ? 390 : 190;
+    // tegelhoogte volgens de langste uitspraak (ongeveer 7,6 eenheden per letter bij 14 px)
+    var langst = Math.max.apply(null, kaarten.map(function (u) { return u.tekst.length; }));
+    var regels = Math.ceil(langst * 7.6 / (TW - 12)), TD = Math.max(64, Math.round(regels * 15.6 + 12));
+    var rijen = Math.ceil(n / kol);
     var VBW = kol * TW + (kol - 1) * GAP + 2 * MX;
     var Dd = rijen * TD + (rijen - 1) * GAP + 2 * MY;
     var ox = 0, oy = 22;
@@ -370,6 +374,14 @@ var KiddSpel = (function () {
       }));
     }
     veld.appendChild(svg);
+    // Klaar: voor als alle foute uitspraken weg zijn (of als er geen enkele foute was)
+    var klaarKnop = knop('Klaar'); veld.appendChild(klaarKnop);
+    klaarKnop.addEventListener('click', function () {
+      if (af || bezig) return;
+      af = true;
+      if (nogFout === 0) klaar(true);
+      else klaar(false, { juist: item.antwoord, bericht: 'Er staan nog uitspraken op het brugdek die niet kloppen.' });
+    });
     return function () { anims.forEach(function (x) { cancelAnimationFrame(x.raf); }); };
   }
 
@@ -378,10 +390,15 @@ var KiddSpel = (function () {
     klaar = eenmaal(klaar); vraag(item, veld);
     var lijst = Spel.schud(item.uitspraken.slice()), idx = 0, af = false, timers = [], huidig = null;
     function later(f, ms) { timers.push(setTimeout(f, ms)); }
-    var H = 300, D0 = 92, LB = 58;
+    // met een figuur erbij: lager toneel en kleinere figuur, zodat alles op een gsm-scherm past
+    var fig = veld.querySelector('img.illustratie');
+    if (fig) fig.style.maxHeight = '20vh';
+    var H = fig ? 240 : 300, D0 = fig ? 62 : 92, LB = 58;
     var sc = h('div', { style: 'position:relative;height:' + H + 'px;border-radius:var(--radius);overflow:hidden;background:#2f7fb8' });
     veld.appendChild(sc);
     var W = sc.clientWidth || 340;
+    // vaste breedte: als het speelveld later verkleind wordt, schaalt het hele toneel mee (vrachtwagens en pylonen blijven op hun plaats)
+    sc.style.width = W + 'px'; sc.style.maxWidth = 'none'; sc.style.marginLeft = sc.style.marginRight = 'auto';
     var bg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, style: 'position:absolute;left:0;top:0;width:100%;height:100%' }, sc);
     var defs = s('defs', null, bg), lg = s('linearGradient', { id: 'kiddRivier', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
     s('stop', { offset: 0, 'stop-color': '#2b78b0' }, lg); s('stop', { offset: 0.5, 'stop-color': '#3d93cf' }, lg); s('stop', { offset: 1, 'stop-color': '#2b78b0' }, lg);
@@ -440,7 +457,7 @@ var KiddSpel = (function () {
       teller.textContent = 'Vrachtwagen ' + idx + ' van ' + lijst.length;
       var y = (dir === 1 ? D0 + LB : D0) + (LB - TH) / 2;
       var el = h('div', { style: 'position:absolute;left:0;top:0;display:flex;align-items:center;height:' + TH + 'px;width:' + TWt + 'px;filter:drop-shadow(3px 5px 3px rgba(0,0,0,0.4))' + (dir === 1 ? '' : ';flex-direction:row-reverse') });
-      var oplegger = h('div', { style: 'width:' + TL + 'px;height:' + TH + 'px;box-sizing:border-box;background:#f6f2e6;border:2px solid #2b2e33;border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px 8px;font:bold 11px/1.12 system-ui,sans-serif;color:#1d1f24;background-image:repeating-linear-gradient(90deg,transparent 0 23px,rgba(0,0,0,0.06) 23px 25px)', text: u.tekst });
+      var oplegger = h('div', { style: 'width:' + TL + 'px;height:' + TH + 'px;box-sizing:border-box;background:#f6f2e6;border:2px solid #2b2e33;border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px 8px;font:bold ' + (u.tekst.length > 105 ? 9.5 : 11) + 'px/1.12 system-ui,sans-serif;color:#1d1f24;background-image:repeating-linear-gradient(90deg,transparent 0 23px,rgba(0,0,0,0.06) 23px 25px)', text: u.tekst });
       var koppeling = h('div', { style: 'width:6px;height:8px;background:#2b2e33' });
       var kleur = ['#d64933', '#2f6fd1', '#e0a92e', '#3f9a4b'][idx % 4];
       var cabine = h('div', { style: 'position:relative;width:' + CW + 'px;height:' + (TH - 4) + 'px;background:' + kleur + ';border:2px solid #2b2e33;border-radius:' + (dir === 1 ? '4px 10px 10px 4px' : '10px 4px 4px 10px') + ';box-sizing:border-box' });
@@ -961,20 +978,23 @@ Spel.registreer([
   {
     "id": "kidd-xiv-001-welk-belangrijk-voordeel-heeft",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XIV Vakwerkbrug: Welk belangrijk voordeel heeft de stalen vakwerkbrug ondanks het industriële uiterlijk?",
-    "instructie": "Waar of niet?",
-    "vraag": "Ondanks het industriële uitzicht is de vakwerkbrug vooral interessant omwille van haar economie.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 0,
-    "schudden": false,
+    "instructie": "Schieten of laten?",
+    "vraag": "Klopt deze uitspraak? Schiet ze weg als ze niet klopt.",
     "uitleg": "De staven zijn hoofdzakelijk op trek of druk belast, dus het materiaal wordt efficiënt gebruikt.",
-    "afbeelding": "img/kidd-fig14-1.png",
-    "bron": "Syllabus H XIV, fig. 14.1"
+    "bron": "Syllabus H XIV, fig. 14.1",
+    "illustratie": "img/kidd-fig14-1.png",
+    "start": KiddSpel.schutter,
+    "uitspraken": [
+      {
+        "tekst": "Ondanks het industriële uitzicht is de vakwerkbrug vooral interessant omwille van haar economie.",
+        "klopt": true
+      }
+    ],
+    "bediening": "Klopt de uitspraak niet? Tik erop en de houwitser schiet ze van het brugdek. Klopt ze wel? Tik dan op Klaar.",
+    "antwoord": "Deze uitspraak klopt: laten staan."
   },
   {
     "id": "kidd-xiv-002-welk-vakwerktype-moderne-bruggen",
@@ -1064,19 +1084,22 @@ Spel.registreer([
   {
     "id": "kidd-xiv-006-twee-klassen-bestaan-vakwerkbruggen",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XIV Vakwerkbrug: Welke twee klassen bestaan bij vakwerkbruggen met laaggelegen rijvloer?",
-    "instructie": "Waar of niet?",
-    "vraag": "Bij vakwerkbruggen met laaggelegen rijvloer onderscheidt men bruggen met en zonder bovenwindverband.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 0,
-    "schudden": false,
+    "instructie": "Sparen of gooien?",
+    "vraag": "Klopt de uitspraak op de vrachtwagen?",
     "uitleg": "Het bovenwindverband kan ook om esthetische redenen weggelaten worden.",
-    "bron": "Syllabus H XIV"
+    "bron": "Syllabus H XIV",
+    "start": KiddSpel.vrachtwagens,
+    "uitspraken": [
+      {
+        "tekst": "Bij vakwerkbruggen met laaggelegen rijvloer onderscheidt men bruggen met en zonder bovenwindverband.",
+        "klopt": true
+      }
+    ],
+    "bediening": "Een vrachtwagen met een uitspraak rijdt de brug op. Klopt de uitspraak, tik dan op Sparen; klopt ze niet, tik op Gooien en ze belandt in het water.",
+    "antwoord": "Deze uitspraak klopt: sparen."
   },
   {
     "id": "kidd-xiv-007-waar-grijpen-belastingen-theorie",
@@ -1099,21 +1122,23 @@ Spel.registreer([
   {
     "id": "kidd-xiv-008-ontstaan-vakwerk-toch-secundaire",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XIV Vakwerkbrug: Waarom ontstaan in een vakwerk toch secundaire momenten?",
-    "instructie": "Waar of niet?",
-    "vraag": "Secundaire momenten ontstaan omdat de knopen in werkelijkheid geen echte scharnieren zijn.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 0,
-    "schudden": false,
+    "instructie": "Schieten of laten?",
+    "vraag": "Klopt deze uitspraak? Schiet ze weg als ze niet klopt.",
     "uitleg": "Ook dwarsdragers tussen de knopen belasten de onderregel op buiging.",
-    "tijd": 20,
-    "afbeelding": "img/kidd-fig14-7.png",
-    "bron": "Syllabus H XIV, fig. 14.7"
+    "bron": "Syllabus H XIV, fig. 14.7",
+    "illustratie": "img/kidd-fig14-7.png",
+    "start": KiddSpel.schutter,
+    "uitspraken": [
+      {
+        "tekst": "Secundaire momenten ontstaan omdat de knopen in werkelijkheid geen echte scharnieren zijn.",
+        "klopt": true
+      }
+    ],
+    "bediening": "Klopt de uitspraak niet? Tik erop en de houwitser schiet ze van het brugdek. Klopt ze wel? Tik dan op Klaar.",
+    "antwoord": "Deze uitspraak klopt: laten staan."
   },
   {
     "id": "kidd-xiv-009-overspanningen-eenvoudige-vakwerkbruggen-wegverkeer",
@@ -1452,20 +1477,22 @@ Spel.registreer([
   {
     "id": "kidd-xiv-027-gebruikt-spoorvakwerkbruggen-zelden-hogesterktestaal",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XIV Vakwerkbrug: Waarom gebruikt men voor spoorvakwerkbruggen zelden hogesterktestaal?",
-    "instructie": "Waar of niet?",
-    "vraag": "Voor een spoorvakwerkbrug levert een hogere staalkwaliteit (S500 tot S620) altijd een lichtere brug op.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 1,
-    "schudden": false,
+    "instructie": "Sparen of gooien?",
+    "vraag": "Klopt de uitspraak op de vrachtwagen?",
     "uitleg": "Bij spoorbruggen is vermoeiing vaak bepalend. De kerfklasse van een detail hangt niet af van de staalkwaliteit, dus de hogere sterkte levert dan weinig of niets op.",
-    "tijd": 20,
-    "bron": "Syllabus H XIV"
+    "bron": "Syllabus H XIV",
+    "start": KiddSpel.vrachtwagens,
+    "uitspraken": [
+      {
+        "tekst": "Voor een spoorvakwerkbrug levert een hogere staalkwaliteit (S500 tot S620) altijd een lichtere brug op.",
+        "klopt": false
+      }
+    ],
+    "bediening": "Een vrachtwagen met een uitspraak rijdt de brug op. Klopt de uitspraak, tik dan op Sparen; klopt ze niet, tik op Gooien en ze belandt in het water.",
+    "antwoord": "Deze uitspraak klopt niet: in het water."
   },
   {
     "id": "kidd-xiv-028-interne-diafragmas-nodig-wanneer",
@@ -1548,20 +1575,23 @@ Spel.registreer([
   {
     "id": "kidd-xv-032-verbindingen-zwaarder-moeten-omwille",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XV Boogbrug: Welke verbindingen zwaarder moeten zijn omwille van knik: pijlers (hoge rijvloer) of hangers (lage rijvloer)?",
-    "instructie": "Waar of niet?",
-    "vraag": "Hangers moeten zwaarder uitgevoerd worden dan pijlers, omwille van knik.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 1,
-    "schudden": false,
+    "instructie": "Schieten of laten?",
+    "vraag": "Klopt deze uitspraak? Schiet ze weg als ze niet klopt.",
     "uitleg": "Pijlers zijn gedrukt en knikgevoelig; hangers zijn getrokken.",
-    "afbeelding": "img/kidd-fig15-1.png",
-    "bron": "Syllabus H XV, fig. 15.1"
+    "bron": "Syllabus H XV, fig. 15.1",
+    "illustratie": "img/kidd-fig15-1.png",
+    "start": KiddSpel.schutter,
+    "uitspraken": [
+      {
+        "tekst": "Hangers moeten zwaarder uitgevoerd worden dan pijlers, omwille van knik.",
+        "klopt": false
+      }
+    ],
+    "bediening": "Klopt de uitspraak niet? Tik erop en de houwitser schiet ze van het brugdek. Klopt ze wel? Tik dan op Klaar.",
+    "antwoord": "Deze uitspraak klopt niet: wegschieten."
   },
   {
     "id": "kidd-xv-033-nadeel-eenvoudige-boogbrug-laaggelegen",
@@ -1603,45 +1633,38 @@ Spel.registreer([
     "id": "kidd-xv-035-boogbrug-verstijvingsligger",
     "auteur": "Kidd",
     "soort": "minigame",
-    "type": "slepen",
+    "type": "custom",
     "onderwerp": "H XV Boogbrug: Wat is een boogbrug met verstijvingsligger?",
-    "instructie": "Klopt het?",
-    "vraag": "Welke uitspraken hebben betrekking op een boogbrug met verstijvingsligger? Sleep elke uitspraak naar het juiste vak.",
-    "doelen": [
-      {
-        "id": "ja",
-        "label": "Klopt"
-      },
-      {
-        "id": "nee",
-        "label": "Klopt niet"
-      }
-    ],
-    "stukken": [
-      {
-        "label": "De momenten worden verdeeld volgens EI",
-        "doel": "ja"
-      },
-      {
-        "label": "De buigstijfheid is verdeeld over boog en dek",
-        "doel": "ja"
-      },
-      {
-        "label": "De verstijvingsligger neemt ook de spatkracht op",
-        "doel": "ja"
-      },
-      {
-        "label": "De landhoofden krijgen grote horizontale spatkrachten",
-        "doel": "nee"
-      },
-      {
-        "label": "De buigstijfheid zit uitsluitend in de boog",
-        "doel": "nee"
-      }
-    ],
+    "instructie": "Schiet de foute weg!",
+    "vraag": "Welke uitspraken hebben betrekking op een boogbrug met verstijvingsligger?",
     "tijd": 35,
     "uitleg": "Juist zijn: De buigstijfheid is verdeeld over boog en dek; De momenten worden verdeeld volgens EI; De verstijvingsligger neemt ook de spatkracht op.",
-    "bron": "Syllabus H XV, fig. 15.2"
+    "bron": "Syllabus H XV, fig. 15.2",
+    "start": KiddSpel.schutter,
+    "uitspraken": [
+      {
+        "tekst": "De momenten worden verdeeld volgens EI",
+        "klopt": true
+      },
+      {
+        "tekst": "De buigstijfheid is verdeeld over boog en dek",
+        "klopt": true
+      },
+      {
+        "tekst": "De verstijvingsligger neemt ook de spatkracht op",
+        "klopt": true
+      },
+      {
+        "tekst": "De landhoofden krijgen grote horizontale spatkrachten",
+        "klopt": false
+      },
+      {
+        "tekst": "De buigstijfheid zit uitsluitend in de boog",
+        "klopt": false
+      }
+    ],
+    "bediening": "Tik op een uitspraak die niet klopt: de houwitser op de oever schiet ze van het brugdek. Raak je een juiste, dan is het fout. Tik op Klaar als alle foute weg zijn.",
+    "antwoord": "Wegschieten: De landhoofden krijgen grote horizontale spatkrachten; De buigstijfheid zit uitsluitend in de boog"
   },
   {
     "id": "kidd-xv-036-overspanningen-worden-boogbruggen-toegepast",
@@ -1681,19 +1704,22 @@ Spel.registreer([
   {
     "id": "kidd-xv-039-knik-moet-boog-gecontroleerd",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XV Boogbrug: Op welke knik moet de boog gecontroleerd worden?",
-    "instructie": "Waar of niet?",
-    "vraag": "Een boog moet enkel op knik in zijn eigen vlak gecontroleerd worden.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 1,
-    "schudden": false,
+    "instructie": "Sparen of gooien?",
+    "vraag": "Klopt de uitspraak op de vrachtwagen?",
     "uitleg": "Knik in én uit het vlak; Annex H van NBN EN 1993-2 geeft de kniklengtes.",
-    "bron": "Syllabus H XV"
+    "bron": "Syllabus H XV",
+    "start": KiddSpel.vrachtwagens,
+    "uitspraken": [
+      {
+        "tekst": "Een boog moet enkel op knik in zijn eigen vlak gecontroleerd worden.",
+        "klopt": false
+      }
+    ],
+    "bediening": "Een vrachtwagen met een uitspraak rijdt de brug op. Klopt de uitspraak, tik dan op Sparen; klopt ze niet, tik op Gooien en ze belandt in het water.",
+    "antwoord": "Deze uitspraak klopt niet: in het water."
   },
   {
     "id": "kidd-xv-040-maatregelen-beperken-knik-uit",
@@ -1905,20 +1931,23 @@ Spel.registreer([
   {
     "id": "kidd-xv-053-groot-normaalkracht-top-c",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XV Boogbrug: Hoe groot is de normaalkracht in de top C van een parabolische boog onder volledige belasting?",
-    "instructie": "Waar of niet?",
-    "vraag": "In de top van een parabolische boog onder volledige belasting is de normaalkracht gelijk aan de spatkracht H.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 0,
-    "schudden": false,
+    "instructie": "Schieten of laten?",
+    "vraag": "Klopt deze uitspraak? Schiet ze weg als ze niet klopt.",
     "uitleg": "In de top is de raaklijn horizontaal, dus N_C = H = p·l²/(8f).",
-    "afbeelding": "img/kidd-fig15-4.png",
-    "bron": "Syllabus H XV, fig. 15.4"
+    "bron": "Syllabus H XV, fig. 15.4",
+    "illustratie": "img/kidd-fig15-4.png",
+    "start": KiddSpel.schutter,
+    "uitspraken": [
+      {
+        "tekst": "In de top van een parabolische boog onder volledige belasting is de normaalkracht gelijk aan de spatkracht H.",
+        "klopt": true
+      }
+    ],
+    "bediening": "Klopt de uitspraak niet? Tik erop en de houwitser schiet ze van het brugdek. Klopt ze wel? Tik dan op Klaar.",
+    "antwoord": "Deze uitspraak klopt: laten staan."
   },
   {
     "id": "kidd-xv-054-normaalkrachten-boog-maximaal-onder",
@@ -1941,20 +1970,23 @@ Spel.registreer([
   {
     "id": "kidd-xv-055-verkiest-principe-boogbrug-verstijvingsligger",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XV Boogbrug: Wat verkiest men in principe bij een boogbrug met verstijvingsligger?",
-    "instructie": "Waar of niet?",
-    "vraag": "Bij een boogbrug met verstijvingsligger verkiest men in principe een licht dek en een zware boog.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 0,
-    "schudden": false,
+    "instructie": "Sparen of gooien?",
+    "vraag": "Klopt de uitspraak op de vrachtwagen?",
     "uitleg": "Een zware boog is niet knikgevoelig in het vlak. Uitzondering: als de boog vanop het dek gebouwd wordt, moet het dek zwaarder.",
-    "afbeelding": "img/kidd-fig15-2.png",
-    "bron": "Syllabus H XV, fig. 15.2"
+    "bron": "Syllabus H XV, fig. 15.2",
+    "illustratie": "img/kidd-fig15-2.png",
+    "start": KiddSpel.vrachtwagens,
+    "uitspraken": [
+      {
+        "tekst": "Bij een boogbrug met verstijvingsligger verkiest men in principe een licht dek en een zware boog.",
+        "klopt": true
+      }
+    ],
+    "bediening": "Een vrachtwagen met een uitspraak rijdt de brug op. Klopt de uitspraak, tik dan op Sparen; klopt ze niet, tik op Gooien en ze belandt in het water.",
+    "antwoord": "Deze uitspraak klopt: sparen."
   },
   {
     "id": "kidd-xv-056-kleine-of-grote-pijl",
@@ -1980,45 +2012,38 @@ Spel.registreer([
     "id": "kidd-xv-057-waar-zitten-vermoeiingsgevoelige-punten",
     "auteur": "Kidd",
     "soort": "minigame",
-    "type": "slepen",
+    "type": "custom",
     "onderwerp": "H XV Boogbrug: Waar zitten de vermoeiingsgevoelige punten in de verbinding boog-hanger?",
-    "instructie": "Klopt het?",
-    "vraag": "Welke uitspraken over de verbinding tussen boog en hanger zijn juist? Sleep elke uitspraak naar het juiste vak.",
-    "doelen": [
-      {
-        "id": "ja",
-        "label": "Klopt"
-      },
-      {
-        "id": "nee",
-        "label": "Klopt niet"
-      }
-    ],
-    "stukken": [
-      {
-        "label": "Geometrische overgangen zijn vermoeiingsgevoelig en moeten afgerond worden",
-        "doel": "ja"
-      },
-      {
-        "label": "Vermoeiing speelt bij hangers geen rol",
-        "doel": "nee"
-      },
-      {
-        "label": "De verbinding is in essentie dezelfde als de geboute vakwerkknoop (figuur 14.8)",
-        "doel": "ja"
-      },
-      {
-        "label": "Vooral de voorgespannen bouten zelf zijn vermoeiingsgevoelig",
-        "doel": "nee"
-      },
-      {
-        "label": "De lassen zijn vermoeiingsgevoelig",
-        "doel": "ja"
-      }
-    ],
+    "instructie": "Sparen of gooien?",
+    "vraag": "Welke uitspraken over de verbinding tussen boog en hanger zijn juist?",
     "tijd": 35,
     "uitleg": "Juist zijn: De verbinding is in essentie dezelfde als de geboute vakwerkknoop (figuur 14.8); De lassen zijn vermoeiingsgevoelig; Geometrische overgangen zijn vermoeiingsgevoelig en moeten afgerond worden.",
-    "bron": "Syllabus H XV, fig. 14.8; Examen jan. 2022, vraag 5"
+    "bron": "Syllabus H XV, fig. 14.8; Examen jan. 2022, vraag 5",
+    "start": KiddSpel.vrachtwagens,
+    "uitspraken": [
+      {
+        "tekst": "Geometrische overgangen zijn vermoeiingsgevoelig en moeten afgerond worden",
+        "klopt": true
+      },
+      {
+        "tekst": "Vermoeiing speelt bij hangers geen rol",
+        "klopt": false
+      },
+      {
+        "tekst": "De verbinding is in essentie dezelfde als de geboute vakwerkknoop (figuur 14.8)",
+        "klopt": true
+      },
+      {
+        "tekst": "Vooral de voorgespannen bouten zelf zijn vermoeiingsgevoelig",
+        "klopt": false
+      },
+      {
+        "tekst": "De lassen zijn vermoeiingsgevoelig",
+        "klopt": true
+      }
+    ],
+    "bediening": "Vrachtwagens met een uitspraak rijden één voor één de brug op. Klopt de uitspraak, tik dan op Sparen; klopt ze niet, tik op Gooien en ze belandt in het water.",
+    "antwoord": "In het water: Vermoeiing speelt bij hangers geen rol; Vooral de voorgespannen bouten zelf zijn vermoeiingsgevoelig"
   },
   {
     "id": "kidd-xv-058-welk-voorwerp-werkt-dezelfde",
@@ -2043,40 +2068,44 @@ Spel.registreer([
   {
     "id": "kidd-xv-059-vlaanderen-bijna-altijd-boog",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XV Boogbrug: Waarom wordt in Vlaanderen bijna altijd een boog met trekband gekozen?",
-    "instructie": "Waar of niet?",
-    "vraag": "Een eenvoudige boogbrug zonder trekband is in Vlaanderen moeilijk toe te passen omdat de ondergrond de grote horizontale spatkrachten moeilijk kan opnemen.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 0,
-    "schudden": false,
+    "instructie": "Schieten of laten?",
+    "vraag": "Klopt deze uitspraak? Schiet ze weg als ze niet klopt.",
     "uitleg": "Met een trekband neemt het dek de spatkracht op en krijgen de landhoofden enkel verticale reacties.",
-    "tijd": 20,
-    "afbeelding": "img/kidd-fig15-2.png",
-    "bron": "Syllabus H XV, fig. 15.2"
+    "bron": "Syllabus H XV, fig. 15.2",
+    "illustratie": "img/kidd-fig15-2.png",
+    "start": KiddSpel.schutter,
+    "uitspraken": [
+      {
+        "tekst": "Een eenvoudige boogbrug zonder trekband is in Vlaanderen moeilijk toe te passen omdat de ondergrond de grote horizontale spatkrachten moeilijk kan opnemen.",
+        "klopt": true
+      }
+    ],
+    "bediening": "Klopt de uitspraak niet? Tik erop en de houwitser schiet ze van het brugdek. Klopt ze wel? Tik dan op Klaar.",
+    "antwoord": "Deze uitspraak klopt: laten staan."
   },
   {
     "id": "kidd-xv-060-belasting-maatgevend-moment-parabolische",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XV Boogbrug: Welke belasting is maatgevend voor het moment in een parabolische boog?",
-    "instructie": "Waar of niet?",
-    "vraag": "Omdat een parabolische boog onder volledige belasting geen moment heeft, is volledige belasting ook het maatgevende geval voor de dimensionering.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 1,
-    "schudden": false,
+    "instructie": "Sparen of gooien?",
+    "vraag": "Klopt de uitspraak op de vrachtwagen?",
     "uitleg": "Volledige belasting geeft de grootste normaalkracht, maar belasting over de halve overspanning geeft het grootste moment (p·l²/64 in B). De doorsnede in B moet de combinatie van N en M aankunnen.",
-    "tijd": 20,
-    "afbeelding": "img/kidd-fig15-6.png",
-    "bron": "Syllabus H XV, fig. 15.6"
+    "bron": "Syllabus H XV, fig. 15.6",
+    "illustratie": "img/kidd-fig15-6.png",
+    "start": KiddSpel.vrachtwagens,
+    "uitspraken": [
+      {
+        "tekst": "Omdat een parabolische boog onder volledige belasting geen moment heeft, is volledige belasting ook het maatgevende geval voor de dimensionering.",
+        "klopt": false
+      }
+    ],
+    "bediening": "Een vrachtwagen met een uitspraak rijdt de brug op. Klopt de uitspraak, tik dan op Sparen; klopt ze niet, tik op Gooien en ze belandt in het water.",
+    "antwoord": "Deze uitspraak klopt niet: in het water."
   },
   {
     "id": "kidd-xv-061-gebeurt-er-spatkracht-als",
@@ -2158,20 +2187,23 @@ Spel.registreer([
   {
     "id": "kidd-xvi-064-vorm-heeft-hoofddraagkabel-onder",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XVI Hangbrug: Welke vorm heeft de hoofddraagkabel onder eigengewicht en vaste last?",
-    "instructie": "Waar of niet?",
-    "vraag": "De hoofddraagkabel heeft onder eigengewicht en vaste belasting een paraboolvormig tracé.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 0,
-    "schudden": false,
+    "instructie": "Schieten of laten?",
+    "vraag": "Klopt deze uitspraak? Schiet ze weg als ze niet klopt.",
     "uitleg": "Tussen de twee pylonen van de hoofdoverspanning.",
-    "afbeelding": "img/kidd-fig16-1.png",
-    "bron": "Syllabus H XVI, fig. 16.1"
+    "bron": "Syllabus H XVI, fig. 16.1",
+    "illustratie": "img/kidd-fig16-1.png",
+    "start": KiddSpel.schutter,
+    "uitspraken": [
+      {
+        "tekst": "De hoofddraagkabel heeft onder eigengewicht en vaste belasting een paraboolvormig tracé.",
+        "klopt": true
+      }
+    ],
+    "bediening": "Klopt de uitspraak niet? Tik erop en de houwitser schiet ze van het brugdek. Klopt ze wel? Tik dan op Klaar.",
+    "antwoord": "Deze uitspraak klopt: laten staan."
   },
   {
     "id": "kidd-xvi-065-was-gebruik-hangbruggen-lang",
@@ -2282,19 +2314,22 @@ Spel.registreer([
   {
     "id": "kidd-xvi-071-selfanchored-suspension-bridge",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XVI Hangbrug: Wat is een self-anchored suspension bridge?",
-    "instructie": "Waar of niet?",
-    "vraag": "Bij een self-anchored suspension bridge is de hoofddraagkabel in de grond verankerd.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 1,
-    "schudden": false,
+    "instructie": "Sparen of gooien?",
+    "vraag": "Klopt de uitspraak op de vrachtwagen?",
     "uitleg": "De kabel is verankerd in de verstijvingsligger zelf.",
-    "bron": "Syllabus H XVI"
+    "bron": "Syllabus H XVI",
+    "start": KiddSpel.vrachtwagens,
+    "uitspraken": [
+      {
+        "tekst": "Bij een self-anchored suspension bridge is de hoofddraagkabel in de grond verankerd.",
+        "klopt": false
+      }
+    ],
+    "bediening": "Een vrachtwagen met een uitspraak rijdt de brug op. Klopt de uitspraak, tik dan op Sparen; klopt ze niet, tik op Gooien en ze belandt in het water.",
+    "antwoord": "Deze uitspraak klopt niet: in het water."
   },
   {
     "id": "kidd-xvi-072-nietlineaire-analyse-nodig-hangbrug",
@@ -2355,37 +2390,43 @@ Spel.registreer([
   {
     "id": "kidd-xvi-075-aerial-spinning",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XVI Hangbrug: Wat is aerial spinning?",
-    "instructie": "Waar of niet?",
-    "vraag": "Bij aerial spinning wordt de kabel in de fabriek gemaakt en in één stuk opgehesen.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 1,
-    "schudden": false,
+    "instructie": "Schieten of laten?",
+    "vraag": "Klopt deze uitspraak? Schiet ze weg als ze niet klopt.",
     "uitleg": "De kabel wordt ter plaatse draad per draad gesponnen, vooral bij zeer grote overspanningen.",
-    "afbeelding": "img/kidd-fig16-7.png",
-    "bron": "Syllabus H XVI, fig. 16.7"
+    "bron": "Syllabus H XVI, fig. 16.7",
+    "illustratie": "img/kidd-fig16-7.png",
+    "start": KiddSpel.schutter,
+    "uitspraken": [
+      {
+        "tekst": "Bij aerial spinning wordt de kabel in de fabriek gemaakt en in één stuk opgehesen.",
+        "klopt": false
+      }
+    ],
+    "bediening": "Klopt de uitspraak niet? Tik erop en de houwitser schiet ze van het brugdek. Klopt ze wel? Tik dan op Klaar.",
+    "antwoord": "Deze uitspraak klopt niet: wegschieten."
   },
   {
     "id": "kidd-xvi-076-welk-pyloonmateriaal-gebruikt-aardbevingsgebieden",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XVI Hangbrug: Welk pyloonmateriaal gebruikt men in aardbevingsgebieden, en waarom?",
-    "instructie": "Waar of niet?",
-    "vraag": "In aardbevingsgebieden kiest men stalen pylonen wegens hun betere energiedissipatie.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 0,
-    "schudden": false,
+    "instructie": "Sparen of gooien?",
+    "vraag": "Klopt de uitspraak op de vrachtwagen?",
     "uitleg": "Buiten aardbevingsgebieden gebruikt men meestal betonnen pylonen.",
-    "bron": "Syllabus H XVI"
+    "bron": "Syllabus H XVI",
+    "start": KiddSpel.vrachtwagens,
+    "uitspraken": [
+      {
+        "tekst": "In aardbevingsgebieden kiest men stalen pylonen wegens hun betere energiedissipatie.",
+        "klopt": true
+      }
+    ],
+    "bediening": "Een vrachtwagen met een uitspraak rijdt de brug op. Klopt de uitspraak, tik dan op Sparen; klopt ze niet, tik op Gooien en ze belandt in het water.",
+    "antwoord": "Deze uitspraak klopt: sparen."
   },
   {
     "id": "kidd-xvi-077-optimale-pyloonhoogte-ten-opzichte",
@@ -2598,20 +2639,22 @@ Spel.registreer([
   {
     "id": "kidd-xvi-088-kracht-krijgt-verstijvingsligger-selfanchored",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XVI Hangbrug: Welke kracht krijgt de verstijvingsligger van een self-anchored hangbrug extra te verwerken?",
-    "instructie": "Waar of niet?",
-    "vraag": "Bij een self-anchored hangbrug krijgt de verstijvingsligger een grote drukkracht.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 0,
-    "schudden": false,
+    "instructie": "Schieten of laten?",
+    "vraag": "Klopt deze uitspraak? Schiet ze weg als ze niet klopt.",
     "uitleg": "De horizontale component van de kabelkracht wordt in de ligger zelf verankerd en zet het dek onder druk. Daarom is dit type geschikt waar grondverankeringen moeilijk zijn, maar beperkt tot kleinere overspanningen.",
-    "tijd": 20,
-    "bron": "Syllabus H XVI"
+    "bron": "Syllabus H XVI",
+    "start": KiddSpel.schutter,
+    "uitspraken": [
+      {
+        "tekst": "Bij een self-anchored hangbrug krijgt de verstijvingsligger een grote drukkracht.",
+        "klopt": true
+      }
+    ],
+    "bediening": "Klopt de uitspraak niet? Tik erop en de houwitser schiet ze van het brugdek. Klopt ze wel? Tik dan op Klaar.",
+    "antwoord": "Deze uitspraak klopt: laten staan."
   },
   {
     "id": "kidd-xvi-089-optimale-draaddiameter-hoofddraagkabel-5",
@@ -2764,20 +2807,23 @@ Spel.registreer([
   {
     "id": "kidd-xvii-096-structurele-anisotropie-orthotrope-rijvloer",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XVII Brugdekken: Wat is structurele anisotropie bij een orthotrope rijvloer?",
-    "instructie": "Waar of niet?",
-    "vraag": "“Orthotroop” is een samentrekking van orthogonaal en anisotroop.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 0,
-    "schudden": false,
+    "instructie": "Sparen of gooien?",
+    "vraag": "Klopt de uitspraak op de vrachtwagen?",
     "uitleg": "Langse en dwarse verstijving staan loodrecht op elkaar en hebben een sterk verschillende stijfheid.",
-    "afbeelding": "img/kidd-fig17-3.png",
-    "bron": "Syllabus H XVII, fig. 17.3"
+    "bron": "Syllabus H XVII, fig. 17.3",
+    "illustratie": "img/kidd-fig17-3.png",
+    "start": KiddSpel.vrachtwagens,
+    "uitspraken": [
+      {
+        "tekst": "“Orthotroop” is een samentrekking van orthogonaal en anisotroop.",
+        "klopt": true
+      }
+    ],
+    "bediening": "Een vrachtwagen met een uitspraak rijdt de brug op. Klopt de uitspraak, tik dan op Sparen; klopt ze niet, tik op Gooien en ze belandt in het water.",
+    "antwoord": "Deze uitspraak klopt: sparen."
   },
   {
     "id": "kidd-xvii-097-dikte-heeft-dekplaat-orthotrope",
@@ -2838,19 +2884,22 @@ Spel.registreer([
   {
     "id": "kidd-xvii-100-vorm-hebben-dwarsdragers-doorgaans",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XVII Brugdekken: Welke vorm hebben de dwarsdragers doorgaans?",
-    "instructie": "Waar of niet?",
-    "vraag": "De dwarsdragers van een orthotrope rijvloer zijn doorgaans gewalste I-profielen.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 1,
-    "schudden": false,
+    "instructie": "Schieten of laten?",
+    "vraag": "Klopt deze uitspraak? Schiet ze weg als ze niet klopt.",
     "uitleg": "Het zijn gelaste omgekeerde T-doorsneden die samen met de dekplaat een I-vorm vormen.",
-    "bron": "Syllabus H XVII"
+    "bron": "Syllabus H XVII",
+    "start": KiddSpel.schutter,
+    "uitspraken": [
+      {
+        "tekst": "De dwarsdragers van een orthotrope rijvloer zijn doorgaans gewalste I-profielen.",
+        "klopt": false
+      }
+    ],
+    "bediening": "Klopt de uitspraak niet? Tik erop en de houwitser schiet ze van het brugdek. Klopt ze wel? Tik dan op Klaar.",
+    "antwoord": "Deze uitspraak klopt niet: wegschieten."
   },
   {
     "id": "kidd-xvii-101-orthotroop-dek-omgekeerde-positie",
@@ -2893,20 +2942,23 @@ Spel.registreer([
   {
     "id": "kidd-xvii-103-bruggen-open-langsverstijvers-nog",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XVII Brugdekken: Voor welke bruggen zijn open langsverstijvers nog een goede keuze?",
-    "instructie": "Waar of niet?",
-    "vraag": "Open langsverstijvers kunnen nog een goede keuze zijn voor voetgangers- en fietsersbruggen.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 0,
-    "schudden": false,
+    "instructie": "Sparen of gooien?",
+    "vraag": "Klopt de uitspraak op de vrachtwagen?",
     "uitleg": "Daar zijn de belastingen meer gespreid.",
-    "afbeelding": "img/kidd-fig17-4.png",
-    "bron": "Syllabus H XVII, fig. 17.4"
+    "bron": "Syllabus H XVII, fig. 17.4",
+    "illustratie": "img/kidd-fig17-4.png",
+    "start": KiddSpel.vrachtwagens,
+    "uitspraken": [
+      {
+        "tekst": "Open langsverstijvers kunnen nog een goede keuze zijn voor voetgangers- en fietsersbruggen.",
+        "klopt": true
+      }
+    ],
+    "bediening": "Een vrachtwagen met een uitspraak rijdt de brug op. Klopt de uitspraak, tik dan op Sparen; klopt ze niet, tik op Gooien en ze belandt in het water.",
+    "antwoord": "Deze uitspraak klopt: sparen."
   },
   {
     "id": "kidd-xvii-104-afstand-tussen-dwarsdragers-aanbevolen",
@@ -2947,63 +2999,58 @@ Spel.registreer([
     "id": "kidd-xvii-107-waaraan-schadegevallen-orthotrope-bruggen",
     "auteur": "Kidd",
     "soort": "minigame",
-    "type": "slepen",
+    "type": "custom",
     "onderwerp": "H XVII Brugdekken: Waaraan zijn schadegevallen bij orthotrope bruggen sinds de jaren 70 te wijten?",
-    "instructie": "Klopt het?",
-    "vraag": "Welke uitspraken hebben betrekking op de oorzaak van vermoeiingsschade aan orthotrope rijvloeren sinds de jaren 70? Sleep elke uitspraak naar het juiste vak.",
-    "doelen": [
-      {
-        "id": "ja",
-        "label": "Klopt"
-      },
-      {
-        "id": "nee",
-        "label": "Klopt niet"
-      }
-    ],
-    "stukken": [
-      {
-        "label": "Meer verkeer, dus meer cycli",
-        "doel": "ja"
-      },
-      {
-        "label": "Zwaardere voertuigen, dus grotere spanningsamplitude",
-        "doel": "ja"
-      },
-      {
-        "label": "Te lage staalsterkte",
-        "doel": "nee"
-      },
-      {
-        "label": "Enkelvoudige breedbanden met kleiner contactoppervlak",
-        "doel": "ja"
-      },
-      {
-        "label": "Corrosie door strooizout",
-        "doel": "nee"
-      }
-    ],
+    "instructie": "Schiet de foute weg!",
+    "vraag": "Welke uitspraken hebben betrekking op de oorzaak van vermoeiingsschade aan orthotrope rijvloeren sinds de jaren 70?",
     "tijd": 35,
     "uitleg": "Juist zijn: Meer verkeer, dus meer cycli; Zwaardere voertuigen, dus grotere spanningsamplitude; Enkelvoudige breedbanden met kleiner contactoppervlak.",
-    "bron": "Syllabus H XVII, fig. 17.8"
+    "bron": "Syllabus H XVII, fig. 17.8",
+    "start": KiddSpel.schutter,
+    "uitspraken": [
+      {
+        "tekst": "Meer verkeer, dus meer cycli",
+        "klopt": true
+      },
+      {
+        "tekst": "Zwaardere voertuigen, dus grotere spanningsamplitude",
+        "klopt": true
+      },
+      {
+        "tekst": "Te lage staalsterkte",
+        "klopt": false
+      },
+      {
+        "tekst": "Enkelvoudige breedbanden met kleiner contactoppervlak",
+        "klopt": true
+      },
+      {
+        "tekst": "Corrosie door strooizout",
+        "klopt": false
+      }
+    ],
+    "bediening": "Tik op een uitspraak die niet klopt: de houwitser op de oever schiet ze van het brugdek. Raak je een juiste, dan is het fout. Tik op Klaar als alle foute weg zijn.",
+    "antwoord": "Wegschieten: Te lage staalsterkte; Corrosie door strooizout"
   },
   {
     "id": "kidd-xvii-108-orthotrope-plaat-ugt-veel",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XVII Brugdekken: Waarom is een orthotrope plaat in de UGT veel sterker dan elastisch berekend?",
-    "instructie": "Waar of niet?",
-    "vraag": "Een orthotrope plaat is in de UGT veel sterker dan elastisch berekend, dankzij membraanwerking en herverdeling van de lasten.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 0,
-    "schudden": false,
+    "instructie": "Schieten of laten?",
+    "vraag": "Klopt deze uitspraak? Schiet ze weg als ze niet klopt.",
     "uitleg": "Door de hoge inwendige onbepaaldheid.",
-    "tijd": 20,
-    "bron": "Syllabus H XVII"
+    "bron": "Syllabus H XVII",
+    "start": KiddSpel.schutter,
+    "uitspraken": [
+      {
+        "tekst": "Een orthotrope plaat is in de UGT veel sterker dan elastisch berekend, dankzij membraanwerking en herverdeling van de lasten.",
+        "klopt": true
+      }
+    ],
+    "bediening": "Klopt de uitspraak niet? Tik erop en de houwitser schiet ze van het brugdek. Klopt ze wel? Tik dan op Klaar.",
+    "antwoord": "Deze uitspraak klopt: laten staan."
   },
   {
     "id": "kidd-xvii-109-kostprijs-orthotrope-rijvloer-tov",
@@ -3044,68 +3091,63 @@ Spel.registreer([
     "id": "kidd-xvii-111-waaruit-bestaat-isotrope-sandwichvloer",
     "auteur": "Kidd",
     "soort": "minigame",
-    "type": "slepen",
+    "type": "custom",
     "onderwerp": "H XVII Brugdekken: Waaruit bestaat de isotrope sandwichvloer?",
-    "instructie": "Klopt het?",
-    "vraag": "Welke uitspraken hebben betrekking op de isotrope sandwichvloer? Sleep elke uitspraak naar het juiste vak.",
-    "doelen": [
-      {
-        "id": "ja",
-        "label": "Klopt"
-      },
-      {
-        "id": "nee",
-        "label": "Klopt niet"
-      }
-    ],
-    "stukken": [
-      {
-        "label": "Dwarse ribben maken het dek isotroop",
-        "doel": "ja"
-      },
-      {
-        "label": "Polystyreenblokken vormen de uitsparingen",
-        "doel": "ja"
-      },
-      {
-        "label": "Twee dunne stalen platen van 6 à 10 mm",
-        "doel": "ja"
-      },
-      {
-        "label": "Gepultrudeerde glasvezelprofielen",
-        "doel": "nee"
-      },
-      {
-        "label": "Torsieslappe open ribben",
-        "doel": "nee"
-      },
-      {
-        "label": "Zelfverdichtend beton tussen de platen",
-        "doel": "ja"
-      }
-    ],
+    "instructie": "Sparen of gooien?",
+    "vraag": "Welke uitspraken hebben betrekking op de isotrope sandwichvloer?",
     "tijd": 35,
     "uitleg": "Juist zijn: Twee dunne stalen platen van 6 à 10 mm; Zelfverdichtend beton tussen de platen; Dwarse ribben maken het dek isotroop; Polystyreenblokken vormen de uitsparingen.",
-    "bron": "Syllabus H XVII, fig. 17.9"
+    "bron": "Syllabus H XVII, fig. 17.9",
+    "start": KiddSpel.vrachtwagens,
+    "uitspraken": [
+      {
+        "tekst": "Dwarse ribben maken het dek isotroop",
+        "klopt": true
+      },
+      {
+        "tekst": "Polystyreenblokken vormen de uitsparingen",
+        "klopt": true
+      },
+      {
+        "tekst": "Twee dunne stalen platen van 6 à 10 mm",
+        "klopt": true
+      },
+      {
+        "tekst": "Gepultrudeerde glasvezelprofielen",
+        "klopt": false
+      },
+      {
+        "tekst": "Torsieslappe open ribben",
+        "klopt": false
+      },
+      {
+        "tekst": "Zelfverdichtend beton tussen de platen",
+        "klopt": true
+      }
+    ],
+    "bediening": "Vrachtwagens met een uitspraak rijden één voor één de brug op. Klopt de uitspraak, tik dan op Sparen; klopt ze niet, tik op Gooien en ze belandt in het water.",
+    "antwoord": "In het water: Gepultrudeerde glasvezelprofielen; Torsieslappe open ribben"
   },
   {
     "id": "kidd-xvii-112-zelfverdichtend-beton-zvb-cruciaal",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XVII Brugdekken: Waarom is zelfverdichtend beton (ZVB) cruciaal in de sandwichvloer?",
-    "instructie": "Waar of niet?",
-    "vraag": "In de sandwichvloer kan gewoon beton gebruikt worden, als het goed getrild wordt.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 1,
-    "schudden": false,
+    "instructie": "Sparen of gooien?",
+    "vraag": "Klopt de uitspraak op de vrachtwagen?",
     "uitleg": "De tussenruimte (200-300 mm) en de ribbreedte (40-50 mm) laten geen verdichting toe; ZVB is nodig.",
-    "tijd": 20,
-    "afbeelding": "img/kidd-fig17-10.png",
-    "bron": "Syllabus H XVII, fig. 17.10"
+    "bron": "Syllabus H XVII, fig. 17.10",
+    "illustratie": "img/kidd-fig17-10.png",
+    "start": KiddSpel.vrachtwagens,
+    "uitspraken": [
+      {
+        "tekst": "In de sandwichvloer kan gewoon beton gebruikt worden, als het goed getrild wordt.",
+        "klopt": false
+      }
+    ],
+    "bediening": "Een vrachtwagen met een uitspraak rijdt de brug op. Klopt de uitspraak, tik dan op Sparen; klopt ze niet, tik op Gooien en ze belandt in het water.",
+    "antwoord": "Deze uitspraak klopt niet: in het water."
   },
   {
     "id": "kidd-xvii-113-kan-bovenplaat-sandwichvloer-30",
@@ -3148,89 +3190,75 @@ Spel.registreer([
     "id": "kidd-xvii-115-nadelen-pultrusie-tov-vacuminfusie",
     "auteur": "Kidd",
     "soort": "minigame",
-    "type": "slepen",
+    "type": "custom",
     "onderwerp": "H XVII Brugdekken: Wat zijn nadelen van pultrusie t.o.v. vacuüm-infusie?",
-    "instructie": "Klopt het?",
-    "vraag": "Welke uitspraken hebben betrekking op pultrusie? Sleep elke uitspraak naar het juiste vak.",
-    "doelen": [
-      {
-        "id": "ja",
-        "label": "Klopt"
-      },
-      {
-        "id": "nee",
-        "label": "Klopt niet"
-      }
-    ],
-    "stukken": [
-      {
-        "label": "Veel manuele arbeid",
-        "doel": "nee"
-      },
-      {
-        "label": "Veel betere isotropie en 5 keer meer dwarskrachtcapaciteit",
-        "doel": "nee"
-      },
-      {
-        "label": "Vezels lopen in één richting",
-        "doel": "ja"
-      },
-      {
-        "label": "Relatief goedkoop door automatisering",
-        "doel": "ja"
-      },
-      {
-        "label": "Continu proces met in theorie onbeperkte lengte",
-        "doel": "ja"
-      }
-    ],
+    "instructie": "Schiet de foute weg!",
+    "vraag": "Welke uitspraken hebben betrekking op pultrusie?",
     "tijd": 35,
     "uitleg": "Juist zijn: Continu proces met in theorie onbeperkte lengte; Relatief goedkoop door automatisering; Vezels lopen in één richting.",
-    "bron": "Syllabus H XVII, fig. 17.14"
+    "bron": "Syllabus H XVII, fig. 17.14",
+    "start": KiddSpel.schutter,
+    "uitspraken": [
+      {
+        "tekst": "Veel manuele arbeid",
+        "klopt": false
+      },
+      {
+        "tekst": "Veel betere isotropie en 5 keer meer dwarskrachtcapaciteit",
+        "klopt": false
+      },
+      {
+        "tekst": "Vezels lopen in één richting",
+        "klopt": true
+      },
+      {
+        "tekst": "Relatief goedkoop door automatisering",
+        "klopt": true
+      },
+      {
+        "tekst": "Continu proces met in theorie onbeperkte lengte",
+        "klopt": true
+      }
+    ],
+    "bediening": "Tik op een uitspraak die niet klopt: de houwitser op de oever schiet ze van het brugdek. Raak je een juiste, dan is het fout. Tik op Klaar als alle foute weg zijn.",
+    "antwoord": "Wegschieten: Veel manuele arbeid; Veel betere isotropie en 5 keer meer dwarskrachtcapaciteit"
   },
   {
     "id": "kidd-xvii-116-taken-vervult-dekplaat-orthotrope",
     "auteur": "Kidd",
     "soort": "minigame",
-    "type": "slepen",
+    "type": "custom",
     "onderwerp": "H XVII Brugdekken: Welke taken vervult de dekplaat van een orthotrope rijvloer?",
-    "instructie": "Klopt het?",
-    "vraag": "Welke uitspraken hebben betrekking op de taken van de dekplaat van een orthotrope rijvloer? Sleep elke uitspraak naar het juiste vak.",
-    "doelen": [
-      {
-        "id": "ja",
-        "label": "Klopt"
-      },
-      {
-        "id": "nee",
-        "label": "Klopt niet"
-      }
-    ],
-    "stukken": [
-      {
-        "label": "Kan meewerken als flens van de hoofdliggers (shear lag)",
-        "doel": "ja"
-      },
-      {
-        "label": "Is bovenflens van de langsverstijvers",
-        "doel": "ja"
-      },
-      {
-        "label": "Is enkel waterdichting zonder structurele functie",
-        "doel": "nee"
-      },
-      {
-        "label": "Is bovenflens van de dwarsdragers",
-        "doel": "ja"
-      },
-      {
-        "label": "Verdeelt geconcentreerde lasten over naburige verstijvers",
-        "doel": "ja"
-      }
-    ],
+    "instructie": "Sparen of gooien?",
+    "vraag": "Welke uitspraken hebben betrekking op de taken van de dekplaat van een orthotrope rijvloer?",
     "tijd": 35,
     "uitleg": "Juist zijn: Verdeelt geconcentreerde lasten over naburige verstijvers; Is bovenflens van de langsverstijvers; Is bovenflens van de dwarsdragers; Kan meewerken als flens van de hoofdliggers (shear lag).",
-    "bron": "Syllabus H XVII, fig. 17.6"
+    "bron": "Syllabus H XVII, fig. 17.6",
+    "start": KiddSpel.vrachtwagens,
+    "uitspraken": [
+      {
+        "tekst": "Kan meewerken als flens van de hoofdliggers (shear lag)",
+        "klopt": true
+      },
+      {
+        "tekst": "Is bovenflens van de langsverstijvers",
+        "klopt": true
+      },
+      {
+        "tekst": "Is enkel waterdichting zonder structurele functie",
+        "klopt": false
+      },
+      {
+        "tekst": "Is bovenflens van de dwarsdragers",
+        "klopt": true
+      },
+      {
+        "tekst": "Verdeelt geconcentreerde lasten over naburige verstijvers",
+        "klopt": true
+      }
+    ],
+    "bediening": "Vrachtwagens met een uitspraak rijden één voor één de brug op. Klopt de uitspraak, tik dan op Sparen; klopt ze niet, tik op Gooien en ze belandt in het water.",
+    "antwoord": "In het water: Is enkel waterdichting zonder structurele functie"
   },
   {
     "id": "kidd-xvii-117-verhogen-enkelvoudige-breedbanden-super",
@@ -3254,67 +3282,63 @@ Spel.registreer([
   {
     "id": "kidd-xvii-118-nadeel-thermohardend-composiet",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XVII Brugdekken: Wat is een voor- en een nadeel van thermohardend composiet?",
-    "instructie": "Waar of niet?",
-    "vraag": "Thermohardend composiet kan gelast worden.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 1,
-    "schudden": false,
+    "instructie": "Schieten of laten?",
+    "vraag": "Klopt deze uitspraak? Schiet ze weg als ze niet klopt.",
     "uitleg": "Het heeft weinig kruip maar kan niet gelast worden; thermoplastisch composiet wel.",
-    "bron": "Syllabus H XVII"
+    "bron": "Syllabus H XVII",
+    "start": KiddSpel.schutter,
+    "uitspraken": [
+      {
+        "tekst": "Thermohardend composiet kan gelast worden.",
+        "klopt": false
+      }
+    ],
+    "bediening": "Klopt de uitspraak niet? Tik erop en de houwitser schiet ze van het brugdek. Klopt ze wel? Tik dan op Klaar.",
+    "antwoord": "Deze uitspraak klopt niet: wegschieten."
   },
   {
     "id": "kidd-xvii-119-nuanceer-composiet-10-keer",
     "auteur": "Kidd",
     "soort": "minigame",
-    "type": "slepen",
+    "type": "custom",
     "onderwerp": "H XVII Brugdekken: Nuanceer: “composiet is 10 keer sterker dan staal”.",
-    "instructie": "Klopt het?",
-    "vraag": "Welke uitspraken zijn juist bij de bewering “composiet is 10 keer sterker dan staal”? Sleep elke uitspraak naar het juiste vak.",
-    "doelen": [
-      {
-        "id": "ja",
-        "label": "Klopt"
-      },
-      {
-        "id": "nee",
-        "label": "Klopt niet"
-      }
-    ],
-    "stukken": [
-      {
-        "label": "Composiet heeft ook een veel hogere stijfheid dan staal",
-        "doel": "nee"
-      },
-      {
-        "label": "Een composietbrug wordt daarom op sterkte (UGT) gedimensioneerd",
-        "doel": "nee"
-      },
-      {
-        "label": "De stijfheid (E-modulus) van glasvezelcomposiet is veel lager dan die van staal",
-        "doel": "ja"
-      },
-      {
-        "label": "Per kg kan de sterkte in vezelrichting veel hoger zijn dan die van staal",
-        "doel": "ja"
-      },
-      {
-        "label": "Bij een composietbrug zijn doorbuiging en trillingen meestal bepalend",
-        "doel": "ja"
-      },
-      {
-        "label": "Dwars op de vezels is de sterkte veel lager",
-        "doel": "ja"
-      }
-    ],
+    "instructie": "Schiet de foute weg!",
+    "vraag": "Welke uitspraken zijn juist bij de bewering “composiet is 10 keer sterker dan staal”?",
     "tijd": 35,
     "uitleg": "Juist zijn: Per kg kan de sterkte in vezelrichting veel hoger zijn dan die van staal; De stijfheid (E-modulus) van glasvezelcomposiet is veel lager dan die van staal; Dwars op de vezels is de sterkte veel lager; Bij een composietbrug zijn doorbuiging en trillingen meestal bepalend.",
-    "bron": "Syllabus H XVII, fig. 17.13; Examen (ander jaar), vraag 6"
+    "bron": "Syllabus H XVII, fig. 17.13; Examen (ander jaar), vraag 6",
+    "start": KiddSpel.schutter,
+    "uitspraken": [
+      {
+        "tekst": "Composiet heeft ook een veel hogere stijfheid dan staal",
+        "klopt": false
+      },
+      {
+        "tekst": "Een composietbrug wordt daarom op sterkte (UGT) gedimensioneerd",
+        "klopt": false
+      },
+      {
+        "tekst": "De stijfheid (E-modulus) van glasvezelcomposiet is veel lager dan die van staal",
+        "klopt": true
+      },
+      {
+        "tekst": "Per kg kan de sterkte in vezelrichting veel hoger zijn dan die van staal",
+        "klopt": true
+      },
+      {
+        "tekst": "Bij een composietbrug zijn doorbuiging en trillingen meestal bepalend",
+        "klopt": true
+      },
+      {
+        "tekst": "Dwars op de vezels is de sterkte veel lager",
+        "klopt": true
+      }
+    ],
+    "bediening": "Tik op een uitspraak die niet klopt: de houwitser op de oever schiet ze van het brugdek. Raak je een juiste, dan is het fout. Tik op Klaar als alle foute weg zijn.",
+    "antwoord": "Wegschieten: Composiet heeft ook een veel hogere stijfheid dan staal; Een composietbrug wordt daarom op sterkte (UGT) gedimensioneerd"
   },
   {
     "id": "kidd-xvii-120-welk-criterium-bepaalt-meestal",
@@ -3385,20 +3409,22 @@ Spel.registreer([
   {
     "id": "kidd-xvii-122-mag-je-volgens-palmgrenminer",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XVII Brugdekken: Wat mag je volgens Palmgren-Miner optellen?",
-    "instructie": "Waar of niet?",
-    "vraag": "Om de schade van één vrachtwagen met 5 assen te berekenen, mag je de spanningen van de 5 asovergangen optellen tot één grote cyclus.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 1,
-    "schudden": false,
+    "instructie": "Sparen of gooien?",
+    "vraag": "Klopt de uitspraak op de vrachtwagen?",
     "uitleg": "Elke asovergang is een afzonderlijke cyclus. Je berekent de schade van elke cyclus en telt enkel de SCHADE op (Miner), nooit spanningen of assen.",
-    "tijd": 20,
-    "bron": "Syllabus H XVII"
+    "bron": "Syllabus H XVII",
+    "start": KiddSpel.vrachtwagens,
+    "uitspraken": [
+      {
+        "tekst": "Om de schade van één vrachtwagen met 5 assen te berekenen, mag je de spanningen van de 5 asovergangen optellen tot één grote cyclus.",
+        "klopt": false
+      }
+    ],
+    "bediening": "Een vrachtwagen met een uitspraak rijdt de brug op. Klopt de uitspraak, tik dan op Sparen; klopt ze niet, tik op Gooien en ze belandt in het water.",
+    "antwoord": "Deze uitspraak klopt niet: in het water."
   },
   {
     "id": "kidd-xvii-123-telt-halve-cyclus-mee",
@@ -3570,19 +3596,22 @@ Spel.registreer([
   {
     "id": "kidd-xix-131-bruggen-gemengde-staalbetonbouw-hoofdzakelijk",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XIX Staal-beton: Voor welke bruggen is gemengde staal-betonbouw hoofdzakelijk geschikt?",
-    "instructie": "Waar of niet?",
-    "vraag": "Staal-betonbouw is vooral geschikt voor bruggen met laaggelegen rijvloer.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 1,
-    "schudden": false,
+    "instructie": "Schieten of laten?",
+    "vraag": "Klopt deze uitspraak? Schiet ze weg als ze niet klopt.",
     "uitleg": "Vooral voor bruggen met hooggelegen rijvloer: beton boven in druk, staal onder in trek.",
-    "bron": "Syllabus H XIX"
+    "bron": "Syllabus H XIX",
+    "start": KiddSpel.schutter,
+    "uitspraken": [
+      {
+        "tekst": "Staal-betonbouw is vooral geschikt voor bruggen met laaggelegen rijvloer.",
+        "klopt": false
+      }
+    ],
+    "bediening": "Klopt de uitspraak niet? Tik erop en de houwitser schiet ze van het brugdek. Klopt ze wel? Tik dan op Klaar.",
+    "antwoord": "Deze uitspraak klopt niet: wegschieten."
   },
   {
     "id": "kidd-xix-132-speelt-constructiewijze-betonnen-dek",
@@ -3605,63 +3634,59 @@ Spel.registreer([
   {
     "id": "kidd-xix-133-effect-kruip-beton-spanningen",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XIX Staal-beton: Wat is het effect van kruip van het beton op de spanningen?",
-    "instructie": "Waar of niet?",
-    "vraag": "Door kruip nemen de spanningen in het beton af en in het staal toe.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 0,
-    "schudden": false,
+    "instructie": "Sparen of gooien?",
+    "vraag": "Klopt de uitspraak op de vrachtwagen?",
     "uitleg": "Zo kan ook een beoogde voorspanning in het beton verloren gaan.",
-    "bron": "Syllabus H XIX"
+    "bron": "Syllabus H XIX",
+    "start": KiddSpel.vrachtwagens,
+    "uitspraken": [
+      {
+        "tekst": "Door kruip nemen de spanningen in het beton af en in het staal toe.",
+        "klopt": true
+      }
+    ],
+    "bediening": "Een vrachtwagen met een uitspraak rijdt de brug op. Klopt de uitspraak, tik dan op Sparen; klopt ze niet, tik op Gooien en ze belandt in het water.",
+    "antwoord": "Deze uitspraak klopt: sparen."
   },
   {
     "id": "kidd-xix-134-welk-voordeel-heeft-betonnen",
     "auteur": "Kidd",
     "soort": "minigame",
-    "type": "slepen",
+    "type": "custom",
     "onderwerp": "H XIX Staal-beton: Welk voordeel heeft een betonnen dek t.o.v. een orthotroop dek?",
-    "instructie": "Klopt het?",
-    "vraag": "Welke uitspraken hebben betrekking op de voordelen van staal-beton t.o.v. een volledig stalen brug? Sleep elke uitspraak naar het juiste vak.",
-    "doelen": [
-      {
-        "id": "ja",
-        "label": "Klopt"
-      },
-      {
-        "id": "nee",
-        "label": "Klopt niet"
-      }
-    ],
-    "stukken": [
-      {
-        "label": "Lager rijgeluid door de grotere massa",
-        "doel": "ja"
-      },
-      {
-        "label": "Een betonnen dek is eenvoudiger en goedkoper dan een orthotroop dek",
-        "doel": "ja"
-      },
-      {
-        "label": "Kan een doorgaand ballastbed dragen",
-        "doel": "ja"
-      },
-      {
-        "label": "Minder invloed van vermoeiing in het staal",
-        "doel": "ja"
-      },
-      {
-        "label": "Lichter dan een volledig stalen brug",
-        "doel": "nee"
-      }
-    ],
+    "instructie": "Sparen of gooien?",
+    "vraag": "Welke uitspraken hebben betrekking op de voordelen van staal-beton t.o.v. een volledig stalen brug?",
     "tijd": 35,
     "uitleg": "Juist zijn: Een betonnen dek is eenvoudiger en goedkoper dan een orthotroop dek; Lager rijgeluid door de grotere massa; Kan een doorgaand ballastbed dragen; Minder invloed van vermoeiing in het staal.",
-    "bron": "Syllabus H XIX"
+    "bron": "Syllabus H XIX",
+    "start": KiddSpel.vrachtwagens,
+    "uitspraken": [
+      {
+        "tekst": "Lager rijgeluid door de grotere massa",
+        "klopt": true
+      },
+      {
+        "tekst": "Een betonnen dek is eenvoudiger en goedkoper dan een orthotroop dek",
+        "klopt": true
+      },
+      {
+        "tekst": "Kan een doorgaand ballastbed dragen",
+        "klopt": true
+      },
+      {
+        "tekst": "Minder invloed van vermoeiing in het staal",
+        "klopt": true
+      },
+      {
+        "tekst": "Lichter dan een volledig stalen brug",
+        "klopt": false
+      }
+    ],
+    "bediening": "Vrachtwagens met een uitspraak rijden één voor één de brug op. Klopt de uitspraak, tik dan op Sparen; klopt ze niet, tik op Gooien en ze belandt in het water.",
+    "antwoord": "In het water: Lichter dan een volledig stalen brug"
   },
   {
     "id": "kidd-xix-135-rijgeluid-spoorbruggen-staalbeton-lager",
@@ -3685,45 +3710,38 @@ Spel.registreer([
     "id": "kidd-xix-136-welk-voordeel-heeft-staalbetonbrug",
     "auteur": "Kidd",
     "soort": "minigame",
-    "type": "slepen",
+    "type": "custom",
     "onderwerp": "H XIX Staal-beton: Welk voordeel heeft een staal-betonbrug t.o.v. een betonbrug in de bouwfase?",
-    "instructie": "Klopt het?",
-    "vraag": "Welke uitspraken hebben betrekking op de voordelen van staal-beton t.o.v. een betonbrug? Sleep elke uitspraak naar het juiste vak.",
-    "doelen": [
-      {
-        "id": "ja",
-        "label": "Klopt"
-      },
-      {
-        "id": "nee",
-        "label": "Klopt niet"
-      }
-    ],
-    "stukken": [
-      {
-        "label": "De stalen ligger wordt in het werkhuis geprefabriceerd",
-        "doel": "ja"
-      },
-      {
-        "label": "De stalen ligger dient als bekisting",
-        "doel": "ja"
-      },
-      {
-        "label": "Lager rijgeluid",
-        "doel": "nee"
-      },
-      {
-        "label": "Lichter, dus lichtere kolommen, landhoofden en funderingen",
-        "doel": "ja"
-      },
-      {
-        "label": "De stalen ligger draagt het verse beton zonder tijdelijke ondersteuning",
-        "doel": "ja"
-      }
-    ],
+    "instructie": "Schiet de foute weg!",
+    "vraag": "Welke uitspraken hebben betrekking op de voordelen van staal-beton t.o.v. een betonbrug?",
     "tijd": 35,
     "uitleg": "Juist zijn: De stalen ligger wordt in het werkhuis geprefabriceerd; De stalen ligger draagt het verse beton zonder tijdelijke ondersteuning; De stalen ligger dient als bekisting; Lichter, dus lichtere kolommen, landhoofden en funderingen.",
-    "bron": "Syllabus H XIX"
+    "bron": "Syllabus H XIX",
+    "start": KiddSpel.schutter,
+    "uitspraken": [
+      {
+        "tekst": "De stalen ligger wordt in het werkhuis geprefabriceerd",
+        "klopt": true
+      },
+      {
+        "tekst": "De stalen ligger dient als bekisting",
+        "klopt": true
+      },
+      {
+        "tekst": "Lager rijgeluid",
+        "klopt": false
+      },
+      {
+        "tekst": "Lichter, dus lichtere kolommen, landhoofden en funderingen",
+        "klopt": true
+      },
+      {
+        "tekst": "De stalen ligger draagt het verse beton zonder tijdelijke ondersteuning",
+        "klopt": true
+      }
+    ],
+    "bediening": "Tik op een uitspraak die niet klopt: de houwitser op de oever schiet ze van het brugdek. Raak je een juiste, dan is het fout. Tik op Klaar als alle foute weg zijn.",
+    "antwoord": "Wegschieten: Lager rijgeluid"
   },
   {
     "id": "kidd-xix-137-funderingen-landhoofden-staalbetonbruggen-lichter",
@@ -3841,20 +3859,22 @@ Spel.registreer([
   {
     "id": "kidd-xix-142-verhoogt-toevoegen-meer-connectoren",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XIX Staal-beton: Verhoogt het toevoegen van meer connectoren dan nodig het opneembare moment in de middendoorsnede?",
-    "instructie": "Waar of niet?",
-    "vraag": "Meer connectoren dan nodig verhoogt het opneembare moment in de middendoorsnede.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 1,
-    "schudden": false,
+    "instructie": "Schieten of laten?",
+    "vraag": "Klopt deze uitspraak? Schiet ze weg als ze niet klopt.",
     "uitleg": "Het moment neemt niet toe; te weinig connectoren verlagen het wel.",
-    "tijd": 20,
-    "bron": "Syllabus H XIX"
+    "bron": "Syllabus H XIX",
+    "start": KiddSpel.schutter,
+    "uitspraken": [
+      {
+        "tekst": "Meer connectoren dan nodig verhoogt het opneembare moment in de middendoorsnede.",
+        "klopt": false
+      }
+    ],
+    "bediening": "Klopt de uitspraak niet? Tik erop en de houwitser schiet ze van het brugdek. Klopt ze wel? Tik dan op Klaar.",
+    "antwoord": "Deze uitspraak klopt niet: wegschieten."
   },
   {
     "id": "kidd-xix-143-bijdrage-doorgaans-dwarskrachtcontrole-gebruikt",
@@ -3931,20 +3951,22 @@ Spel.registreer([
   {
     "id": "kidd-xix-147-gebeurt-er-als-er",
     "auteur": "Kidd",
-    "soort": "flashcard",
-    "type": "flashcard",
+    "soort": "minigame",
+    "type": "custom",
     "onderwerp": "H XIX Staal-beton: Wat gebeurt er als er minder connectoren zijn dan nodig?",
-    "instructie": "Waar of niet?",
-    "vraag": "Met minder connectoren dan nodig werkt de balk niet volledig als samengestelde doorsnede.",
-    "opties": [
-      "Waar",
-      "Niet waar"
-    ],
-    "juist": 0,
-    "schudden": false,
+    "instructie": "Sparen of gooien?",
+    "vraag": "Klopt de uitspraak op de vrachtwagen?",
     "uitleg": "Staal en beton werken dan deels als afzonderlijke onderdelen.",
-    "tijd": 20,
-    "bron": "Syllabus H XIX"
+    "bron": "Syllabus H XIX",
+    "start": KiddSpel.vrachtwagens,
+    "uitspraken": [
+      {
+        "tekst": "Met minder connectoren dan nodig werkt de balk niet volledig als samengestelde doorsnede.",
+        "klopt": true
+      }
+    ],
+    "bediening": "Een vrachtwagen met een uitspraak rijdt de brug op. Klopt de uitspraak, tik dan op Sparen; klopt ze niet, tik op Gooien en ze belandt in het water.",
+    "antwoord": "Deze uitspraak klopt: sparen."
   },
   {
     "id": "kidd-xix-148-waar-dreigt-doorgaande-staalbetonligger",

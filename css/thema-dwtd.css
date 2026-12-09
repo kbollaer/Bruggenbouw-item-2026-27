@@ -123,8 +123,11 @@ body { background: var(--achtergrond-buiten); font-family: var(--lettertype); }
 .tussen-label { margin: 0; color: rgba(255,255,255,.85); font-weight: 900; text-transform: uppercase; letter-spacing: .25em; font-size: .9rem; }
 .tussen-score { margin: 0; font-size: clamp(4.5rem, 24vw, 7rem); line-height: 1; }
 .tussen-plus { margin: 0; color: var(--accent); font-weight: 900; font-size: 1.8rem; text-shadow: var(--tekstschaduw); animation: omhoog 1s ease-out both .15s; }
-.tussen-spreuk { margin: .3rem 0 0; color: #fff; font-weight: 900; font-size: 1.25rem; transform: rotate(-3deg); text-shadow: 0 3px 0 rgba(0,0,0,.2);
-  background: rgba(0,0,0,.14); padding: .3rem .9rem; border-radius: 999px; animation: pop .5s cubic-bezier(.2,1.6,.4,1) both .25s; }
+.tussen-spreuk { margin: .3rem 0; color: #fff; font-weight: 900; font-size: 1.25rem; text-shadow: 0 3px 0 rgba(0,0,0,.2); max-width: 92%;
+  background: rgba(0,0,0,.14); padding: .3rem .9rem; border-radius: 999px; transform: translateX(var(--dx, 0)) rotate(var(--rot, -3deg));
+  animation: spreukPop .5s cubic-bezier(.2,1.6,.4,1) both .25s; }
+@keyframes spreukPop { 0% { opacity: 0; transform: translateX(var(--dx, 0)) scale(.3) rotate(calc(var(--rot, 0deg) - 12deg)); }
+  100% { opacity: 1; transform: translateX(var(--dx, 0)) scale(1) rotate(var(--rot, -3deg)); } }
 .leven-terug, .reeks-info { color: #fff; font-weight: 900; text-shadow: 0 2px 0 rgba(0,0,0,.25); margin: .2rem 0 0; }
 .leven-terug { font-size: 1.3rem; color: var(--accent); }
 .instructie-blok { opacity: 0; transform: scale(.4); pointer-events: none; }
