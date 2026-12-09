@@ -109,3 +109,15 @@
 .cycli-opdracht #plot, .cycli-opdracht #rainSvg { width:100%; height:auto; }
 @media(max-width:650px){ .cycli-opdracht .two { grid-template-columns:1fr!important; } }
 .cycli-opdracht select { max-width:100%; }
+
+/* Uitklapbare bedieningshulp, alleen bij Guyon-Massonnet en waterdruppelmethode. */
+.interactieve-opdracht .oefen-hulp{border:1px solid #c6d3dd;background:#f7fafb;color:#172b3b;border-radius:10px;margin:.45rem 0 .65rem;padding:.55rem .75rem;font-size:.88rem;line-height:1.45;text-align:left}
+.interactieve-opdracht .oefen-hulp summary{font-weight:700;cursor:pointer;color:#172b3b;list-style-position:inside}
+.interactieve-opdracht .oefen-hulp summary:focus-visible{outline:2px solid #087e83;outline-offset:3px;border-radius:3px}
+.interactieve-opdracht .oefen-hulp[open] summary{margin-bottom:.55rem;padding-bottom:.4rem;border-bottom:1px solid #d5e0e7}
+.interactieve-opdracht .hulp-gm,.interactieve-opdracht .hulp-tekenen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;align-items:start}
+.interactieve-opdracht .hulp-gm ol{padding-left:1.3rem;margin:.15rem 0}.interactieve-opdracht .hulp-gm li{margin:.25rem 0}
+.interactieve-opdracht .hulp-tekenen>div{background:white;border:1px solid #d5e0e7;padding:.45rem .65rem;border-radius:7px;min-width:0}
+.interactieve-opdracht .hulp-tekenen svg{max-height:105px;margin-bottom:.3rem}.interactieve-opdracht .hulp-gm svg{max-height:124px}
+.interactieve-opdracht .oefen-hulp p{margin:.3rem 0}.interactieve-opdracht .hulp-bijschrift{font-size:.8rem;color:#526678}
+@media(max-width:550px){.interactieve-opdracht .hulp-gm{grid-template-columns:1fr}.interactieve-opdracht .hulp-tekenen{gap:.4rem}.interactieve-opdracht .hulp-tekenen>div{padding:.35rem}}

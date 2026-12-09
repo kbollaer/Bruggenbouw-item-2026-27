@@ -7,18 +7,18 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "onderwerp": "XI · bronvraag 26 · Vergelijk belastingsvolgordes",
-    "instructie": "Twee identieke gelaste details ondergaan evenveel kleine en grote spanningscycli. Bij detail A komen de kleine cycli eerst, bij detail B de grote. Hoe verhouden de berekende schades volgens Palmgren en Miner zich?",
+    "instructie": "Een gelast constructiedetail ondergaat een reeks kleine en een reeks grote spanningscycli. De aantallen en spanningsbereiken zijn in beide gevallen gelijk; alleen de volgorde verschilt. Welke invloed heeft het omkeren van de belastingsvolgorde op de berekende schade volgens Palmgren en Miner?",
     "tijd": 55,
     "minimumtijd": 55,
     "showCorrect": true,
-    "antwoord": "D_A = D_B.",
+    "antwoord": "De berekende schade blijft gelijk.",
     "uitleg": "De regel veronderstelt lineaire schadeaccumulatie: D = Σ(nᵢ/Nᵢ). Alleen de aantallen en spanningswisselingen tellen mee, niet de volgorde. In werkelijkheid kan de belastingsvoorgeschiedenis wel een invloed hebben.",
     "bron": "p. 124",
     "kind": "choice",
     "options": [
-      "D_A > D_B.",
-      "D_A = D_B.",
-      "D_A < D_B."
+      "De schade is groter als de grote cycli eerst optreden.",
+      "De berekende schade blijft gelijk.",
+      "De schade is groter als de kleine cycli eerst optreden."
     ],
     "key": 1
   },

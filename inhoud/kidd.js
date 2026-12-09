@@ -4079,7 +4079,7 @@ Spel.registreer([
     bron: 'Syllabus H IV §5'
   },
   {
-    id: 'kidd-eigenfrequentie-voetbrug',
+    id: 'kidd-eigenfrequentie-voetgangersbrug',
     auteur: 'Kidd',
     soort: 'flashcard',
     type: 'flashcard',

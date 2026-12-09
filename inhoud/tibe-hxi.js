@@ -56,16 +56,16 @@ Spel.registreer([
     "tijd": 60,
     "minimumtijd": 60,
     "showCorrect": true,
-    "instructie": "Twee identieke details ondergaan de afgebeelde spanningscycli. Welk detail kan bij deze constante amplitude doorgaans minder cycli doorlopen?",
-    "antwoord": "Detail B.",
+    "instructie": "De grafieken A en B tonen spanningswisselingen bij constante amplitude in twee identieke constructiedetails. Bij welke grafiek is de vermoeiingslevensduur het kortst?",
+    "antwoord": "Grafiek B.",
     "uitleg": "De gemiddelde spanning is gelijk (70 MPa), maar Δσ is bij B 120 MPa en bij A 40 MPa. Een grotere spanningscyclus geeft doorgaans een kortere vermoeiingslevensduur.",
     "bron": "p. 113–114; herwerking oud XI-04",
-    "image": "img/xi/xi03-0.jpg",
+    "image": "img/tibe-hxi-v03-0.jpg",
     "kind": "choice",
     "options": [
-      "Detail A.",
-      "Detail B.",
-      "Beide evenveel."
+      "Grafiek A.",
+      "Grafiek B.",
+      "Bij beide grafieken even lang."
     ],
     "key": 1
   },
@@ -79,44 +79,19 @@ Spel.registreer([
     "tijd": 65,
     "minimumtijd": 65,
     "showCorrect": true,
-    "instructie": "Koppel elke situatie aan het specifieke spanningsniveau waarop ze betrekking heeft.",
-    "antwoord": "Spanning berekend over de globale liggerdoorsnede → Nominale spanning uit de globale structurele analyse\nSpanningspiek aan de rand van een boutgat → Spanningsconcentratie door de geometrie van het constructiedetail\nSpanningspiek aan een porie in een las → Spanningsconcentratie door een plaatselijk materiaal- of lasdefect",
-    "uitleg": "Van globale structurele analyse naar structureel detail naar lokale defecten.",
+    "instructie": "Verbind elke spanningspiek met de bijbehorende oorzaak van de spanningsconcentratie.",
+    "antwoord": "Spanningspiek aan de rand van een boutgat → Spanningsconcentratie door de geometrie van het constructiedetail\nSpanningspiek aan een porie in een las → Spanningsconcentratie door een plaatselijk materiaal- of lasdefect",
+    "uitleg": "De geometrie van een detail, zoals een boutgat, veroorzaakt een plaatselijke spanningsconcentratie. Een porie in een las veroorzaakt een extra spanningsconcentratie door een plaatselijk defect.",
     "bron": "p. 114–115; herwerking oud XI-05",
     "kind": "match",
     "left": [
-      "Spanning berekend over de globale liggerdoorsnede",
       "Spanningspiek aan de rand van een boutgat",
       "Spanningspiek aan een porie in een las"
     ],
     "right": [
-      "Nominale spanning uit de globale structurele analyse",
       "Spanningsconcentratie door de geometrie van het constructiedetail",
       "Spanningsconcentratie door een plaatselijk materiaal- of lasdefect"
     ]
-  },
-  {
-    "id": "hxi-v05",
-    "auteur": "Tibe",
-    "hoofdstuk": "XI",
-    "soort": "minigame",
-    "type": "doe",
-    "onderwerp": "XI-05 · Inzicht",
-    "tijd": 65,
-    "minimumtijd": 65,
-    "showCorrect": true,
-    "instructie": "Waarom kan een kleine kerf of lasimperfectie vermoeiingsschade veroorzaken, ook wanneer de nominale spanning onder de vloeigrens blijft?",
-    "antwoord": "De spanning wordt plaatselijk geconcentreerd en kan herhaaldelijk de vloeigrens overschrijden.",
-    "uitleg": "Plaatselijk vloeien hoeft bij één belasting niet tot breuk te leiden: ductiel staal kan plastisch vervormen. Herhaalde lokale plastische vervorming kan echter tot scheurinitiatie en -propagatie leiden. Een voldoende grote scheur verzwakt de resterende doorsnede tot breuk.",
-    "bron": "p. 113–115",
-    "kind": "choice",
-    "options": [
-      "De spanning wordt plaatselijk geconcentreerd en kan herhaaldelijk de vloeigrens overschrijden.",
-      "Het volledige onderdeel verliest onmiddellijk zijn elastische stijfheid.",
-      "De nominale spanning wordt overal gelijk aan de treksterkte.",
-      "De kerf vermindert uitsluitend de gemiddelde spanning."
-    ],
-    "key": 0
   },
   {
     "id": "hxi-v06",
@@ -153,7 +128,7 @@ Spel.registreer([
     "showCorrect": true,
     "instructie": "Verbind de twee begrippen met hun betekenis.",
     "antwoord": "Kerfklasse → Referentiespanningsverschil bij 2 miljoen cycli (MPa)\nKerfslagwaarde → Bij een kerfslagproef opgenomen energie (J)",
-    "uitleg": "Het zijn verschillende grootheden en verschillende bezwijkfenomenen.",
+    "uitleg": "De kerfklasse ΔσC is een spanningsverschil in MPa bij 2 miljoen cycli en wordt gebruikt voor vermoeiing. De kerfslagwaarde is de in joule gemeten energie die een proefstuk opneemt bij een kerfslagproef en heeft betrekking op taaiheid.",
     "bron": "p. 98, 115–116; lesnotitie bij tabel 11.2 op p. 126",
     "kind": "match",
     "left": [
@@ -250,30 +225,6 @@ Spel.registreer([
     "key": 1
   },
   {
-    "id": "hxi-v12",
-    "auteur": "Tibe",
-    "hoofdstuk": "XI",
-    "soort": "minigame",
-    "type": "doe",
-    "onderwerp": "XI-12 · Grafiekinzicht",
-    "tijd": 40,
-    "minimumtijd": 40,
-    "showCorrect": true,
-    "instructie": "Welke grootheid onderscheidt de verschillende curves in dit normaalspanningsdiagram?",
-    "antwoord": "De kerfklasse.",
-    "uitleg": "De waarden op de curves zijn kerfklassen ΔσC. De figuur is een vereenvoudigde reconstructie van de variabele-amplitudecurven.",
-    "bron": "p. 115–116, fig. 11.4",
-    "image": "img/xi/xi12-0.jpg",
-    "kind": "choice",
-    "options": [
-      "De vloeigrens van het staal.",
-      "De kerfslagwaarde.",
-      "De kerfklasse.",
-      "De gemiddelde spanning."
-    ],
-    "key": 2
-  },
-  {
     "id": "hxi-v13",
     "auteur": "Tibe",
     "hoofdstuk": "XI",
@@ -285,7 +236,7 @@ Spel.registreer([
     "showCorrect": true,
     "instructie": "Koppel de drie punten van de normaalspanningscurve aan hun functie.",
     "antwoord": "2 miljoen cycli → Kerfklasse\n5 miljoen cycli → Vermoeiingsgrens bij constante amplitude\n100 miljoen cycli → Cut-off limit bij variabele amplitude",
-    "uitleg": "De drie karakteristieke waarden staan in figuur 11.4.",
+    "uitleg": "Bij 2 miljoen cycli lees je de kerfklasse ΔσC af. Bij 5 miljoen cycli ligt de vermoeiingsgrens ΔσD voor constante amplitude. Bij 100 miljoen cycli ligt de cut-off limit ΔσL voor variabele amplitude.",
     "bron": "p. 115–116; behouden: oud XI-12",
     "tip": "Bekijk in gedachten waar de dalende takken beginnen en eindigen.",
     "kind": "match",
@@ -301,29 +252,6 @@ Spel.registreer([
     ]
   },
   {
-    "id": "hxi-v14",
-    "auteur": "Tibe",
-    "hoofdstuk": "XI",
-    "soort": "minigame",
-    "type": "doe",
-    "onderwerp": "XI-14 · Inzicht",
-    "tijd": 40,
-    "minimumtijd": 40,
-    "showCorrect": true,
-    "instructie": "Op welke schaal zijn beide assen van het Eurocode-diagram voor normaalspanningen uitgezet?",
-    "antwoord": "Beide logaritmisch.",
-    "uitleg": "Het is een log-logdiagram (log N en log Δσ). De machtswet Δσ = C · N^(−1/m) wordt daardoor op elke dalende tak een rechte.",
-    "bron": "p. 116–117, fig. 11.4",
-    "kind": "choice",
-    "options": [
-      "Beide lineair.",
-      "Alleen de horizontale as logaritmisch.",
-      "Alleen de verticale as logaritmisch.",
-      "Beide logaritmisch."
-    ],
-    "key": 3
-  },
-  {
     "id": "hxi-v15",
     "auteur": "Tibe",
     "hoofdstuk": "XI",
@@ -333,20 +261,20 @@ Spel.registreer([
     "tijd": 70,
     "minimumtijd": 70,
     "showCorrect": true,
-    "instructie": "Twee identieke staalplaten worden op vermoeiing belast. Op één plaat is een verstijver gelast. Welke grafiek geeft de verwachte vermoeiingscurven volgens de Eurocode correct weer?",
-    "antwoord": "Lagere vermoeiingscurve met dezelfde hellingen.",
-    "uitleg": "De opgelaste verstijver veroorzaakt lokale spanningsconcentraties. Een lagere kerfklasse wordt verwacht; de Eurocode gebruikt dezelfde normhellingen −1/3 en −1/5 voor normaalspanningen.",
+    "instructie": "Twee staalplaten met dezelfde afmetingen en staalsoort worden onder dezelfde nominale normaalspanningswisselingen belast. Op één van de platen is een verstijver gelast. Welke grafiek geeft de verwachte vermoeiingscurven van beide platen volgens de Eurocode correct weer?",
+    "antwoord": "De blauwe volle curve (plaat met verstijver) ligt lager dan de grijze gestippelde curve (plaat zonder verstijver), met dezelfde hellingen.",
+    "uitleg": "Het lasdetail van de opgelaste verstijver veroorzaakt lokale spanningsconcentraties. Daardoor verwacht je voor dit detail een lagere kerfklasse dan voor de plaat zonder verstijver, en dus een lager liggende vermoeiingscurve. De Eurocode behoudt daarbij dezelfde normhellingen −1/3 en −1/5 voor normaalspanningen.",
     "bron": "Cursus p. 114–116",
-    "image": "img/xi/plates.svg",
+    "image": "img/tibe-hxi-v15-platen.svg",
     "kind": "diagramChoice",
     "key": 1,
     "choices": [
-      "img/xi/curve-0.svg",
-      "img/xi/curve-1.svg",
-      "img/xi/curve-2.svg",
-      "img/xi/curve-3.svg"
+      "img/tibe-hxi-v15-curve-0.svg",
+      "img/tibe-hxi-v15-curve-1.svg",
+      "img/tibe-hxi-v15-curve-2.svg",
+      "img/tibe-hxi-v15-curve-3.svg"
     ],
-    "feedbackAfbeelding": "img/xi/curve-1.svg"
+    "feedbackAfbeelding": "img/tibe-hxi-v15-curve-1.svg"
   },
   {
     "id": "hxi-v16",
@@ -397,46 +325,6 @@ Spel.registreer([
     "key": 0
   },
   {
-    "id": "hxi-v19",
-    "auteur": "Tibe",
-    "hoofdstuk": "XI",
-    "soort": "minigame",
-    "type": "doe",
-    "onderwerp": "XI-19 · Rekeninzicht",
-    "tijd": 55,
-    "minimumtijd": 55,
-    "showCorrect": true,
-    "instructie": "Een spanningscyclus ligt onder de cut-off limit bij variabele amplitude. Bereken de schade D₁ van die ene cyclus.",
-    "antwoord": "0",
-    "uitleg": "N = ∞, dus D₁ = 1/N = 1/∞ = 0 (in de limiet).",
-    "bron": "p. 123",
-    "tip": "D₁ = 1/N. Wat gebeurt er met N beneden de cut-off limit?",
-    "kind": "numeric",
-    "value": 0,
-    "tol": 0,
-    "unit": "dimensieloos"
-  },
-  {
-    "id": "hxi-v20",
-    "auteur": "Tibe",
-    "hoofdstuk": "XI",
-    "soort": "minigame",
-    "type": "doe",
-    "onderwerp": "XI-20 · Rekenkluis",
-    "tijd": 65,
-    "minimumtijd": 65,
-    "showCorrect": true,
-    "instructie": "Een detail heeft bij een bepaald spanningsverschil een levensduur van N = 2 miljoen cycli. Bereken de schade van één volledige cyclus.",
-    "antwoord": "5 × 10⁻⁷ (0,0000005).",
-    "uitleg": "D₁ = 1/2.000.000. Aanvaard een afrondingsmarge van ±5%.",
-    "bron": "p. 123",
-    "tip": "D₁ = 1/N.",
-    "kind": "numeric",
-    "value": 5e-07,
-    "tol": 2.5e-08,
-    "unit": "dimensieloos; wetenschappelijke notatie mag"
-  },
-  {
     "id": "hxi-v21",
     "auteur": "Tibe",
     "hoofdstuk": "XI",
@@ -471,7 +359,7 @@ Spel.registreer([
     "showCorrect": true,
     "instructie": "Een detail kan bij een bepaald spanningsniveau 2 miljoen cycli doorlopen. Het ondergaat 500.000 cycli. Bereken de schade D.",
     "antwoord": "D = 0,25 (± 0,01).",
-    "uitleg": "D = n/N = 500.000/2.000.000.",
+    "uitleg": "Volgens Palmgren en Miner geldt D = n/N. Hier is n = 500.000 en N = 2.000.000. Dus D = 500.000/2.000.000 = 0,25: 25% van de berekende vermoeiingslevensduur is verbruikt.",
     "bron": "p. 123–124",
     "tip": "D = n/N.",
     "kind": "numeric",
@@ -566,29 +454,6 @@ Spel.registreer([
     "key": 1
   },
   {
-    "id": "hxi-v29",
-    "auteur": "Tibe",
-    "hoofdstuk": "XI",
-    "soort": "minigame",
-    "type": "doe",
-    "onderwerp": "XI-29 · Detail verbeteren",
-    "tijd": 45,
-    "minimumtijd": 45,
-    "showCorrect": true,
-    "instructie": "Waarom kan een afgeschuinde beëindiging met een zorgvuldig vlakgeslepen eindlas van een opgelaste flensversterkingsplaat gunstig zijn voor vermoeiing?",
-    "antwoord": "Ze beperkt lokale spanningsconcentraties aan het uiteinde van de versterkingsplaat.",
-    "uitleg": "Een gunstige overgang en aangepaste eindlasafwerking kunnen de vermoeiingsweerstand verbeteren. De V-vorm in bovenaanzicht alleen garandeert geen hogere kerfklasse. Zie ook XI-33.",
-    "bron": "p. 131, tabel 11.9, details 6–7.",
-    "kind": "choice",
-    "options": [
-      "Ze verhoogt de vloeigrens van het staal.",
-      "Ze beperkt lokale spanningsconcentraties aan het uiteinde van de versterkingsplaat.",
-      "Ze laat de kracht uitsluitend via wrijving overdragen.",
-      "Ze verwijdert alle eigenspanningen ten gevolge van het lassen."
-    ],
-    "key": 1
-  },
-  {
     "id": "hxi-v30",
     "auteur": "Tibe",
     "hoofdstuk": "XI",
@@ -605,7 +470,7 @@ Spel.registreer([
     "geenTimer": true,
     "opzoek": true,
     "images": [
-      "img/xi/xi30-0.jpg"
+      "img/tibe-hxi-v30-0.jpg"
     ],
     "links": [],
     "captions": [
@@ -635,7 +500,7 @@ Spel.registreer([
     "geenTimer": true,
     "opzoek": true,
     "images": [
-      "img/xi/xi31-0.jpg"
+      "img/tibe-hxi-v31-0.jpg"
     ],
     "links": [
       {
@@ -670,7 +535,7 @@ Spel.registreer([
     "geenTimer": true,
     "opzoek": true,
     "images": [
-      "img/xi/xi32-0.jpg"
+      "img/tibe-hxi-v32-0.jpg"
     ],
     "links": [],
     "captions": [
@@ -693,14 +558,15 @@ Spel.registreer([
     "tijd": 60,
     "minimumtijd": 60,
     "showCorrect": true,
-    "instructie": "Versterkingsplaat (smaller dan de flens, ≥ 300 mm lang, 25 mm dik) op een flens van 40 mm. A: rechte beëindiging, dwarse eindlas niet vlakgeslepen. B: versterkte eindlas vlakgeslepen, afschuining 1:5, laslengte ≥ 125 mm. Zoek de kerfklasse (normaalspanning) van A en B en kies de gunstigste.",
+    "instructie": "Bepaal de kerfklasse voor normaalspanningen van A en B. Welke uitvoering is het gunstigst voor vermoeiing?",
+    "gegevens": ["Gegeven: versterkingsplaat smaller dan de flens, lengte ≥ 300 mm, dikte 25 mm; flensdikte 40 mm.", "A: rechte beëindiging, dwarse eindlas niet vlakgeslepen.", "B: dikteafschuining 1:5, versterkte en vlakgeslepen dwarse eindlas, laslengte ≥ 125 mm."],
     "antwoord": "A = 45 MPa · B = 56 MPa",
     "uitleg": "A: tc < t en 30 < t ≤ 50 mm. B voldoet aan detail 7: versterkte dwarslas vlakgeslepen, lengte minstens 5tc en bij tc > 20 mm een dikteafschuining flauwer dan 1:4. De gunstigste uitvoering is B. De versmalling in bovenaanzicht alleen is niet voldoende voor categorie 56.",
     "bron": "Cursus p. 131 · tabel 11.9 · details 6 en 7.",
     "geenTimer": true,
     "opzoek": true,
     "images": [
-      "img/xi/xi33-0.jpg"
+      "img/tibe-hxi-v33-0.jpg"
     ],
     "links": [],
     "captions": [
@@ -742,8 +608,8 @@ Spel.registreer([
     "geenTimer": true,
     "opzoek": true,
     "images": [
-      "img/xi/xi34-0.jpg",
-      "img/xi/xi34-1.jpg"
+      "img/tibe-hxi-v34-0.jpg",
+      "img/tibe-hxi-v34-1.jpg"
     ],
     "links": [
       {
@@ -778,8 +644,8 @@ Spel.registreer([
     "geenTimer": true,
     "opzoek": true,
     "images": [
-      "img/xi/xi35-0.jpg",
-      "img/xi/langsverstijver.png"
+      "img/tibe-hxi-v35-0.jpg",
+      "img/tibe-langsverstijver.png"
     ],
     "links": [
       {
@@ -814,7 +680,7 @@ Spel.registreer([
     "geenTimer": true,
     "opzoek": true,
     "images": [
-      "img/xi/xi37-0.jpg"
+      "img/tibe-hxi-v37-0.jpg"
     ],
     "links": [],
     "captions": [
@@ -844,7 +710,7 @@ Spel.registreer([
     "geenTimer": true,
     "opzoek": true,
     "images": [
-      "img/xi/xi38-0.jpg"
+      "img/tibe-hxi-v38-0.jpg"
     ],
     "links": [
       {
@@ -879,7 +745,7 @@ Spel.registreer([
     "geenTimer": true,
     "opzoek": true,
     "images": [
-      "img/xi/xi39-0.jpg"
+      "img/tibe-hxi-v39-0.jpg"
     ],
     "links": [],
     "captions": [
@@ -904,7 +770,7 @@ Spel.registreer([
     "method": "fryba",
     "index": 0,
     "onderwerp": "Frýba · 1 · Eén bliksem (type a)",
-    "instructie": "Zoek telkens de eerste geldige bliksem van vier opeenvolgende extrema. Tel daarna de resterende halve cycli.",
+    "instructie": "Zoek telkens de eerste geldige bliksem van vier opeenvolgende extrema. Klik op “Geen bliksem meer” zodra er geen volledige cycli meer zijn. Tel daarna zelf het aantal resterende halve cycli en vul dit in.",
     "antwoord": "Volledige cycli: BC · Halve cycli: AD",
     "uitleg": "Schrap na elke geldige bliksem de twee middelste extrema en zoek opnieuw vanaf links. Elk overblijvend interval telt als halve cyclus.",
     "bron": "Cursus p. 121–123, fig. 11.8–11.12",
@@ -921,7 +787,7 @@ Spel.registreer([
     "method": "fryba",
     "index": 1,
     "onderwerp": "Frýba · 2 · Gespiegelde bliksem (type b)",
-    "instructie": "Zoek telkens de eerste geldige bliksem van vier opeenvolgende extrema. Tel daarna de resterende halve cycli.",
+    "instructie": "Zoek telkens de eerste geldige bliksem van vier opeenvolgende extrema. Klik op “Geen bliksem meer” zodra er geen volledige cycli meer zijn. Tel daarna zelf het aantal resterende halve cycli en vul dit in.",
     "antwoord": "Volledige cycli: BC · Halve cycli: AD",
     "uitleg": "Schrap na elke geldige bliksem de twee middelste extrema en zoek opnieuw vanaf links. Elk overblijvend interval telt als halve cyclus.",
     "bron": "Cursus p. 121–123, fig. 11.8–11.12",
@@ -938,7 +804,7 @@ Spel.registreer([
     "method": "fryba",
     "index": 2,
     "onderwerp": "Frýba · 3 · Meerdere bliksems",
-    "instructie": "Zoek telkens de eerste geldige bliksem van vier opeenvolgende extrema. Tel daarna de resterende halve cycli.",
+    "instructie": "Zoek telkens de eerste geldige bliksem van vier opeenvolgende extrema. Klik op “Geen bliksem meer” zodra er geen volledige cycli meer zijn. Tel daarna zelf het aantal resterende halve cycli en vul dit in.",
     "antwoord": "Volledige cycli: BC, DE · Halve cycli: AF, FG",
     "uitleg": "Schrap na elke geldige bliksem de twee middelste extrema en zoek opnieuw vanaf links. Elk overblijvend interval telt als halve cyclus.",
     "bron": "Cursus p. 121–123, fig. 11.8–11.12",
@@ -955,7 +821,7 @@ Spel.registreer([
     "method": "fryba",
     "index": 3,
     "onderwerp": "Frýba · 4 · Volledig cursusvoorbeeld A–M",
-    "instructie": "Zoek telkens de eerste geldige bliksem van vier opeenvolgende extrema. Tel daarna de resterende halve cycli.",
+    "instructie": "Zoek telkens de eerste geldige bliksem van vier opeenvolgende extrema. Klik op “Geen bliksem meer” zodra er geen volledige cycli meer zijn. Tel daarna zelf het aantal resterende halve cycli en vul dit in.",
     "antwoord": "Volledige cycli: DE, FG, IJ · Halve cycli: AB, BC, CH, HK, KL, LM",
     "uitleg": "Schrap na elke geldige bliksem de twee middelste extrema en zoek opnieuw vanaf links. Elk overblijvend interval telt als halve cyclus.",
     "bron": "Cursus p. 121–123, fig. 11.8–11.12",
@@ -972,7 +838,7 @@ Spel.registreer([
     "method": "fryba",
     "index": 4,
     "onderwerp": "Frýba · 5 · Groot voorbeeld · vooral type a",
-    "instructie": "Zoek telkens de eerste geldige bliksem van vier opeenvolgende extrema. Tel daarna de resterende halve cycli.",
+    "instructie": "Zoek telkens de eerste geldige bliksem van vier opeenvolgende extrema. Klik op “Geen bliksem meer” zodra er geen volledige cycli meer zijn. Tel daarna zelf het aantal resterende halve cycli en vul dit in.",
     "antwoord": "Volledige cycli: DE, IJ · Halve cycli: AB, BC, CF, FG, GH, HK, KL",
     "uitleg": "Schrap na elke geldige bliksem de twee middelste extrema en zoek opnieuw vanaf links. Elk overblijvend interval telt als halve cyclus.",
     "bron": "Cursus p. 121–123, fig. 11.8–11.12",
@@ -989,7 +855,7 @@ Spel.registreer([
     "method": "fryba",
     "index": 5,
     "onderwerp": "Frýba · 6 · Groot voorbeeld · vooral type b",
-    "instructie": "Zoek telkens de eerste geldige bliksem van vier opeenvolgende extrema. Tel daarna de resterende halve cycli.",
+    "instructie": "Zoek telkens de eerste geldige bliksem van vier opeenvolgende extrema. Klik op “Geen bliksem meer” zodra er geen volledige cycli meer zijn. Tel daarna zelf het aantal resterende halve cycli en vul dit in.",
     "antwoord": "Volledige cycli: BC, DE, HI · Halve cycli: AF, FG, GJ, JK, KL",
     "uitleg": "Schrap na elke geldige bliksem de twee middelste extrema en zoek opnieuw vanaf links. Elk overblijvend interval telt als halve cyclus.",
     "bron": "Cursus p. 121–123, fig. 11.8–11.12",
@@ -1006,7 +872,7 @@ Spel.registreer([
     "method": "fryba",
     "index": 6,
     "onderwerp": "Frýba · 7 · Lange gemengde oefening",
-    "instructie": "Zoek telkens de eerste geldige bliksem van vier opeenvolgende extrema. Tel daarna de resterende halve cycli.",
+    "instructie": "Zoek telkens de eerste geldige bliksem van vier opeenvolgende extrema. Klik op “Geen bliksem meer” zodra er geen volledige cycli meer zijn. Tel daarna zelf het aantal resterende halve cycli en vul dit in.",
     "antwoord": "Volledige cycli: DE, HI · Halve cycli: AB, BC, CF, FG, GJ, JK, KL, LM, MN",
     "uitleg": "Schrap na elke geldige bliksem de twee middelste extrema en zoek opnieuw vanaf links. Elk overblijvend interval telt als halve cyclus.",
     "bron": "Cursus p. 121–123, fig. 11.8–11.12",
@@ -1023,48 +889,12 @@ Spel.registreer([
     "method": "fryba",
     "index": 7,
     "onderwerp": "Frýba · 8 · Lange gemengde oefening II",
-    "instructie": "Zoek telkens de eerste geldige bliksem van vier opeenvolgende extrema. Tel daarna de resterende halve cycli.",
+    "instructie": "Zoek telkens de eerste geldige bliksem van vier opeenvolgende extrema. Klik op “Geen bliksem meer” zodra er geen volledige cycli meer zijn. Tel daarna zelf het aantal resterende halve cycli en vul dit in.",
     "antwoord": "Volledige cycli: DE, GH, IJ · Halve cycli: AB, BC, CF, FK, KL, LM, MN",
     "uitleg": "Schrap na elke geldige bliksem de twee middelste extrema en zoek opnieuw vanaf links. Elk overblijvend interval telt als halve cyclus.",
     "bron": "Cursus p. 121–123, fig. 11.8–11.12",
     "tijd": 270,
     "minimumtijd": 270,
-    "showCorrect": true
-  },
-  {
-    "id": "hxi-rain-1",
-    "auteur": "Tibe",
-    "hoofdstuk": "XI",
-    "soort": "minigame",
-    "type": "cycli",
-    "method": "rain",
-    "geenTimer": true,
-    "index": 0,
-    "onderwerp": "Waterdruppelmethode · Een geneste cyclus",
-    "instructie": "Teken alle druppeltrajecten, inclusief de eindvallen, en kies telkens de stopreden.",
-    "antwoord": "Volledige cycli: BC · Halve cycli: AD",
-    "uitleg": "Volg de curve naar beneden. Twee bij elkaar horende halve cycli vormen een volledige cyclus. Kleine tekenafwijkingen zijn toegelaten.",
-    "bron": "Cursus p. 120–122, fig. 11.7",
-    "tijd": 300,
-    "minimumtijd": 300,
-    "showCorrect": true
-  },
-  {
-    "id": "hxi-rain-2",
-    "auteur": "Tibe",
-    "hoofdstuk": "XI",
-    "soort": "minigame",
-    "type": "cycli",
-    "method": "rain",
-    "geenTimer": true,
-    "index": 1,
-    "onderwerp": "Waterdruppelmethode · Gespiegelde cyclus",
-    "instructie": "Teken alle druppeltrajecten, inclusief de eindvallen, en kies telkens de stopreden.",
-    "antwoord": "Volledige cycli: BC · Halve cycli: AD",
-    "uitleg": "Volg de curve naar beneden. Twee bij elkaar horende halve cycli vormen een volledige cyclus. Kleine tekenafwijkingen zijn toegelaten.",
-    "bron": "Cursus p. 120–122, fig. 11.7",
-    "tijd": 300,
-    "minimumtijd": 300,
     "showCorrect": true
   },
   {

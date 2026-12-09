@@ -1763,14 +1763,14 @@ Spel.registreer([
     type: 'flashcard',
     onderwerp: 'Betonnen balkbruggen',
     instructie: 'Waar of onwaar?',
-    vraag: 'De doorbuiging ten gevolge van de mobiele belastingen wordt voor voetbruggen doorgaans niet berekend.',
+    vraag: 'De doorbuiging ten gevolge van de mobiele belastingen wordt voor voetgangersbruggen doorgaans niet berekend.',
     opties: [
       'Waar',
       'Onwaar'
     ],
     juist: 0,
     schudden: false,
-    uitleg: 'De doorbuigingen ten gevolge van de mobiele belastingen zullen doorgaans voor voetbruggen niet berekend worden, **gezien er geen criterium voor vastgelegd is**. De doorbuigingen ten gevolge van het eigengewicht en de vaste belastingen worden wel berekend.',
+    uitleg: 'De doorbuigingen ten gevolge van de mobiele belastingen zullen doorgaans voor voetgangersbruggen niet berekend worden, **gezien er geen criterium voor vastgelegd is**. De doorbuigingen ten gevolge van het eigengewicht en de vaste belastingen worden wel berekend.',
     bron: 'Syllabus Bruggenbouw, H VI §2.4, p. 64'
   },
   {

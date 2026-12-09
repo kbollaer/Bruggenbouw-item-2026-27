@@ -14,7 +14,7 @@ Spel.registreer([
     "tijd": 45,
     "minimumtijd": 45,
     "bron": "Herlezen vragenbundel H VIII, vragen 1 en 2",
-    "image": "img/review/VIII-1-0.jpg",
+    "image": "img/tibe-hviii-v1.jpg",
     "prompts": [
       "I-ligger",
       "Omgekeerde T-ligger"
@@ -37,8 +37,8 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "kind": "estimate",
-    "onderwerp": "Schat de gebruikelijke maximale overspanning van een traditionele balk-plaatbrug.",
-    "instructie": "Schat de gebruikelijke maximale overspanning van een traditionele balk-plaatbrug.",
+    "onderwerp": "Schat de gebruikelijke maximale overspanning van een traditionele meervoudige balk-plaatbrug.",
+    "instructie": "Schat de gebruikelijke maximale overspanning van een traditionele meervoudige balk-plaatbrug.",
     "antwoord": "Ongeveer 45 m (40–50 m aanvaard).",
     "uitleg": "Het traditionele toepassingsgebied loopt tot circa 45 m. Transport en montage beperken de liggers.",
     "tijd": 60,
@@ -54,7 +54,7 @@ Spel.registreer([
     "acceptHigh": 50,
     "tip": "Denk aan de lengte van een transporteerbare prefabligger.",
     "showCorrect": true,
-    "image": "img/review/balkbrug.jpg"
+    "image": "img/tibe-balkbrug.jpg"
   },
   {
     "id": "hviii-v5",
@@ -63,8 +63,8 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "kind": "estimate",
-    "onderwerp": "Schat de gebruikelijke dikte van de brugdekplaat bij een meervoudige balk-plaatbrug.",
-    "instructie": "Schat de gebruikelijke dikte van de brugdekplaat bij een meervoudige balk-plaatbrug.",
+    "onderwerp": "Schat de gebruikelijke totale dikte van de betonnen dekplaat (inclusief eventuele breedplaten) bij een meervoudige balk-plaatbrug.",
+    "instructie": "Schat de gebruikelijke totale dikte van de betonnen dekplaat (inclusief eventuele breedplaten) bij een meervoudige balk-plaatbrug.",
     "antwoord": "Gebruikelijk 160–250 mm; aanvaard 150–260 mm.",
     "uitleg": "Dit is een gebruikelijke plaatdikte, geen absolute ontwerpgrens.",
     "tijd": 65,
@@ -81,7 +81,7 @@ Spel.registreer([
     "tip": "Denk in tientallen centimeters, niet in meters.",
     "showCorrect": true,
     "diagram": "plate",
-    "image": "img/review/breedplaten-gebruiker.png"
+    "image": "img/tibe-breedplaten-gebruiker.png"
   },
   {
     "id": "hviii-v6",
@@ -112,10 +112,10 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "kind": "choice",
-    "onderwerp": "Wat is het voordeel én het uitvoeringsnadeel van tussendwarsdragers bij een balk-plaatbrug?",
-    "instructie": "Wat is het voordeel én het uitvoeringsnadeel van tussendwarsdragers bij een balk-plaatbrug?",
+    "onderwerp": "Wat is het voordeel én het uitvoeringsnadeel van tussendwarsdragers bij een meervoudige balk-plaatbrug?",
+    "instructie": "Wat is het voordeel én het uitvoeringsnadeel van tussendwarsdragers bij een meervoudige balk-plaatbrug?",
     "antwoord": "Betere dwarsverdeling, bewerkelijke uitvoering",
-    "uitleg": "Tussendwarsdragers verbeteren de dwarse samenwerking, maar zijn bewerkelijk.",
+    "uitleg": "Tussendwarsdragers koppelen de langsliggers, zodat een plaatselijke belasting beter over meerdere liggers wordt verdeeld. Daar staat een bewerkelijkere uitvoering tegenover, onder meer door de aansluitingen en wapening tussen de liggers.",
     "tijd": 35,
     "minimumtijd": 35,
     "bron": "Herlezen vragenbundel H VIII, vraag 9",
@@ -134,20 +134,21 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "kind": "choice",
-    "onderwerp": "Waarom is de dwarse belastingverdeling bij balk-plaatbruggen vaak nadeliger voor de buitenste liggers?",
-    "instructie": "Waarom is de dwarse belastingverdeling bij balk-plaatbruggen vaak nadeliger voor de buitenste liggers?",
-    "antwoord": "Ze kunnen slechts naar één zijde last verdelen",
-    "uitleg": "Een binnenligger heeft buren aan twee zijden; de randligger maar aan één zijde.",
+    "onderwerp": "Op beide dwarsdoorsneden van dezelfde meervoudige balk-plaatbrug werkt een even grote puntlast. In welke situatie neemt de ligger rechtstreeks onder de last het grootste aandeel op?",
+    "instructie": "Op beide dwarsdoorsneden van dezelfde meervoudige balk-plaatbrug werkt een even grote puntlast. In welke situatie neemt de ligger rechtstreeks onder de last het grootste aandeel op?",
+    "antwoord": "Situatie A: de last grijpt aan boven de buitenste ligger.",
+    "uitleg": "De buitenste ligger kan de last slechts naar één zijde verdelen. Een binnenligger heeft naburige liggers aan beide zijden en kan de last daardoor beter dwars verdelen.",
     "tijd": 35,
     "minimumtijd": 35,
     "bron": "Herlezen vragenbundel H VIII, vraag 11",
     "options": [
-      "Ze kunnen slechts naar één zijde last verdelen",
-      "Ze worden niet voorgespannen",
-      "Ze zijn niet verbonden met de dekplaat",
-      "Ze hebben geen oplegtoestel"
+      "Situatie A: de last grijpt aan boven de buitenste ligger.",
+      "Situatie B: de last grijpt aan boven de middelste ligger.",
+      "In beide situaties neemt de ligger onder de last hetzelfde aandeel op.",
+      "Dat hangt uitsluitend af van de grootte van de puntlast."
     ],
-    "key": 0
+    "key": 0,
+    "image": "img/tibe-hviii-v11-vergelijking.svg"
   },
   {
     "id": "hviii-v12-13",
@@ -156,10 +157,10 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "kind": "classify",
-    "onderwerp": "Kies voor elke brugconstructie het passende vereenvoudigde plaatmodel.",
-    "instructie": "Kies voor elke brugconstructie het passende vereenvoudigde plaatmodel.",
-    "antwoord": "Massieve plaat: isotroop. Balk-plaatbrug: orthotroop.",
-    "uitleg": "Bij een isotroop plaatmodel zijn de elastische eigenschappen in alle richtingen gelijk. Bij een balk-plaatbrug verschilt de equivalente buigstijfheid in langs- en dwarsrichting.",
+    "onderwerp": "Isotroop of orthotroop plaatmodel",
+    "instructie": "Het brugdek kan in een vereenvoudigd plaatmodel als isotroop of orthotroop worden beschouwd. Kies bij elke afgebeelde brugconstructie het juiste plaatmodel.",
+    "antwoord": "Massieve plaat: isotroop. Meervoudige balk-plaatbrug: orthotroop.",
+    "uitleg": "Bij een isotroop plaatmodel zijn de elastische eigenschappen in alle richtingen gelijk. Bij een meervoudige balk-plaatbrug verschilt de equivalente buigstijfheid in langs- en dwarsrichting.",
     "tijd": 55,
     "minimumtijd": 55,
     "bron": "Herlezen vragenbundel H VIII, vraag 12-13",
@@ -172,8 +173,8 @@ Spel.registreer([
       "Meervoudige balk-plaatbrug"
     ],
     "images": [
-      "img/review/isotroop-model.svg",
-      "img/review/orthotroop-model.svg"
+      "img/tibe-isotroop-model.svg",
+      "img/tibe-orthotroop-model.svg"
     ],
     "options": [
       "Isotroop",
@@ -203,58 +204,6 @@ Spel.registreer([
     "key": 2
   },
   {
-    "id": "hviii-v15",
-    "auteur": "Tibe",
-    "hoofdstuk": "VIII",
-    "soort": "minigame",
-    "type": "doe",
-    "kind": "switches",
-    "onderwerp": "Kies voor een balk-plaatbrug de vijf eigenschappen die een goede dwarse belastingverdeling bevorderen.",
-    "instructie": "Kies voor een balk-plaatbrug de vijf eigenschappen die een goede dwarse belastingverdeling bevorderen.",
-    "antwoord": "Lang, smal, dik, veel, stijf.",
-    "uitleg": "De vijf tendensen verbeteren de dwarsverdeling afzonderlijk; dit is geen volledig geoptimaliseerd ontwerp.",
-    "tijd": 65,
-    "minimumtijd": 65,
-    "bron": "Herlezen vragenbundel H VIII, vraag 15",
-    "labels": [
-      "Lengte brugdek",
-      "Breedte brugdek",
-      "Dikte dekplaat",
-      "Aantal tussendwarsdragers",
-      "Stijfheid dwarsdragers"
-    ],
-    "pairs": [
-      [
-        "Kort",
-        "Lang"
-      ],
-      [
-        "Smal",
-        "Breed"
-      ],
-      [
-        "Dun",
-        "Dik"
-      ],
-      [
-        "Weinig",
-        "Veel"
-      ],
-      [
-        "Stijf",
-        "Soepel"
-      ]
-    ],
-    "keys": [
-      1,
-      0,
-      1,
-      1,
-      0
-    ],
-    "tip": "Vergroot de relatieve dwarse stijfheid."
-  },
-  {
     "id": "hviii-v18",
     "auteur": "Tibe",
     "hoofdstuk": "VIII",
@@ -264,7 +213,7 @@ Spel.registreer([
     "onderwerp": "Waarom wordt nagerekt staal bij meervoudige balk-plaatbruggen slechts uitzonderlijk gebruikt?",
     "instructie": "Waarom wordt nagerekt staal bij meervoudige balk-plaatbruggen slechts uitzonderlijk gebruikt?",
     "antwoord": "Beperkter rendement op balk plus plaat",
-    "uitleg": "De voorspanning werkt dan op de secundaire doorsnede (balk + plaat).",
+    "uitleg": "Bij voorspanning met nagerekt staal na het verharden van de dekplaat werkt de voorspankracht op de secundaire doorsnede (balk + plaat), in plaats van alleen op de prefabligger. Hierdoor is de voorspanning voor de ligger minder efficiënt.",
     "tijd": 35,
     "minimumtijd": 35,
     "bron": "Herlezen vragenbundel H VIII, vraag 18",
@@ -306,7 +255,7 @@ Spel.registreer([
       1,
       1
     ],
-    "image": "img/review/VIII-1-0.jpg"
+    "image": "img/tibe-omgekeerde-t-ligger.png"
   },
   {
     "id": "hviii-v22",
@@ -329,7 +278,7 @@ Spel.registreer([
       "Trek- en splijtspanningen in het eindblok"
     ],
     "key": 3,
-    "image": "img/review/frettage.jpg"
+    "image": "img/tibe-frettage.jpg"
   },
   {
     "id": "hviii-v23",
@@ -345,31 +294,8 @@ Spel.registreer([
     "tijd": 35,
     "minimumtijd": 35,
     "bron": "Herlezen vragenbundel H VIII, vraag 23",
-    "image": "img/review/frettage-zonder-legende.jpg",
+    "image": "img/tibe-frettage-zonder-legende.jpg",
     "key": 4
-  },
-  {
-    "id": "hviii-v24",
-    "auteur": "Tibe",
-    "hoofdstuk": "VIII",
-    "soort": "minigame",
-    "type": "doe",
-    "kind": "choice",
-    "onderwerp": "Welk verbindingselement is in geel aangeduid bij de aansluiting van de prefabliggers op de einddwarsdrager?",
-    "instructie": "Welk verbindingselement is in geel aangeduid bij de aansluiting van de prefabliggers op de einddwarsdrager?",
-    "antwoord": "Schroefkoppeling van wapeningsstaven.",
-    "uitleg": "De verbinding met de einddwarsdragers wordt doorgaans met schroefkoppelingen gerealiseerd. Het contactoppervlak met het aan te storten beton wordt ruw gemaakt.",
-    "tijd": 35,
-    "minimumtijd": 35,
-    "bron": "Cursus p. 80, fig. 8.13",
-    "options": [
-      "Schroefkoppeling van wapeningsstaven",
-      "Doorlopende voorspankabel",
-      "Neopreen oplegtoestel",
-      "Schuifkrachtdeuvel van een staal-betonverbinding"
-    ],
-    "key": 0,
-    "image": "img/review/einddwarsdrager.png"
   },
   {
     "id": "hviii-v25",
@@ -398,31 +324,6 @@ Spel.registreer([
     ]
   },
   {
-    "id": "hviii-v26",
-    "auteur": "Tibe",
-    "hoofdstuk": "VIII",
-    "soort": "minigame",
-    "type": "doe",
-    "kind": "estimate",
-    "onderwerp": "Schat de gebruikelijke minimale opleglengte van een breedplaat op een prefabligger.",
-    "instructie": "Schat de gebruikelijke minimale opleglengte van een breedplaat op een prefabligger.",
-    "antwoord": "Circa 30–40 mm; aanvaard 27–43 mm.",
-    "uitleg": "Dit is de indicatieve minimale opleglengte uit de bundel.",
-    "tijd": 60,
-    "minimumtijd": 60,
-    "bron": "Herlezen vragenbundel H VIII, vraag 26",
-    "unit": "mm",
-    "min": 5,
-    "max": 80,
-    "step": 1,
-    "low": 30,
-    "high": 40,
-    "acceptLow": 27,
-    "acceptHigh": 43,
-    "tip": "Denk aan enkele centimeters.",
-    "showCorrect": true
-  },
-  {
     "id": "hviii-v29",
     "auteur": "Tibe",
     "hoofdstuk": "VIII",
@@ -447,7 +348,7 @@ Spel.registreer([
     "tip": "Gebruik h ≈ L/30 tot L/20.",
     "showCorrect": true,
     "diagram": "beam",
-    "image": "img/review/balkbrug.jpg"
+    "image": "img/tibe-balkbrug.jpg"
   },
   {
     "id": "hviii-v32",
@@ -456,10 +357,10 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "kind": "numeric",
-    "onderwerp": "Een balk-plaatbrug telt 8 langsliggers met hart-op-hartafstand 1,5 m. Bereken de halve rekenbreedte b.",
-    "instructie": "Een balk-plaatbrug telt 8 langsliggers met hart-op-hartafstand 1,5 m. Bereken de halve rekenbreedte b volgens Guyon-Massonnet.",
+    "onderwerp": "Een meervoudige balk-plaatbrug telt 8 langsliggers met hart-op-hartafstand 1,5 m. Bereken de halve rekenbreedte b.",
+    "instructie": "Een meervoudige balk-plaatbrug telt 8 langsliggers met hart-op-hartafstand 1,5 m. Bereken de halve rekenbreedte b volgens Guyon-Massonnet.",
     "antwoord": "6 m.",
-    "uitleg": "2b = n × r = 8 × 1,5 = 12 m.",
+    "uitleg": "Volgens Guyon-Massonnet geldt voor n gelijkmatig verdeelde langsliggers: 2b = n × r = 8 × 1,5 = 12 m. De halve rekenbreedte is dus b = 6 m; dit is de rekenbreedte, niet de afstand tussen de buitenste liggerassen.",
     "tijd": 65,
     "minimumtijd": 65,
     "bron": "Herlezen vragenbundel H VIII, vraag 32",
@@ -475,8 +376,8 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "kind": "choice",
-    "onderwerp": "Twee balk-plaatbruggen verschillen alleen in dwarse buigstijfheid. Brug B heeft de grootste. Hoe verandert θ ten opzichte van brug A?",
-    "instructie": "Twee balk-plaatbruggen verschillen alleen in dwarse buigstijfheid. Die is groter bij brug B. Hoe verandert de roosterstijfheidsparameter θ ten opzichte van brug A?",
+    "onderwerp": "Twee meervoudige balk-plaatbruggen verschillen alleen in dwarse buigstijfheid. Brug B heeft de grootste. Hoe verandert θ ten opzichte van brug A?",
+    "instructie": "Twee meervoudige balk-plaatbruggen verschillen alleen in dwarse buigstijfheid. Die is groter bij brug B. Hoe verandert de roosterstijfheidsparameter θ ten opzichte van brug A?",
     "antwoord": "Daalt",
     "uitleg": "De dwarse stijfheid staat in de noemer onder de vierde machtswortel. Overige grootheden blijven gelijk.",
     "tijd": 50,
@@ -498,10 +399,10 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "kind": "choice",
-    "onderwerp": "De overspanning van een balk-plaatbrug verdubbelt van 20 m naar 40 m. Hoe verandert de roosterstijfheidsparameter θ als alle andere parameters gelijk blijven?",
-    "instructie": "De overspanning van een balk-plaatbrug verdubbelt van 20 m naar 40 m. Hoe verandert de roosterstijfheidsparameter θ als alle andere parameters gelijk blijven?",
+    "onderwerp": "De overspanning van een meervoudige balk-plaatbrug verdubbelt van 20 m naar 40 m. Hoe verandert de roosterstijfheidsparameter θ als alle andere parameters gelijk blijven?",
+    "instructie": "De overspanning van een meervoudige balk-plaatbrug verdubbelt van 20 m naar 40 m. Hoe verandert de roosterstijfheidsparameter θ als alle andere parameters gelijk blijven?",
     "antwoord": "Halveert",
-    "uitleg": "θ is omgekeerd evenredig met l.",
+    "uitleg": "Bij gelijke overige parameters is θ omgekeerd evenredig met de overspanning L. Als L verdubbelt van 20 m naar 40 m, halveert θ dus.",
     "tijd": 50,
     "minimumtijd": 50,
     "bron": "Herlezen vragenbundel H VIII, vraag 34",
@@ -567,10 +468,10 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "kind": "numeric",
-    "onderwerp": "Een vrij opgelegde balk-plaatbrug (L = 15 m, 7 liggers) krijgt midden in de overspanning een puntlast van 50 kN. Bereken het gemiddelde veldmoment per ligger.",
-    "instructie": "Een vrij opgelegde balk-plaatbrug (L = 15 m, 7 liggers) krijgt midden in de overspanning een puntlast van 50 kN. Bereken het gemiddelde veldmoment per ligger.",
+    "onderwerp": "Een vrij opgelegde meervoudige balk-plaatbrug (L = 15 m, 7 liggers) krijgt midden in de overspanning een puntlast van 50 kN. Bereken het gemiddelde veldmoment per ligger.",
+    "instructie": "Een vrij opgelegde meervoudige balk-plaatbrug (L = 15 m, 7 liggers) krijgt midden in de overspanning een puntlast van 50 kN. Bereken het gemiddelde veldmoment per ligger.",
     "antwoord": "26,8 kNm.",
-    "uitleg": "Mgem = PL/(4n) = 26,79 kNm.",
+    "uitleg": "Het veldmoment van een vrij opgelegde ligger met een puntlast in het midden is PL/4. Gedeeld door de 7 langsliggers geeft dit Mgem = 50 × 15/(4 × 7) = 26,79 kNm ≈ 26,8 kNm.",
     "tijd": 85,
     "minimumtijd": 85,
     "bron": "Herlezen vragenbundel H VIII, vraag 41",
@@ -586,10 +487,10 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "kind": "numeric",
-    "onderwerp": "Een vrij opgelegde balk-plaatbrug (L = 15 m, 7 liggers) krijgt midden in de overspanning een puntlast van 50 kN. K₃ = 2,2. Bereken het veldmoment in ligger 3.",
-    "instructie": "Een vrij opgelegde balk-plaatbrug (L = 15 m, 7 liggers) krijgt midden in de overspanning een puntlast van 50 kN. De Guyon-Massonnetcoëfficiënt voor ligger 3 is K₃ = 2,2. Bereken het veldmoment in ligger 3.",
+    "onderwerp": "Een vrij opgelegde meervoudige balk-plaatbrug (L = 15 m, 7 liggers) krijgt midden in de overspanning een puntlast van 50 kN. K₃ = 2,2. Bereken het veldmoment in ligger 3.",
+    "instructie": "Een vrij opgelegde meervoudige balk-plaatbrug (L = 15 m, 7 liggers) krijgt midden in de overspanning een puntlast van 50 kN. De Guyon-Massonnetcoëfficiënt voor ligger 3 is K₃ = 2,2. Bereken het veldmoment in ligger 3.",
     "antwoord": "58,9 kNm.",
-    "uitleg": "M₃ = K₃ × PL/(4n) = 58,93 kNm.",
+    "uitleg": "Bereken eerst het gemiddelde veldmoment: Mgem = 50 × 15/(4 × 7) = 26,79 kNm. De verdelingscoëfficiënt voor ligger 3 is K₃ = 2,2. Dus M₃ = 2,2 × 26,79 ≈ 58,9 kNm.",
     "tijd": 95,
     "minimumtijd": 95,
     "bron": "Herlezen vragenbundel H VIII, vraag 44",
@@ -605,10 +506,10 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "kind": "choice",
-    "onderwerp": "Waarom zoek je bij LM1 voor elke langsligger van een balk-plaatbrug de nadeligste dwarse positie van de verkeersbelasting?",
-    "instructie": "Waarom zoek je bij LM1 voor elke langsligger van een balk-plaatbrug de nadeligste dwarse positie van de verkeersbelasting?",
+    "onderwerp": "Waarom zoek je bij LM1 voor elke langsligger van een meervoudige balk-plaatbrug de nadeligste dwarse positie van de verkeersbelasting?",
+    "instructie": "Waarom zoek je bij LM1 voor elke langsligger van een meervoudige balk-plaatbrug de nadeligste dwarse positie van de verkeersbelasting?",
     "antwoord": "Elke ligger kan een andere ongunstigste positie hebben",
-    "uitleg": "De ongunstigste lastopstelling hangt af van de onderzochte ligger.",
+    "uitleg": "Het aandeel van een langsligger hangt af van de positie van de verkeersbelasting in dwarsrichting. De lastopstelling die het grootste moment of de grootste kracht in één ligger veroorzaakt, hoeft niet maatgevend te zijn voor een andere ligger.",
     "tijd": 35,
     "minimumtijd": 35,
     "bron": "Herlezen vragenbundel H VIII, vraag 51",
@@ -630,7 +531,7 @@ Spel.registreer([
     "index": 0,
     "onderwerp": "Guyon-Massonnet · Start: dezelfde ligger",
     "instructie": "Lees K af voor de aangeduide ligger en wiellast: kies de curve en stel beide cursors in.",
-    "uitleg": "Spiegel indien nodig de lastpositie. Lees K af met de kruiscursor. Tolerantie: ±0,25 m en ±0,25 voor K.",
+    "uitleg": "Kies de curve van de onderzochte ligger. Voor liggers 1–3 spiegel je de lastpositie rond de middenas; voor liggers 5–7 gebruik je de werkelijke lastpositie. De curve van ligger 4 is symmetrisch. Lees vervolgens K af op de kruising van de gekozen curve en de verticale cursor. De toegelaten afleesafwijking is ±0,25 m op de positie en ±0,05 op K, na afronding van de referentiewaarde op het dichtstbijzijnde veelvoud van 0,05.",
     "antwoord": "Balk 3, last boven balk 3: curve 3–5, positie 2,08 m, K ≈ 2,19",
     "tijd": 90,
     "minimumtijd": 90,
@@ -646,7 +547,7 @@ Spel.registreer([
     "index": 1,
     "onderwerp": "Guyon-Massonnet · De middenligger",
     "instructie": "Lees K af voor de aangeduide ligger en wiellast: kies de curve en stel beide cursors in.",
-    "uitleg": "Spiegel indien nodig de lastpositie. Lees K af met de kruiscursor. Tolerantie: ±0,25 m en ±0,25 voor K.",
+    "uitleg": "Kies de curve van de onderzochte ligger. Voor liggers 1–3 spiegel je de lastpositie rond de middenas; voor liggers 5–7 gebruik je de werkelijke lastpositie. De curve van ligger 4 is symmetrisch. Lees vervolgens K af op de kruising van de gekozen curve en de verticale cursor. De toegelaten afleesafwijking is ±0,25 m op de positie en ±0,05 op K, na afronding van de referentiewaarde op het dichtstbijzijnde veelvoud van 0,05.",
     "antwoord": "Balk 4, last boven balk 3: curve 4, positie -2,08 m, K ≈ 1,69",
     "tijd": 90,
     "minimumtijd": 90,
@@ -662,7 +563,7 @@ Spel.registreer([
     "index": 2,
     "onderwerp": "Guyon-Massonnet · Negatieve invloed",
     "instructie": "Lees K af voor de aangeduide ligger en wiellast: kies de curve en stel beide cursors in.",
-    "uitleg": "Spiegel indien nodig de lastpositie. Lees K af met de kruiscursor. Tolerantie: ±0,25 m en ±0,25 voor K.",
+    "uitleg": "Kies de curve van de onderzochte ligger. Voor liggers 1–3 spiegel je de lastpositie rond de middenas; voor liggers 5–7 gebruik je de werkelijke lastpositie. De curve van ligger 4 is symmetrisch. Lees vervolgens K af op de kruising van de gekozen curve en de verticale cursor. De toegelaten afleesafwijking is ±0,25 m op de positie en ±0,05 op K, na afronding van de referentiewaarde op het dichtstbijzijnde veelvoud van 0,05.",
     "antwoord": "Balk 7, last boven balk 3: curve 1–7, positie -2,08 m, K ≈ -0,15",
     "tijd": 90,
     "minimumtijd": 90,
@@ -678,7 +579,7 @@ Spel.registreer([
     "index": 3,
     "onderwerp": "Guyon-Massonnet · Last naar rechts",
     "instructie": "Lees K af voor de aangeduide ligger en wiellast: kies de curve en stel beide cursors in.",
-    "uitleg": "Spiegel indien nodig de lastpositie. Lees K af met de kruiscursor. Tolerantie: ±0,25 m en ±0,25 voor K.",
+    "uitleg": "Kies de curve van de onderzochte ligger. Voor liggers 1–3 spiegel je de lastpositie rond de middenas; voor liggers 5–7 gebruik je de werkelijke lastpositie. De curve van ligger 4 is symmetrisch. Lees vervolgens K af op de kruising van de gekozen curve en de verticale cursor. De toegelaten afleesafwijking is ±0,25 m op de positie en ±0,05 op K, na afronding van de referentiewaarde op het dichtstbijzijnde veelvoud van 0,05.",
     "antwoord": "Balk 5, last boven balk 6: curve 3–5, positie 4,16 m, K ≈ 1,68",
     "tijd": 90,
     "minimumtijd": 90,
@@ -694,7 +595,7 @@ Spel.registreer([
     "index": 4,
     "onderwerp": "Guyon-Massonnet · Spiegel de buitenligger",
     "instructie": "Lees K af voor de aangeduide ligger en wiellast: kies de curve en stel beide cursors in.",
-    "uitleg": "Spiegel indien nodig de lastpositie. Lees K af met de kruiscursor. Tolerantie: ±0,25 m en ±0,25 voor K.",
+    "uitleg": "Kies de curve van de onderzochte ligger. Voor liggers 1–3 spiegel je de lastpositie rond de middenas; voor liggers 5–7 gebruik je de werkelijke lastpositie. De curve van ligger 4 is symmetrisch. Lees vervolgens K af op de kruising van de gekozen curve en de verticale cursor. De toegelaten afleesafwijking is ±0,25 m op de positie en ±0,05 op K, na afronding van de referentiewaarde op het dichtstbijzijnde veelvoud van 0,05.",
     "antwoord": "Balk 1, last boven balk 2: curve 1–7, positie 4,16 m, K ≈ 2,09",
     "tijd": 90,
     "minimumtijd": 90,
@@ -710,7 +611,7 @@ Spel.registreer([
     "index": 5,
     "onderwerp": "Guyon-Massonnet · Last op de middenas",
     "instructie": "Lees K af voor de aangeduide ligger en wiellast: kies de curve en stel beide cursors in.",
-    "uitleg": "Spiegel indien nodig de lastpositie. Lees K af met de kruiscursor. Tolerantie: ±0,25 m en ±0,25 voor K.",
+    "uitleg": "Kies de curve van de onderzochte ligger. Voor liggers 1–3 spiegel je de lastpositie rond de middenas; voor liggers 5–7 gebruik je de werkelijke lastpositie. De curve van ligger 4 is symmetrisch. Lees vervolgens K af op de kruising van de gekozen curve en de verticale cursor. De toegelaten afleesafwijking is ±0,25 m op de positie en ±0,05 op K, na afronding van de referentiewaarde op het dichtstbijzijnde veelvoud van 0,05.",
     "antwoord": "Balk 6, last boven balk 4: curve 2–6, positie 0,00 m, K ≈ 0,68",
     "tijd": 90,
     "minimumtijd": 90,
@@ -726,7 +627,7 @@ Spel.registreer([
     "index": 6,
     "onderwerp": "Guyon-Massonnet · Verre ligger",
     "instructie": "Lees K af voor de aangeduide ligger en wiellast: kies de curve en stel beide cursors in.",
-    "uitleg": "Spiegel indien nodig de lastpositie. Lees K af met de kruiscursor. Tolerantie: ±0,25 m en ±0,25 voor K.",
+    "uitleg": "Kies de curve van de onderzochte ligger. Voor liggers 1–3 spiegel je de lastpositie rond de middenas; voor liggers 5–7 gebruik je de werkelijke lastpositie. De curve van ligger 4 is symmetrisch. Lees vervolgens K af op de kruising van de gekozen curve en de verticale cursor. De toegelaten afleesafwijking is ±0,25 m op de positie en ±0,05 op K, na afronding van de referentiewaarde op het dichtstbijzijnde veelvoud van 0,05.",
     "antwoord": "Balk 2, last boven balk 7: curve 2–6, positie -6,24 m, K ≈ -0,15",
     "tijd": 90,
     "minimumtijd": 90,
@@ -742,7 +643,7 @@ Spel.registreer([
     "index": 7,
     "onderwerp": "Guyon-Massonnet · Positieve randinvloed",
     "instructie": "Lees K af voor de aangeduide ligger en wiellast: kies de curve en stel beide cursors in.",
-    "uitleg": "Spiegel indien nodig de lastpositie. Lees K af met de kruiscursor. Tolerantie: ±0,25 m en ±0,25 voor K.",
+    "uitleg": "Kies de curve van de onderzochte ligger. Voor liggers 1–3 spiegel je de lastpositie rond de middenas; voor liggers 5–7 gebruik je de werkelijke lastpositie. De curve van ligger 4 is symmetrisch. Lees vervolgens K af op de kruising van de gekozen curve en de verticale cursor. De toegelaten afleesafwijking is ±0,25 m op de positie en ±0,05 op K, na afronding van de referentiewaarde op het dichtstbijzijnde veelvoud van 0,05.",
     "antwoord": "Balk 7, last boven balk 7: curve 1–7, positie 6,24 m, K ≈ 4,50",
     "tijd": 90,
     "minimumtijd": 90,
@@ -758,7 +659,7 @@ Spel.registreer([
     "index": 8,
     "onderwerp": "Guyon-Massonnet · Van links naar rechts",
     "instructie": "Lees K af voor de aangeduide ligger en wiellast: kies de curve en stel beide cursors in.",
-    "uitleg": "Spiegel indien nodig de lastpositie. Lees K af met de kruiscursor. Tolerantie: ±0,25 m en ±0,25 voor K.",
+    "uitleg": "Kies de curve van de onderzochte ligger. Voor liggers 1–3 spiegel je de lastpositie rond de middenas; voor liggers 5–7 gebruik je de werkelijke lastpositie. De curve van ligger 4 is symmetrisch. Lees vervolgens K af op de kruising van de gekozen curve en de verticale cursor. De toegelaten afleesafwijking is ±0,25 m op de positie en ±0,05 op K, na afronding van de referentiewaarde op het dichtstbijzijnde veelvoud van 0,05.",
     "antwoord": "Balk 5, last boven balk 1: curve 3–5, positie -6,24 m, K ≈ -0,21",
     "tijd": 90,
     "minimumtijd": 90,
@@ -774,7 +675,7 @@ Spel.registreer([
     "index": 9,
     "onderwerp": "Guyon-Massonnet · Aflezen voor twee liggers",
     "instructie": "Lees K af voor de aangeduide ligger en wiellast: kies de curve en stel beide cursors in.",
-    "uitleg": "Spiegel indien nodig de lastpositie. Lees K af met de kruiscursor. Tolerantie: ±0,25 m en ±0,25 voor K.",
+    "uitleg": "Kies de curve van de onderzochte ligger. Voor liggers 1–3 spiegel je de lastpositie rond de middenas; voor liggers 5–7 gebruik je de werkelijke lastpositie. De curve van ligger 4 is symmetrisch. Lees vervolgens K af op de kruising van de gekozen curve en de verticale cursor. De toegelaten afleesafwijking is ±0,25 m op de positie en ±0,05 op K, na afronding van de referentiewaarde op het dichtstbijzijnde veelvoud van 0,05.",
     "antwoord": "Balk 4, last boven balk 6: curve 4, positie 4,16 m, K ≈ 0,76; Balk 6, last boven balk 6: curve 2–6, positie 4,16 m, K ≈ 2,15",
     "tijd": 110,
     "minimumtijd": 110,
@@ -790,7 +691,7 @@ Spel.registreer([
     "index": 10,
     "onderwerp": "Guyon-Massonnet · Twee wiellastposities",
     "instructie": "Lees K af voor de aangeduide ligger en wiellast: kies de curve en stel beide cursors in.",
-    "uitleg": "Spiegel indien nodig de lastpositie. Lees K af met de kruiscursor. Tolerantie: ±0,25 m en ±0,25 voor K.",
+    "uitleg": "Kies de curve van de onderzochte ligger. Voor liggers 1–3 spiegel je de lastpositie rond de middenas; voor liggers 5–7 gebruik je de werkelijke lastpositie. De curve van ligger 4 is symmetrisch. Lees vervolgens K af op de kruising van de gekozen curve en de verticale cursor. De toegelaten afleesafwijking is ±0,25 m op de positie en ±0,05 op K, na afronding van de referentiewaarde op het dichtstbijzijnde veelvoud van 0,05.",
     "antwoord": "Balk 7, last boven balk 4: curve 1–7, positie 0,00 m, K ≈ 0,00; Balk 7, last boven balk 6: curve 1–7, positie 4,16 m, K ≈ 2,09",
     "tijd": 110,
     "minimumtijd": 110,
@@ -806,7 +707,7 @@ Spel.registreer([
     "index": 11,
     "onderwerp": "Guyon-Massonnet · Aflezen bij gespiegelde situaties",
     "instructie": "Lees K af voor de aangeduide ligger en wiellast: kies de curve en stel beide cursors in.",
-    "uitleg": "Spiegel indien nodig de lastpositie. Lees K af met de kruiscursor. Tolerantie: ±0,25 m en ±0,25 voor K.",
+    "uitleg": "Kies de curve van de onderzochte ligger. Voor liggers 1–3 spiegel je de lastpositie rond de middenas; voor liggers 5–7 gebruik je de werkelijke lastpositie. De curve van ligger 4 is symmetrisch. Lees vervolgens K af op de kruising van de gekozen curve en de verticale cursor. De toegelaten afleesafwijking is ±0,25 m op de positie en ±0,05 op K, na afronding van de referentiewaarde op het dichtstbijzijnde veelvoud van 0,05.",
     "antwoord": "Balk 2, last boven balk 1: curve 2–6, positie 6,24 m, K ≈ 1,98; Balk 6, last boven balk 7: curve 2–6, positie 6,24 m, K ≈ 1,98",
     "tijd": 110,
     "minimumtijd": 110,
@@ -822,7 +723,7 @@ Spel.registreer([
     "index": 12,
     "onderwerp": "Guyon-Massonnet · Twee lastposities voor balk 5",
     "instructie": "Lees K af voor de aangeduide ligger en wiellast: kies de curve en stel beide cursors in.",
-    "uitleg": "Spiegel indien nodig de lastpositie. Lees K af met de kruiscursor. Tolerantie: ±0,25 m en ±0,25 voor K.",
+    "uitleg": "Kies de curve van de onderzochte ligger. Voor liggers 1–3 spiegel je de lastpositie rond de middenas; voor liggers 5–7 gebruik je de werkelijke lastpositie. De curve van ligger 4 is symmetrisch. Lees vervolgens K af op de kruising van de gekozen curve en de verticale cursor. De toegelaten afleesafwijking is ±0,25 m op de positie en ±0,05 op K, na afronding van de referentiewaarde op het dichtstbijzijnde veelvoud van 0,05.",
     "antwoord": "Balk 5, last boven balk 3: curve 3–5, positie -2,08 m, K ≈ 0,86; Balk 5, last boven balk 6: curve 3–5, positie 4,16 m, K ≈ 1,68",
     "tijd": 110,
     "minimumtijd": 110,
@@ -835,20 +736,22 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "kind": "choice",
-    "onderwerp": "Invloed van θ op de dwarse belastingverdeling",
-    "instructie": "Wat gebeurt er met de dwarse belastingverdeling wanneer de roosterstijfheidsparameter θ toeneemt, bij gelijkblijvende torsieparameter?",
+    "onderwerp": "Dezelfde puntlast F grijpt aan boven ligger 3 van een meervoudige balk-plaatbrug. De torsieparameter is in beide gevallen gelijk. Welke grafiek hoort bij de grootste roosterstijfheidsparameter θ?",
+    "instructie": "Dezelfde puntlast F grijpt aan boven ligger 3 van een meervoudige balk-plaatbrug. De torsieparameter is in beide gevallen gelijk. Welke grafiek hoort bij de grootste roosterstijfheidsparameter θ?",
     "options": [
-      "De belasting wordt gelijkmatiger verdeeld over de langsliggers.",
-      "De belasting wordt steeds meer opgenomen door de ligger rechtstreeks onder de belasting.",
-      "De buitenste liggers nemen steeds minder belasting op, ongeacht de positie van de last.",
-      "De dwarse belastingverdeling blijft ongewijzigd."
+      "Grafiek A",
+      "Grafiek B",
+      "Beide grafieken horen bij dezelfde θ.",
+      "Dat kan je niet afleiden uit de grafieken."
     ],
     "key": 1,
-    "antwoord": "Meer belasting wordt opgenomen door de ligger rechtstreeks onder de last.",
-    "uitleg": "De dwarse samenwerking wordt ongunstiger. In het geïdealiseerde grensgeval nadert de verdeling bij een last boven een ligger de 0–100–0-verdeling.",
+    "antwoord": "Grafiek B",
+    "uitleg": "In grafiek B neemt ligger 3, rechtstreeks onder de puntlast, een groter aandeel op dan in grafiek A. De andere liggers nemen minder op. Bij een grotere θ en gelijke torsieparameter is de dwarse belastingverdeling minder gunstig.",
     "bron": "Cursus p. 73–74; lesnotitie",
     "tijd": 50,
     "minimumtijd": 50,
-    "showCorrect": true
+    "showCorrect": true,
+    "image": "img/tibe-hviii-theta-vergelijking.svg",
+    "feedbackAfbeelding": "img/tibe-hviii-theta-oplossing.svg"
   }
 ]);

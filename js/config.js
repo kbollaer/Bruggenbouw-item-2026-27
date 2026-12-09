@@ -34,7 +34,7 @@ window.SPEL_CONFIG = {
   // in de inhoudsbestanden hoeft niets te veranderen. Een spel kan ook zelf `rekenmachine: true` hebben.
   rekenmachine: [
     // Tibe
-    'hviii-v32', 'hviii-v41', 'hviii-v44', 'hxi-v20', 'hxi-v22', 'hxi-v23', 'hxi-v24', 'hxi-doc28', 'hxi-doc29',
+    'hviii-v32', 'hviii-v41', 'hviii-v44', 'hxi-v22', 'hxi-v23', 'hxi-v24', 'hxi-doc28', 'hxi-doc29',
     // Eline
     'eline-rijstroken-1', 'eline-rijstroken-2', 'eline-rijstroken-3', 'eline-rijstroken-4', 'eline-rijstroken-5', 'eline-rijstroken-6', 'eline-rijstroken-7',
     // Kidd (kidd-doorbuiging-wegbrug heeft de rekenmachine al in het spel zelf)

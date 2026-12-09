@@ -38,7 +38,7 @@ Spel.registreer([
     "antwoord": "Plooien van de gedrukte flens",
     "uitleg": "De gedrukte flens plooit plaatselijk aan de vrije randen.",
     "bron": "p. 142.",
-    "image": "img/final/5ece161bd5c16b51.png",
+    "image": "img/tibe-hxii-doc2a.png",
     "kind": "choice",
     "options": [
       "Kippen van de ligger",
@@ -62,7 +62,7 @@ Spel.registreer([
     "antwoord": "Kippen van de ligger",
     "uitleg": "De ligger wijkt zijdelings uit en verdraait als geheel.",
     "bron": "p. 143, § 4.3.",
-    "image": "img/final/a0188701a718e65f.png",
+    "image": "img/tibe-hxii-doc2b.png",
     "kind": "choice",
     "options": [
       "Kippen van de ligger",
@@ -86,7 +86,7 @@ Spel.registreer([
     "antwoord": "Plooien van de lijfplaat door dwarskracht",
     "uitleg": "De lijfplaat vertoont diagonale plooien door dwarskracht.",
     "bron": "p. 142, fig. 12.5.",
-    "image": "img/final/358003e6f2e096ac.png",
+    "image": "img/tibe-hxii-doc2c.png",
     "kind": "choice",
     "options": [
       "Kippen van de ligger",
@@ -110,7 +110,7 @@ Spel.registreer([
     "antwoord": "Plooien van de lijfplaat door buigend moment",
     "uitleg": "De gedrukte zone van de lijfplaat plooit plaatselijk door buigend moment.",
     "bron": "p. 142.",
-    "image": "img/final/90ccd2cbebde4aad.png",
+    "image": "img/tibe-hxii-doc2d.png",
     "kind": "choice",
     "options": [
       "Kippen van de ligger",
@@ -155,13 +155,14 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "onderwerp": "XII · bronvraag 4 · Inzicht",
-    "instructie": "Wat gebeurt er met een dunne lijfplaat wanneer de schuifspanningen door dwarskracht te groot worden?",
+    "instructie": "Bij een stalen vollewandliggerbrug: wat gebeurt er met een dunne lijfplaat wanneer de schuifspanningen door dwarskracht te groot worden?",
     "tijd": 55,
     "minimumtijd": 55,
     "showCorrect": true,
     "antwoord": "De lijfplaat verliest haar stabiliteit en er ontstaan builen (diagonale plooien).",
-    "uitleg": "De lijfplaat verliest haar stabiliteit onder dwarskracht; er ontstaan diagonale plooien. Zie het testpaneel in figuur 12.5 op p. 142.",
+    "uitleg": "De schuifspanningen door dwarskracht veroorzaken diagonale drukspanningen in het lijfveld. Een dunne lijfplaat kan daardoor lokaal uit haar vlak plooien. Dit is te herkennen aan de diagonale builen.",
     "bron": "p. 142",
+    "image": "img/tibe-xii-fig12-5.jpg",
     "kind": "choice",
     "options": [
       "De gedrukte flens plooit plaatselijk aan de vrije randen.",
@@ -170,7 +171,7 @@ Spel.registreer([
       "De gedrukte zone van de lijfplaat plooit onder de langse normaalspanningen door buiging."
     ],
     "key": 2,
-    "feedbackAfbeelding": "img/final/xii-fig12-5.jpg"
+    "feedbackAfbeelding": "img/tibe-xii-fig12-5.jpg"
   },
   {
     "id": "hxii-doc5",
@@ -186,7 +187,7 @@ Spel.registreer([
     "antwoord": "D — combinatie van langs- en dwarsverstijvers.",
     "uitleg": "Bij liggerhoogtes boven circa 2,5 m wordt volgens de cursus voor S235 een combinatie van langs- en dwarsverstijving noodzakelijk. Een definitief ontwerp vereist een aparte controle.",
     "bron": "p. 142",
-    "image": "img/final/d85c102c10ffb3ec.png",
+    "image": "img/tibe-hxii-doc5.png",
     "kind": "profile",
     "key": 3
   },
@@ -321,7 +322,7 @@ Spel.registreer([
     "antwoord": "Veldmoment als eenvoudig opgelegde ligger; aansluiting momentvast.",
     "uitleg": "De geringe wringstijfheid van de hoofdliggers laat rotatie van de dwarsdrager toe (inklemmingsgraad circa 10–20%). De aansluiting moet echter als inklemming worden ontworpen om een terugroepende kracht op de gedrukte bovenflens mogelijk te maken. Dit betreft de ontwerpbenadering voor het veldmoment, niet een algemene aanname dat de verbinding scharnierend is.",
     "bron": "p. 144",
-    "image": "img/final/b07b678e6ff41197.png",
+    "image": "img/tibe-hxii-doc11.png",
     "kind": "choice",
     "options": [
       "Veldmoment als ingeklemde ligger; aansluiting scharnierend.",
@@ -372,7 +373,7 @@ Spel.registreer([
     "minimumtijd": 50,
     "showCorrect": true,
     "antwoord": "Ncr geeft de elastische knikkracht. De werkelijke weerstand volgt uit de knikcurve en de vloeinormaalkracht samen met Ncr.",
-    "uitleg": "Engesser berekent uitsluitend de elastische knikkracht. De werkelijke knikkracht wordt volgens de cursus bepaald op basis van die waarde, de vloeinormaalkracht en de knikcurven van NBN EN 1993-1-1.",
+    "uitleg": "Ncr is de theoretische elastische kritieke knikkracht. Voor de ontwerpknikweerstand moet ook rekening worden gehouden met de vloeinormaalkracht, imperfecties en de bijbehorende knikcurve. Ncr is dus niet rechtstreeks de ontwerpweerstand.",
     "bron": "p. 144",
     "kind": "choice",
     "options": [
@@ -440,7 +441,7 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "onderwerp": "XII · bronvraag 16 · Bepaal de maatgevende controle",
-    "instructie": "Je raamt de dikte van een niet-meewerkende betonnen dekplaat bij courante dwarsdragerafmetingen. Welke controle bepaalt in eerste benadering de plaatdikte?",
+    "instructie": "Je raamt de dikte van de niet-meewerkende betonnen dekplaat van een stalen vollewandliggerbrug met courante dwarsdragerafmetingen. Welke controle bepaalt in eerste benadering de plaatdikte?",
     "tijd": 55,
     "minimumtijd": 55,
     "showCorrect": true,
@@ -510,7 +511,7 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "onderwerp": "XII · bronvraag 22 · Ontwerpbeslissing",
-    "instructie": "Model 1 toont voor een aansluiting geen onbeperkte vermoeiingslevensduur aan. Uit model 4 volgt dat de aansluiting langer meegaat dan de vereiste ontwerplevensduur. Welke conclusie trek je?",
+    "instructie": "Vermoeiingsbelastingsmodel 1 toont geen onbeperkte levensduur van een aansluiting aan. Volgens vermoeiingsbelastingsmodel 4 is de levensduur langer dan de vereiste ontwerplevensduur. Welke conclusie trek je?",
     "tijd": 55,
     "minimumtijd": 55,
     "showCorrect": true,
@@ -540,7 +541,7 @@ Spel.registreer([
     "antwoord": "Vollewandliggerbrug met laaggelegen rijvloer.",
     "uitleg": "De rijvloer sluit laag aan op de hoofdligger. Boven het dek zie je een doorlopende lijfplaat. De schuine strippen zitten op die plaat. Bij een vakwerk zou je tussen de staven door kunnen kijken.",
     "bron": "p. 141; p. 140",
-    "image": "img/final/70341871cd4b17be.png",
+    "image": "img/tibe-hxii-doc23.png",
     "kind": "choice",
     "options": [
       "Vakwerkbrug met laaggelegen rijvloer.",
@@ -549,30 +550,6 @@ Spel.registreer([
       "Kokerliggerbrug."
     ],
     "key": 2
-  },
-  {
-    "id": "hxii-doc24",
-    "auteur": "Tibe",
-    "hoofdstuk": "XII",
-    "soort": "minigame",
-    "type": "doe",
-    "onderwerp": "XII · bronvraag 24 · Herken het brugtype",
-    "instructie": "De foto toont een bewaard stuk van de hoofdligger. De historische afbeelding toont de brug waarvan het afkomstig is. Welk brugtype herken je aan de doorsnede?",
-    "tijd": 55,
-    "minimumtijd": 55,
-    "showCorrect": true,
-    "antwoord": "Kokerliggerbrug.",
-    "uitleg": "De twee zijwanden vormen samen met de boven- en onderzijde een gesloten, holle doorsnede. Bij deze historische brug reed de trein door de koker.",
-    "bron": "p. 152",
-    "image": "img/final/hxii-doc24.png",
-    "kind": "choice",
-    "options": [
-      "Kokerliggerbrug.",
-      "Vollewandliggerbrug met laaggelegen rijvloer.",
-      "Vakwerkbrug met laaggelegen rijvloer.",
-      "Vollewandliggerbrug met hooggelegen rijvloer."
-    ],
-    "key": 0
   },
   {
     "id": "hxii-doc25",
@@ -588,7 +565,7 @@ Spel.registreer([
     "antwoord": "Vollewandliggerbrug met hooggelegen rijvloer.",
     "uitleg": "De rijvloer ligt boven op de hoofdligger. Daaronder zie je de doorlopende stalen lijfplaat, die bij de pijler naar beneden toe hoger wordt. Het hekwerk boven het dek is geen dragend vakwerk.",
     "bron": "p. 141",
-    "image": "img/final/503bfd363b263b72.png",
+    "image": "img/tibe-hxii-doc25.png",
     "kind": "choice",
     "options": [
       "Kokerliggerbrug.",

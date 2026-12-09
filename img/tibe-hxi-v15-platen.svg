@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 138">
+<rect width="640" height="138" fill="white"/>
+<g fill="#d5e0e8" stroke="#526678" stroke-width="2">
+  <rect x="55" y="48" width="220" height="34"/>
+  <rect x="365" y="48" width="220" height="34"/>
+  <rect x="465" y="21" width="20" height="27"/>
+  <path d="M455 48l10-10v10m20 0V38l10 10" fill="#b97038"/>
+</g>
+<g stroke="#526678" stroke-width="2" fill="none">
+  <path d="M52 65H18l8-5m-8 5 8 5M278 65h32l-8-5m8 5-8 5M362 65h-34l8-5m-8 5 8 5M588 65h34l-8-5m8 5-8 5"/>
+  <path d="M475 16V5h80"/>
+</g>
+<g text-anchor="middle" font-family="Arial" fill="#172b3b">
+  <text x="165" y="111" font-size="16">Plaat zonder verstijver</text>
+  <text x="475" y="111" font-size="16">Plaat met verstijver</text>
+  <text x="596" y="10" text-anchor="start" font-size="14">verstijver</text>
+</g>
+</svg>

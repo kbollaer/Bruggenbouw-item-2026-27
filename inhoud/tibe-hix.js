@@ -10,7 +10,7 @@ Spel.registreer([
     "onderwerp": "Welke doorsnede hoort bij een betonnen kokerliggerbrug?",
     "instructie": "Welke doorsnede hoort bij een betonnen kokerliggerbrug?",
     "antwoord": "Een of meer gesloten cellen",
-    "uitleg": "Gesloten cellen geven een hoge torsiestijfheid.",
+    "uitleg": "De koker heeft één of meer gesloten, holle cellen. De gesloten doorsnede kan een wringmoment efficiënt opnemen en heeft daardoor een hoge torsiestijfheid.",
     "tijd": 35,
     "minimumtijd": 35,
     "bron": "Herlezen vragenbundel H IX, vraag 1",
@@ -32,7 +32,7 @@ Spel.registreer([
     "onderwerp": "Vanaf welke overspanning wordt een betonnen kokerligger doorgaans economisch interessant?",
     "instructie": "Vanaf welke overspanning wordt een betonnen kokerligger doorgaans economisch interessant?",
     "antwoord": "Circa 25–30 m; aanvaard 22–33 m.",
-    "uitleg": "Een indicatieve economische overgang; kosten en bouwmethode blijven bepalend.",
+    "uitleg": "Vanaf circa 25–30 m kan een betonnen kokerligger economisch interessant worden. De holle doorsnede beperkt het eigengewicht ten opzichte van een massieve plaat. De werkelijke overgang hangt af van onder meer de bouwmethode en kosten.",
     "tijd": 60,
     "minimumtijd": 60,
     "bron": "Herlezen vragenbundel H IX, vraag 2",
@@ -46,7 +46,7 @@ Spel.registreer([
     "acceptHigh": 33,
     "tip": "Denk aan enkele tientallen meters.",
     "showCorrect": true,
-    "image": "img/review/kokerbrug.jpg"
+    "image": "img/tibe-kokerbrug.jpg"
   },
   {
     "id": "hix-v3",
@@ -111,67 +111,7 @@ Spel.registreer([
       "Voorzieningen voor inschuiven"
     ],
     "key": 1,
-    "image": "img/review/koker-stelling.jpg"
-  },
-  {
-    "id": "hix-v8",
-    "auteur": "Tibe",
-    "hoofdstuk": "IX",
-    "soort": "minigame",
-    "type": "doe",
-    "kind": "choice",
-    "onderwerp": "Wanneer is een montageligger voor het ter plaatse storten van een kokerbrug per overspanning economisch interessant?",
-    "instructie": "Wanneer is een montageligger voor het ter plaatse storten van een kokerbrug per overspanning economisch interessant?",
-    "antwoord": "Bij veel herhaalbare overspanningen",
-    "uitleg": "De investering kan over meerdere velden worden gespreid.",
-    "tijd": 35,
-    "minimumtijd": 35,
-    "bron": "Herlezen vragenbundel H IX, vraag 8",
-    "options": [
-      "Bij één overspanning",
-      "Bij veel herhaalbare overspanningen",
-      "Alleen bij rechte isostatische velden",
-      "Als er geen ruimte onder de koker is"
-    ],
-    "key": 1
-  },
-  {
-    "id": "hix-v9",
-    "auteur": "Tibe",
-    "hoofdstuk": "IX",
-    "soort": "minigame",
-    "type": "doe",
-    "kind": "balance",
-    "onderwerp": "Op de pijler staat een startmoot. Plaats vier gelijke nieuwe moten in vrije vooruitbouw, met zo weinig mogelijk momentenonbalans.",
-    "instructie": "Op de pijler staat een startmoot. Plaats vier gelijke nieuwe moten in vrije vooruitbouw, met zo weinig mogelijk momentenonbalans.",
-    "antwoord": "Na elke twee stappen evenveel segmenten links en rechts.",
-    "uitleg": "Symmetrisch bouwen beperkt de tijdelijke momentenonbalans rond de pijler.",
-    "tijd": 65,
-    "minimumtijd": 65,
-    "bron": "Herlezen vragenbundel H IX, vraag 9",
-    "tip": "Wissel af tussen beide zijden; de startzijde maakt niet uit."
-  },
-  {
-    "id": "hix-v12",
-    "auteur": "Tibe",
-    "hoofdstuk": "IX",
-    "soort": "minigame",
-    "type": "doe",
-    "kind": "sequence",
-    "onderwerp": "Zet de vier bouwstappen van één moot bij de schuifmethode in de juiste volgorde.",
-    "instructie": "Zet de vier bouwstappen van één moot bij de schuifmethode in de juiste volgorde.",
-    "antwoord": "Storten → Laten verharden → Aanspannen tegen bestaand dek → Vooruitduwen",
-    "uitleg": "De moot moet voldoende verhard zijn vóór aanspannen. Typische mootlengte: 10–30 m.",
-    "tijd": 65,
-    "minimumtijd": 65,
-    "bron": "Herlezen vragenbundel H IX, vraag 12",
-    "steps": [
-      "Storten",
-      "Laten verharden",
-      "Aanspannen tegen bestaand dek",
-      "Vooruitduwen"
-    ],
-    "tip": "Eerst beton laten verharden, dan voorspannen."
+    "image": "img/tibe-koker-stelling.jpg"
   },
   {
     "id": "hix-v12b",
@@ -208,7 +148,7 @@ Spel.registreer([
     "onderwerp": "Verbind de hulpmiddelen van de schuifmethode met hun functies.",
     "instructie": "Verbind de hulpmiddelen van de schuifmethode met hun functies.",
     "antwoord": "Glijblokken → Langse schuifbeweging toelaten; Laterale steunen → Zijdelings geleiden",
-    "uitleg": "Glijblokken laten schuiven toe; laterale steunen geleiden het dek.",
+    "uitleg": "Glijblokken dragen het dek en laten de langse schuifbeweging toe. Laterale steunen geleiden het dek in dwarsrichting, zodat het tijdens het inschuiven op het voorziene tracé blijft.",
     "tijd": 60,
     "minimumtijd": 60,
     "bron": "Herlezen vragenbundel H IX, vraag 15",
@@ -247,7 +187,7 @@ Spel.registreer([
     "onderwerp": "Wanneer kan je prefabmoten in vrije vooruitbouw met kranen plaatsen?",
     "instructie": "Wanneer kan je prefabmoten in vrije vooruitbouw met kranen plaatsen?",
     "antwoord": "Beperkt hoogteverschil en voldoende hefcapaciteit",
-    "uitleg": "Bereik en hefcapaciteit begrenzen de segmentgrootte.",
+    "uitleg": "Bij prefab vrije vooruitbouw met kranen moeten de kraanreikwijdte en hefcapaciteit volstaan om de moten op hun plaats te brengen. Een beperkt hoogteverschil maakt dit uitvoerbaar.",
     "tijd": 35,
     "minimumtijd": 35,
     "bron": "Herlezen vragenbundel H IX, vraag 19",
@@ -265,21 +205,22 @@ Spel.registreer([
     "hoofdstuk": "IX",
     "soort": "minigame",
     "type": "doe",
-    "kind": "name",
-    "onderwerp": "Benoem de bouwmethode.",
-    "instructie": "Benoem de bouwmethode.",
-    "antwoord": "Ter plaatse op bekistingsstellingen",
-    "uitleg": "Herken de uitvoering aan de figuur.",
+    "kind": "choice",
+    "onderwerp": "Welke bouwmethode wordt op de figuur weergegeven?",
+    "instructie": "Welke bouwmethode wordt op de figuur weergegeven?",
+    "antwoord": "Ter plaatse storten op bekistingsstellingen",
+    "uitleg": "Bij deze bouwmethode wordt de kokerligger ter plaatse gestort op bekistingsstellingen. Deze ondersteunen de constructie tijdens het storten en verharden van het beton.",
     "tijd": 55,
     "minimumtijd": 55,
     "bron": "Herlezen vragenbundel H IX, vraag 21",
-    "image": "img/review/IX-21-0.jpg",
-    "aliases": [
-      "bekistingsstellingen",
-      "storten op stellingen",
-      "ter plaatse storten op bekistingsstellingen",
-      "ter plaatse gestort op stellingen"
-    ]
+    "image": "img/tibe-hix-v21.jpg",
+    "options": [
+      "Ter plaatse storten op bekistingsstellingen",
+      "Prefab vrije vooruitbouw met kranen",
+      "Schuifmethode",
+      "Prefabmontage in zijn geheel"
+    ],
+    "key": 0
   },
   {
     "id": "hix-v22",
@@ -287,21 +228,22 @@ Spel.registreer([
     "hoofdstuk": "IX",
     "soort": "minigame",
     "type": "doe",
-    "kind": "name",
-    "onderwerp": "Benoem de bouwmethode.",
-    "instructie": "Benoem de bouwmethode.",
+    "kind": "choice",
+    "onderwerp": "Welke bouwmethode wordt op de figuur weergegeven?",
+    "instructie": "Welke bouwmethode wordt op de figuur weergegeven?",
     "antwoord": "Ter plaatse gestorte vrije vooruitbouw",
-    "uitleg": "Herken de uitvoering aan de figuur.",
+    "uitleg": "Bij ter plaatse gestorte vrije vooruitbouw wordt de kokerligger vanuit de pijlers in opeenvolgende moten opgebouwd. De moten worden gestort in een verplaatsbare bekisting die steunt op het reeds uitgevoerde brugdek.",
     "tijd": 55,
     "minimumtijd": 55,
     "bron": "Herlezen vragenbundel H IX, vraag 22",
-    "image": "img/review/IX-22-0.jpg",
-    "aliases": [
-      "vrije vooruitbouw",
-      "ter plaatse gestorte vrije vooruitbouw",
-      "ter plaatse storten in vrije vooruitbouw",
-      "balanced cantilever"
-    ]
+    "image": "img/tibe-hix-v22.jpg",
+    "options": [
+      "Schuifmethode",
+      "Prefabmontage per overspanning met montageligger",
+      "Ter plaatse gestorte vrije vooruitbouw",
+      "Ter plaatse storten op bekistingsstellingen"
+    ],
+    "key": 2
   },
   {
     "id": "hix-v23",
@@ -309,20 +251,22 @@ Spel.registreer([
     "hoofdstuk": "IX",
     "soort": "minigame",
     "type": "doe",
-    "kind": "name",
-    "onderwerp": "Benoem de bouwmethode.",
-    "instructie": "Benoem de bouwmethode.",
+    "kind": "choice",
+    "onderwerp": "Welke bouwmethode wordt op de figuur weergegeven?",
+    "instructie": "Welke bouwmethode wordt op de figuur weergegeven?",
     "antwoord": "Schuifmethode",
-    "uitleg": "Herken de uitvoering aan de figuur.",
+    "uitleg": "Bij de schuifmethode wordt het brugdek in opeenvolgende moten achter het landhoofd vervaardigd. Na het verharden en aanspannen wordt de constructie telkens verder over de steunpunten geschoven.",
     "tijd": 55,
     "minimumtijd": 55,
     "bron": "Herlezen vragenbundel H IX, vraag 23",
-    "image": "img/review/IX-23-0.jpg",
-    "aliases": [
-      "schuifmethode",
-      "incremental launching",
-      "inschuifmethode"
-    ]
+    "image": "img/tibe-hix-v23.jpg",
+    "options": [
+      "Prefab vrije vooruitbouw met kranen",
+      "Schuifmethode",
+      "Vrije vooruitbouw met liftconstructies",
+      "Ter plaatse storten op bekistingsstellingen"
+    ],
+    "key": 1
   },
   {
     "id": "hix-v25",
@@ -334,7 +278,7 @@ Spel.registreer([
     "onderwerp": "Welke bouwmethode zie je?",
     "instructie": "Welke bouwmethode zie je?",
     "antwoord": "Prefab vrije vooruitbouw met montageligger",
-    "uitleg": "De figuur toont prefab vrije vooruitbouw met montageligger.",
+    "uitleg": "De montageligger brengt prefabmoten naar de beide zijden van een pijler. De moten worden in vrije vooruitbouw één voor één geplaatst en tegen het bestaande deel aangespannen.",
     "tijd": 45,
     "minimumtijd": 45,
     "bron": "Herlezen vragenbundel H IX, vraag 25",
@@ -345,7 +289,7 @@ Spel.registreer([
       "Ter plaatse op bekistingsstellingen"
     ],
     "key": 0,
-    "image": "img/review/IX-25-0.jpg"
+    "image": "img/tibe-hix-v25.jpg"
   },
   {
     "id": "hix-v26",
@@ -356,19 +300,19 @@ Spel.registreer([
     "kind": "choice",
     "onderwerp": "Welke bouwmethode zie je?",
     "instructie": "Welke bouwmethode zie je?",
-    "antwoord": "Prefabmontage per overspanning in moten",
-    "uitleg": "De figuur toont prefabmontage per overspanning in moten.",
+    "antwoord": "Prefabmontage per overspanning met een montageligger (montage in moten)",
+    "uitleg": "Een montageligger ondersteunt de prefabmoten van een volledige overspanning tijdens de montage. Pas nadat alle moten van dat veld zijn geplaatst, worden ze samen aangespannen.",
     "tijd": 45,
     "minimumtijd": 45,
-    "bron": "Herlezen vragenbundel H IX, vraag 26",
+    "bron": "Cursus p. 92, figuur 9.11",
     "options": [
-      "Prefabmontage per overspanning in moten",
+      "Prefabmontage per overspanning met een montageligger (montage in moten)",
       "Prefab vrije vooruitbouw met kranen",
       "Prefabmontage in één geheel",
       "Ter plaatse gestorte vrije vooruitbouw"
     ],
     "key": 0,
-    "image": "img/review/IX-26-0.jpg"
+    "image": "img/tibe-hix-v26-volledig.png"
   },
   {
     "id": "hix-v27",
@@ -380,7 +324,7 @@ Spel.registreer([
     "onderwerp": "Welke bouwmethode zie je?",
     "instructie": "Welke bouwmethode zie je?",
     "antwoord": "Vrije vooruitbouw met liftconstructies",
-    "uitleg": "De figuur toont vrije vooruitbouw met liftconstructies.",
+    "uitleg": "Afzonderlijke liftconstructies hijsen prefabmoten naar de uiteinden van de uitkragingen. De liftconstructies verplaatsen zich naarmate de brug groeit; een lange montageligger is hier niet nodig.",
     "tijd": 45,
     "minimumtijd": 45,
     "bron": "Herlezen vragenbundel H IX, vraag 27",
@@ -391,7 +335,7 @@ Spel.registreer([
       "Schuifmethode"
     ],
     "key": 0,
-    "image": "img/review/IX-27-0.jpg"
+    "image": "img/tibe-hix-v27.jpg"
   },
   {
     "id": "hix-v28",
@@ -403,7 +347,7 @@ Spel.registreer([
     "onderwerp": "Welke bouwmethode zie je?",
     "instructie": "Welke bouwmethode zie je?",
     "antwoord": "Prefab vrije vooruitbouw met kranen",
-    "uitleg": "De figuur toont prefab vrije vooruitbouw met kranen.",
+    "uitleg": "Kranen hijsen de prefabmoten rechtstreeks naar de uiteinden van de uitkragingen. Dat is mogelijk wanneer het hoogteverschil en de vereiste kraancapaciteit beperkt blijven.",
     "tijd": 45,
     "minimumtijd": 45,
     "bron": "Herlezen vragenbundel H IX, vraag 28",
@@ -414,7 +358,7 @@ Spel.registreer([
       "Prefabmontage per overspanning in zijn geheel"
     ],
     "key": 1,
-    "image": "img/review/IX-28-0.jpg"
+    "image": "img/tibe-hix-v28.jpg"
   },
   {
     "id": "hix-v29",
@@ -426,7 +370,7 @@ Spel.registreer([
     "onderwerp": "Welke bouwmethode zie je?",
     "instructie": "Welke bouwmethode zie je?",
     "antwoord": "Prefabmontage in één geheel",
-    "uitleg": "De figuur toont prefabmontage in één geheel.",
+    "uitleg": "De bovenbouw van een overspanning wordt als één geprefabriceerd geheel geplaatst, in plaats van ze op de bouwplaats uit afzonderlijke moten samen te stellen.",
     "tijd": 45,
     "minimumtijd": 45,
     "bron": "Herlezen vragenbundel H IX, vraag 29",
@@ -437,7 +381,7 @@ Spel.registreer([
       "Prefabmontage per overspanning in moten"
     ],
     "key": 0,
-    "image": "img/review/IX-29-0.jpg"
+    "image": "img/tibe-hix-v29.jpg"
   },
   {
     "id": "hix-v24",
@@ -449,7 +393,7 @@ Spel.registreer([
     "onderwerp": "Welk hulpmiddel zie je en waarvoor dient het?",
     "instructie": "Welk hulpmiddel zie je en waarvoor dient het?",
     "antwoord": "Stalen snavel: uitkragingsmoment beperken",
-    "uitleg": "De lichte snavel bereikt de volgende pijler vóór het betondek.",
+    "uitleg": "De lichte stalen snavel bereikt de volgende pijler vóór het betonnen dek. Daardoor wordt de onondersteunde uitkraging van het zware dek tijdens het inschuiven beperkt, en dus ook het uitkragingsmoment.",
     "tijd": 45,
     "minimumtijd": 45,
     "bron": "Herlezen vragenbundel H IX, vraag 24",
@@ -460,34 +404,7 @@ Spel.registreer([
       "Bekisting: vers beton dragen"
     ],
     "key": 0,
-    "image": "img/review/IX-24-0.jpg"
-  },
-  {
-    "id": "hix-v30",
-    "auteur": "Tibe",
-    "hoofdstuk": "IX",
-    "soort": "minigame",
-    "type": "doe",
-    "kind": "estimate",
-    "onderwerp": "Een betonnen kokerligger voor wegverkeer heeft veranderlijke hoogte en een overspanning van 90 m. Schat de kokerhoogte in het veld.",
-    "instructie": "Een betonnen kokerligger voor wegverkeer heeft veranderlijke hoogte en een overspanning van 90 m. Schat de kokerhoogte in het veld.",
-    "antwoord": "L/50 tot L/30 = 1,8–3,0 m; aanvaard 1,7–3,1 m.",
-    "uitleg": "Deze verhouding geldt voor de veldhoogte bij veranderlijke liggerhoogte, niet voor de steunpunthoogte.",
-    "tijd": 60,
-    "minimumtijd": 60,
-    "bron": "Herlezen vragenbundel H IX, vraag 30",
-    "unit": "m",
-    "min": 1,
-    "max": 5,
-    "step": 0.1,
-    "low": 1.8,
-    "high": 3,
-    "acceptLow": 1.7,
-    "acceptHigh": 3.1,
-    "tip": "Veldhoogte h ≈ L/50 tot L/30.",
-    "showCorrect": true,
-    "diagram": "box",
-    "image": "img/review/kokerbrug.jpg"
+    "image": "img/tibe-hix-v24.jpg"
   },
   {
     "id": "hix-v31",
@@ -550,27 +467,7 @@ Spel.registreer([
     "bron": "Hoofdstuk IX, vraag 34; cursus p. 90",
     "tip": "Boven de pijler ontstaat trek bovenaan; veranker bij de vrije segmentranden.",
     "showCorrect": true,
-    "feedbackAfbeelding": "img/review/waaier-oplossing.svg"
-  },
-  {
-    "id": "hix-v35",
-    "auteur": "Tibe",
-    "hoofdstuk": "IX",
-    "soort": "minigame",
-    "type": "doe",
-    "kind": "choice",
-    "onderwerp": "Juist of fout? Na het sluiten van een kokerbrug in vrije vooruitbouw vervangt continuïteitsvoorspanning de uitkragingsvoorspanning volledig.",
-    "instructie": "Juist of fout? Na het sluiten van een kokerbrug in vrije vooruitbouw vervangt continuïteitsvoorspanning de uitkragingsvoorspanning volledig.",
-    "antwoord": "Fout",
-    "uitleg": "Continuïteitskabels vullen de bestaande uitkragingskabels aan.",
-    "tijd": 35,
-    "minimumtijd": 35,
-    "bron": "Herlezen vragenbundel H IX, vraag 35",
-    "options": [
-      "Juist",
-      "Fout"
-    ],
-    "key": 1
+    "feedbackAfbeelding": "img/tibe-waaier-oplossing.svg"
   },
   {
     "id": "hix-v36",
@@ -593,7 +490,7 @@ Spel.registreer([
       "Dwarswapening overbodig maken"
     ],
     "key": 1,
-    "image": "img/review/diafragma.jpg"
+    "image": "img/tibe-diafragma.jpg"
   },
   {
     "id": "hix-v37",
@@ -627,7 +524,7 @@ Spel.registreer([
     "index": 0,
     "onderwerp": "Langse voorspanning",
     "instructie": "Plaats de langse voorspankabel van een doorgaande kokerligger: tik per zone boven of onder.",
-    "uitleg": "Positief moment in de velden, negatief boven de tussensteun.",
+    "uitleg": "Bij de getoonde doorgaande ligger ontstaan positieve buigmomenten in de velden (trek onderaan) en een negatief moment boven de tussensteun (trek bovenaan). Daarom ligt de kabel in de velden laag en boven de tussensteun hoog.",
     "antwoord": "Onder – boven – onder",
     "tijd": 65,
     "minimumtijd": 65,
@@ -642,17 +539,17 @@ Spel.registreer([
     "kind": "momentChoice",
     "onderwerp": "Momentenlijn · afzonderlijke velden",
     "instructie": "Kies de juiste momentenlijn van deze niet-doorlopende ligger met meerdere steunpunten.",
-    "image": "img/review/hix-moment-isostatisch-brug.svg",
+    "image": "img/tibe-hix-moment-isostatisch-brug.svg",
     "choices": [
-      "img/review/hix-moment-isostatisch-0.svg",
-      "img/review/hix-moment-isostatisch-1.svg",
-      "img/review/hix-moment-isostatisch-2.svg",
-      "img/review/hix-moment-isostatisch-3.svg"
+      "img/tibe-hix-moment-isostatisch-0.svg",
+      "img/tibe-hix-moment-isostatisch-1.svg",
+      "img/tibe-hix-moment-isostatisch-2.svg",
+      "img/tibe-hix-moment-isostatisch-3.svg"
     ],
     "key": 0,
     "antwoord": "Elke overspanning werkt isostatisch: M = 0 aan de opleggingen, positief (trek onderaan) in het veld.",
-    "uitleg": "Positief moment onder de nullijn; negatief moment erboven. Elke overspanning werkt isostatisch: M = 0 aan de opleggingen, positief (trek onderaan) in het veld.",
-    "feedbackAfbeelding": "img/review/hix-moment-isostatisch-0.svg",
+    "uitleg": "Elke overspanning werkt onafhankelijk als een eenvoudig opgelegde ligger. Bij de getoonde neerwaartse belasting is M = 0 aan de opleggingen en positief in het veld (trek onderaan). In deze figuur worden positieve momenten onder de nullijn getekend.",
+    "feedbackAfbeelding": "img/tibe-hix-moment-isostatisch-0.svg",
     "showCorrect": true,
     "tijd": 65,
     "minimumtijd": 65,
@@ -667,17 +564,17 @@ Spel.registreer([
     "kind": "momentChoice",
     "onderwerp": "Momentenlijn · doorlopende ligger",
     "instructie": "Kies de juiste momentenlijn van deze doorlopende ligger met meerdere steunpunten.",
-    "image": "img/review/hix-moment-doorgaand-brug.svg",
+    "image": "img/tibe-hix-moment-doorgaand-brug.svg",
     "choices": [
-      "img/review/hix-moment-doorgaand-0.svg",
-      "img/review/hix-moment-doorgaand-1.svg",
-      "img/review/hix-moment-doorgaand-2.svg",
-      "img/review/hix-moment-doorgaand-3.svg"
+      "img/tibe-hix-moment-doorgaand-0.svg",
+      "img/tibe-hix-moment-doorgaand-1.svg",
+      "img/tibe-hix-moment-doorgaand-2.svg",
+      "img/tibe-hix-moment-doorgaand-3.svg"
     ],
     "key": 1,
     "antwoord": "Door de continuïteit ontstaan negatieve momenten boven de tussensteunpunten en positieve momenten in de velden. Aan de eindopleggingen is M = 0.",
-    "uitleg": "Positief moment onder de nullijn; negatief moment erboven. Door de continuïteit ontstaan negatieve momenten boven de tussensteunpunten en positieve momenten in de velden. Aan de eindopleggingen is M = 0.",
-    "feedbackAfbeelding": "img/review/hix-moment-doorgaand-1.svg",
+    "uitleg": "Door de continuïteit van de ligger ontstaan bij de getoonde belasting negatieve momenten boven de tussensteunpunten (trek bovenaan) en positieve momenten in de velden (trek onderaan). Aan de eindopleggingen is M = 0. Positieve momenten staan hier onder de nullijn.",
+    "feedbackAfbeelding": "img/tibe-hix-moment-doorgaand-1.svg",
     "showCorrect": true,
     "tijd": 65,
     "minimumtijd": 65,
@@ -694,33 +591,33 @@ Spel.registreer([
     "instructie": "Kies in elke bouwfase de juiste momentenlijn door de aangegeven belasting (zonder voorspanning).",
     "antwoord": "In beide fasen negatief boven de pijler en nul aan de vrije randen. Het absolute steunpuntsmoment is groter in fase 2.",
     "uitleg": "Bij dezelfde gelijkmatig verdeelde belasting per meter geldt |M| = qℓ²/2 voor elke uitkraging. De langere armen geven dus grotere negatieve momenten. Beide fasen gebruiken dezelfde schaal.",
-    "feedbackAfbeelding": "img/review/moment-fasen-oplossing.svg",
+    "feedbackAfbeelding": "img/tibe-moment-fasen-oplossing.svg",
     "showCorrect": true,
     "tijd": 125,
     "minimumtijd": 125,
     "bron": "Cursus p. 89–90 (bouwmethoden); aanvullende kwalitatieve toepassing van balkentheorie bij gelijkmatig verdeelde belasting.",
     "stages": [
       {
-        "image": "img/review/hix-moment-uitkraging-1-brug.svg",
+        "image": "img/tibe-hix-moment-uitkraging-1-brug.svg",
         "choices": [
-          "img/review/hix-moment-uitkraging-1-0.svg",
-          "img/review/hix-moment-uitkraging-1-1.svg",
-          "img/review/hix-moment-uitkraging-1-2.svg",
-          "img/review/hix-moment-uitkraging-1-3.svg"
+          "img/tibe-hix-moment-uitkraging-1-0.svg",
+          "img/tibe-hix-moment-uitkraging-1-1.svg",
+          "img/tibe-hix-moment-uitkraging-1-2.svg",
+          "img/tibe-hix-moment-uitkraging-1-3.svg"
         ],
         "key": 2,
-        "feedbackAfbeelding": "img/review/hix-moment-uitkraging-1-2.svg"
+        "feedbackAfbeelding": "img/tibe-hix-moment-uitkraging-1-2.svg"
       },
       {
-        "image": "img/review/hix-moment-uitkraging-2-brug.svg",
+        "image": "img/tibe-hix-moment-uitkraging-2-brug.svg",
         "choices": [
-          "img/review/hix-moment-uitkraging-2-0.svg",
-          "img/review/hix-moment-uitkraging-2-1.svg",
-          "img/review/hix-moment-uitkraging-2-2.svg",
-          "img/review/hix-moment-uitkraging-2-3.svg"
+          "img/tibe-hix-moment-uitkraging-2-0.svg",
+          "img/tibe-hix-moment-uitkraging-2-1.svg",
+          "img/tibe-hix-moment-uitkraging-2-2.svg",
+          "img/tibe-hix-moment-uitkraging-2-3.svg"
         ],
         "key": 2,
-        "feedbackAfbeelding": "img/review/hix-moment-uitkraging-2-2.svg"
+        "feedbackAfbeelding": "img/tibe-hix-moment-uitkraging-2-2.svg"
       }
     ]
   }

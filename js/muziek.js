@@ -3,6 +3,7 @@
  * Geen geluidsbestanden nodig, werkt ook offline. Eigen deuntje (geen bestaande melodie).
  *   Spel.muziek.start() / stop() / aan(true|false)   achtergrondmuziek
  *   Spel.muziek.tempo(f)   tempo-factor (1 = normaal); sneller bij een reeks juiste antwoorden
+ *   Spel.muziek.stress(true|false)   gestresseerde variant wanneer de speler nog maar één leven heeft
  *   Spel.geluid('juist' | 'fout' | 'leven' | 'einde' | 'tik' | 'woesj' | 'pop' | 'tel' | 'plet' | 'juich' | 'start')
  * Knop rechtsonder: muziek en geluid aan/uit (onthouden op het toestel).
  */
@@ -15,7 +16,12 @@
 
   var TEMPO = 132;                  // tellen per minuut (chiptune)
   var factor = 1;                   // tempo-factor: versnelt bij een reeks juiste antwoorden
-  function duurAchtste() { return 60 / (TEMPO * factor) / 2; }   // duur van een achtste noot (s)
+  var stress = false;               // nog één leven: sneller, in mineur, met alarmtoon en gejaagde hihats
+  function duurAchtste() { return 60 / (TEMPO * factor * (stress ? 1.22 : 1)) / 2; }   // duur van een achtste noot (s)
+  // Gespannen variant (mineur): Am – F – Dm – E, melodie uit de akkoordtonen
+  var STRESS_AKK = [['A3', 'C4', 'E4'], ['F4', 'A4', 'C5'], ['D4', 'F4', 'A4'], ['E4', 'G4', 'B4']];
+  var STRESS_BAS = ['A3', 'F4', 'D4', 'E4'];
+  var STRESS_PATROON = [2, 1, 0, 1, 2, null, 1, 2];
 
   function hz(n) { return 440 * Math.pow(2, (n - 69) / 12); }   // MIDI-nummer -> frequentie
   // Noten (MIDI): C4 = 60
@@ -69,7 +75,9 @@
   function speelTel(n, t) {
     var maat = Math.floor(n / 8) % 8, achtste = n % 8;
     // ukelele-achtig tokkelen: akkoordtonen afwisselend
-    var ak = AKKOORDEN[maat], A = duurAchtste();
+    var A = duurAchtste();
+    if (stress) { speelStress(n, t, A); return; }
+    var ak = AKKOORDEN[maat];
     // snel arpeggio (typisch chiptune): elke achtste een andere akkoordtoon, een octaaf hoger
     toon(hz(N[ak[achtste % 3]] + 12), t, A * 0.9, 'square', 0.035);
     // springende bas (driehoeksgolf) op elke achtste: grondtoon en octaaf
@@ -81,6 +89,18 @@
     ruis(t, 0.03, achtste % 2 ? 0.04 : 0.06, 8000);
     if (achtste === 2 || achtste === 6) ruis(t, 0.1, 0.2, 1500);
     if (achtste === 0 || achtste === 4) { var k = toon(150, t, 0.12, 'sine', 0.5); k.frequency.exponentialRampToValueAtTime(45, t + 0.1); }
+  }
+
+  function speelStress(n, t, A) {
+    var maat = Math.floor(n / 8) % 4, achtste = n % 8, ak = STRESS_AKK[maat];
+    toon(hz(N[ak[achtste % 3]] + 12), t, A * 0.6, 'square', 0.04);                           // gejaagd arpeggio
+    toon(hz(N[STRESS_BAS[maat]] - 12 + (achtste % 2 ? 12 : 0)), t, A * 0.7, 'sawtooth', 0.11);  // pompende bas
+    var p = STRESS_PATROON[achtste];
+    if (p !== null) toon(hz(N[ak[p]] + 24), t, A * 0.9, 'square', 0.045);                     // nerveuze melodie
+    if (achtste === 0 || achtste === 4) toon(1760, t, 0.06, 'square', 0.035);                // alarmpiepje op tel 1 en 3
+    ruis(t, 0.025, 0.05, 9000); ruis(t + A / 2, 0.025, 0.035, 9000);                        // hihat in zestienden
+    if (achtste === 2 || achtste === 6) ruis(t, 0.1, 0.22, 1500);
+    if (achtste % 2 === 0) { var k = toon(150, t, 0.1, 'sine', 0.5); k.frequency.exponentialRampToValueAtTime(45, t + 0.09); }
   }
 
   function planner() {
@@ -172,6 +192,7 @@
 
   window.Spel = window.Spel || {};
   Spel.muziek = { start: start, stop: stop, aan: zetAan, isAan: function () { return aan; }, inSpel: false,
-    tempo: function (f) { factor = Math.max(0.5, Math.min(2, f || 1)); } };
+    tempo: function (f) { factor = Math.max(0.5, Math.min(2, f || 1)); },
+    stress: function (aan_) { stress = !!aan_; }, isStress: function () { return stress; } };
   Spel.geluid = geluid;
 })();

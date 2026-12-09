@@ -14,7 +14,7 @@ Spel.registreer([
     "antwoord": "4",
     "uitleg": "De lijfplaat is de zijwand die de bovenflens met de onderflens verbindt.",
     "bron": "p. 152, figuur 13.2.",
-    "image": "img/final/95836ff701b08996.png",
+    "image": "img/tibe-hxiii-kokeronderdelen.png",
     "kind": "photoNumber",
     "key": 4,
     "options": [
@@ -40,7 +40,7 @@ Spel.registreer([
     "antwoord": "2",
     "uitleg": "De dwarsdrager loopt dwars onder het dek en ondersteunt de rijvloer.",
     "bron": "p. 152, figuur 13.2.",
-    "image": "img/final/95836ff701b08996.png",
+    "image": "img/tibe-hxiii-kokeronderdelen.png",
     "kind": "photoNumber",
     "key": 2,
     "options": [
@@ -66,7 +66,7 @@ Spel.registreer([
     "antwoord": "6",
     "uitleg": "De onderflens is de doorlopende bodemplaat van de koker.",
     "bron": "p. 152, figuur 13.2.",
-    "image": "img/final/95836ff701b08996.png",
+    "image": "img/tibe-hxiii-kokeronderdelen.png",
     "kind": "photoNumber",
     "key": 6,
     "options": [
@@ -90,9 +90,9 @@ Spel.registreer([
     "minimumtijd": 30,
     "showCorrect": true,
     "antwoord": "3",
-    "uitleg": "Het diafragma steunt de doorsnede in een dwarsvlak en beperkt het schranken van de koker.",
+    "uitleg": "Een diafragma verstijft de koker in een dwarsvlak. Het verhindert niet dat de volledige doorsnede draait bij wringing, maar beperkt wel het veranderen van de vorm van de doorsnede (distorsie of schranken).",
     "bron": "p. 152, figuur 13.2.",
-    "image": "img/final/95836ff701b08996.png",
+    "image": "img/tibe-hxiii-kokeronderdelen.png",
     "kind": "photoNumber",
     "key": 3,
     "options": [
@@ -118,7 +118,7 @@ Spel.registreer([
     "antwoord": "1",
     "uitleg": "De bovenflens sluit de koker aan de bovenzijde af en vormt hier tegelijk het dek.",
     "bron": "p. 152, figuur 13.2.",
-    "image": "img/final/95836ff701b08996.png",
+    "image": "img/tibe-hxiii-kokeronderdelen.png",
     "kind": "photoNumber",
     "key": 1,
     "options": [
@@ -142,9 +142,9 @@ Spel.registreer([
     "minimumtijd": 30,
     "showCorrect": true,
     "antwoord": "5",
-    "uitleg": "Het aangeduide profiel loopt in de brugrichting op de bodemplaat en verstijft die plaat.",
+    "uitleg": "De langsverstijver loopt in de lengterichting van de brug op de onderflens. Hij verhoogt de weerstand van de bodemplaat tegen plaatselijk plooien wanneer die op druk wordt belast.",
     "bron": "p. 152, figuur 13.2.",
-    "image": "img/final/95836ff701b08996.png",
+    "image": "img/tibe-hxiii-kokeronderdelen.png",
     "kind": "photoNumber",
     "key": 5,
     "options": [
@@ -167,7 +167,7 @@ Spel.registreer([
     "tijd": 75,
     "minimumtijd": 75,
     "showCorrect": true,
-    "antwoord": "Schranken van de gehele kokerdoorsnede → Diafragma’s in de koker aanbrengen.\nPlooien van de gedrukte onderflens → Langsverstijvers op de onderflens aanbrengen.\nPlooien van de lijfplaat door dwarskracht → De lijfplaat opdelen in kleinere velden met dwarsverstijvers.",
+    "antwoord": "Schranken van de gehele kokerdoorsnede → Diafragma’s in de koker aanbrengen.\nPlooien van de gedrukte onderflens → Langsverstijvers op de onderflens aanbrengen.\nPlooien van de lijfplaat door dwarskracht → Dwarsverstijvers om de lijfplaat in kortere velden op te delen.",
     "uitleg": "Een diafragma houdt de vorm van de hele doorsnede vast. Een langsverstijver steunt de gedrukte onderflens over haar lengte. Dwarsverstijvers verdelen het lijf in kortere velden en verhogen zo de weerstand tegen schuifplooien.",
     "bron": "p. 142, 153 en 159.  “Deze diafragma’s dienen de vervorming van de koker onder schrankbelastingen tegen te gaan.”",
     "kind": "match",
@@ -179,7 +179,7 @@ Spel.registreer([
     "right": [
       "Diafragma’s in de koker aanbrengen.",
       "Langsverstijvers op de onderflens aanbrengen.",
-      "De lijfplaat opdelen in kleinere velden met dwarsverstijvers."
+      "Dwarsverstijvers om de lijfplaat in kortere velden op te delen."
     ]
   },
   {
@@ -194,7 +194,7 @@ Spel.registreer([
     "minimumtijd": 60,
     "showCorrect": true,
     "antwoord": "3,60–4,50 m (bijvoorbeeld 4,0 m)",
-    "uitleg": "Bij een hoogte van 4,0 m is h/L = 4/90 = 1/22,5. Dat past binnen de gebruikelijke verhouding van 1/25 tot 1/20 voor deze wegbrug.",
+    "uitleg": "Voor deze wegbrug geeft de gebruikelijke verhouding h/L = 1/25 tot 1/20 een eerste raming: h = 90/25 tot 90/20 = 3,60–4,50 m. Een hoogte van 4,0 m past binnen dit interval.",
     "bron": "p. 154, §3.2.",
     "tip": "Kies een hoogte die past bij de gebruikelijke verhouding tussen kokerhoogte en overspanning.",
     "kind": "engineeringEstimate",
@@ -213,48 +213,24 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "onderwerp": "XIII · bronvraag 9 · Kies de bouwmethode",
-    "instructie": "Rechts op de foto zie je het stalen brugdek van het viaduct van Millau tijdens de bouw. De deksegmenten werden op de oever aan elkaar gezet. Welke bouwmethode herken je?",
-    "tijd": 50,
-    "minimumtijd": 50,
+    "instructie": "Welke bouwmethode wordt toegepast bij de constructie van deze stalen kokerliggerbrug?",
+    "tijd": 30,
+    "minimumtijd": 30,
     "showCorrect": true,
-    "antwoord": "De schuifmethode.",
-    "uitleg": "Het dek steekt vanaf de oever uit naar de volgende pijler. Bij de schuifmethode wordt het al gemonteerde dek als één geheel vooruitgeschoven. Bij vrije vooruitbouw voegt men de segmenten toe aan het uitkragende uiteinde.",
+    "antwoord": "Schuifmethode",
+    "uitleg": "De stalen koker wordt in langsrichting over de pijlers geschoven. De gele stalen snavel aan de voorzijde bereikt de volgende pijler vóór de eigenlijke koker en beperkt zo de uitkragingsmomenten tijdens het inschuiven.",
     "bron": "p. 159",
-    "image": "img/final/6f535949ba382fc2.png",
+    "image": "img/tibe-talbruecke-nuttlar.jpg",
     "kind": "choice",
     "options": [
-      "Vrije vooruitbouw vanaf een pijler.",
-      "De schuifmethode.",
-      "Montage per volledige overspanning met een drijvende kraan.",
-      "Montage op vaste stellingen over de hele overspanning."
+      "Vrije vooruitbouw",
+      "Schuifmethode",
+      "Montage met behulp van kranen",
+      "Montage op vaste stellingen"
     ],
     "key": 1,
-    "credit": "Foto (uitsnede): MOSSOT, Viaduc de Millau, 6 november 2003. Wikimedia Commons, CC BY-SA 3.0.",
-    "creditUrl": "https://commons.wikimedia.org/w/index.php?oldid=1295575257",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "id": "hxiii-doc10",
-    "auteur": "Tibe",
-    "hoofdstuk": "XIII",
-    "soort": "minigame",
-    "type": "doe",
-    "onderwerp": "XIII · bronvraag 10 · Verbind de kokerdelen",
-    "instructie": "Een koker is te breed om als één geheel aan te voeren. Het atelier vervaardigt de linker- en rechterhelft apart. Hoe worden zulke stalen delen op de bouwplaats doorgaans samengevoegd?",
-    "tijd": 50,
-    "minimumtijd": 50,
-    "showCorrect": true,
-    "antwoord": "Met bout- of lasverbindingen tussen de stalen delen.",
-    "uitleg": "De breedte wordt voor het vervoer verdeeld over meerdere stalen delen. Op de bouwplaats zorgen bouten of lassen voor de verbinding tussen die delen.",
-    "bron": "p. 159",
-    "kind": "choice",
-    "options": [
-      "Met deuvels die beide helften alleen via het beton van de rijvloer verbinden.",
-      "Met dwarsgerichte voorspankabels door tijdelijke hulpstukken.",
-      "Met bout- of lasverbindingen tussen de stalen delen.",
-      "Met een voeg die pas sluit door het eigengewicht na het wegnemen van de stellingen."
-    ],
-    "key": 2
+    "credit": "Foto: Ingenieurbüro GRASSL – Talbrücke Nuttlar.",
+    "creditUrl": "https://www.grassl-ing.de/projekt/talbruecke_nuttlar_velmede_%E2%80%93_nuttlar_512.html"
   },
   {
     "id": "hxiii-doc11",
@@ -270,7 +246,7 @@ Spel.registreer([
     "antwoord": "A",
     "uitleg": "De lijfplaten dragen de kracht via hun aansluitingen over op de onderflens. Door schuifvervorming rekt het midden van de brede flens in langsrichting minder mee. Grafiek A toont daarom aan beide lijfplaten een hogere trekspanning dan in het midden.",
     "bron": "p. 154, figuur 13.4, en p. 159.  “De maximale spanningen komen voor ter plaatse van de aansluiting met de lijfplaten.”",
-    "image": "img/final/6bedfa2d94ece6d3.png",
+    "image": "img/tibe-hxiii-doc11.png",
     "kind": "profile",
     "key": 0
   },
@@ -285,15 +261,15 @@ Spel.registreer([
     "tijd": 50,
     "minimumtijd": 50,
     "showCorrect": true,
-    "antwoord": "De effectieve breedte β·b₀, met β kleiner dan één.",
+    "antwoord": "Effectieve breedte (b_eff) = β·b₀",
     "uitleg": "De spanning varieert over de flensbreedte. Het model brengt dezelfde langskracht in rekening met een kleinere breedte b_eff = β·b₀ waarop de referentiespanning werkt. De fysieke plaat behoudt haar volle breedte.",
     "bron": "p. 154–156, §3.3 en §4.1.  “een effectieve meewerkende breedte die kleiner is dan de werkelijke breedte”",
     "kind": "choice",
     "options": [
-      "De volle breedte b₀, met een uniforme spanning gelijk aan die bij de lijfplaat.",
-      "De effectieve breedte β·b₀, met β kleiner dan één.",
-      "De breedte b₀/β, met β kleiner dan één.",
-      "De ontbrekende breedte (1 − β)·b₀."
+      "Geometrische breedte (b_geom) = b₀",
+      "Effectieve breedte (b_eff) = β·b₀",
+      "Vergrote breedte (b_verg) = b₀/β",
+      "Niet-meewerkende breedte (b_nm) = (1 − β)·b₀"
     ],
     "key": 1
   },
@@ -311,7 +287,7 @@ Spel.registreer([
     "antwoord": "B–D",
     "uitleg": "In B en D gaat het moment door nul en verandert het van teken. Het steunpunt C ligt binnen die zone. De gezochte lengte loopt dus van B tot D.",
     "bron": "p. 155, § 4.1.  “de lengte is tussen de nuldoorgangen van de momentenlijn”",
-    "image": "img/final/e981f823d5a38789.png",
+    "image": "img/tibe-hxiii-doc13.png",
     "kind": "pointPair",
     "keys": [
       1,
@@ -375,7 +351,7 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "onderwerp": "XIII · bronvraag 16 · Vergelijk de wringstijfheid",
-    "instructie": "Welke eigenschap verklaart de hoge wringstijfheid van een dunwandige, gesloten stalen koker?",
+    "instructie": "Waarom heeft een dunwandige, gesloten stalen kokerdoorsnede een hoge wringstijfheid?",
     "tijd": 55,
     "minimumtijd": 55,
     "showCorrect": true,
@@ -389,34 +365,8 @@ Spel.registreer([
       "De diafragma’s nemen het wringmoment op door lokale buiging in hun eigen vlak.",
       "De beide lijfplaten dragen samen een resulterende verticale dwarskracht."
     ],
-    "key": 0
-  },
-  {
-    "id": "hxiii-doc17",
-    "auteur": "Tibe",
-    "hoofdstuk": "XIII",
-    "soort": "minigame",
-    "type": "doe",
-    "onderwerp": "XIII · bronvraag 17 · Koppel de resultanten",
-    "instructie": "Een excentrische verticale belasting op een koker wordt ontbonden in drie krachtenstelsels. Verbind elk stelsel met zijn kenmerkende uitwendige resultante.",
-    "tijd": 65,
-    "minimumtijd": 65,
-    "showCorrect": true,
-    "antwoord": "Symmetrische verticale krachten → Verticale krachtresultante.\nWringschuifkrachten → Wringmoment, zonder resulterende verticale kracht.\nDistorsieschuifkrachten → Geen uitwendige krachtresultante of resulterend moment.",
-    "uitleg": "De symmetrische krachten tellen op tot een verticale kracht. De wringschuifkrachten vormen een koppel met een wringmoment. De distorsieschuifkrachten houden elkaar uitwendig in evenwicht en kunnen de kokerdoorsnede toch vervormen.",
-    "bron": "p. 156–157, fig. 13.6.  “distorsieschuifkrachten zijn inwendige krachten die statisch in evenwicht zijn en geen uitwendige reactiekrachten vereisen.”",
-    "kind": "match",
-    "left": [
-      "Symmetrische verticale krachten",
-      "Wringschuifkrachten",
-      "Distorsieschuifkrachten"
-    ],
-    "right": [
-      "Verticale krachtresultante.",
-      "Wringmoment, zonder resulterende verticale kracht.",
-      "Geen uitwendige krachtresultante of resulterend moment."
-    ],
-    "feedbackAfbeelding": "img/final/xiii-fig13-6.png"
+    "key": 0,
+    "image": "img/tibe-stalen-koker-binnenzijde.jpg"
   },
   {
     "id": "hxiii-doc18",
@@ -478,7 +428,7 @@ Spel.registreer([
     "antwoord": "Figuur A → Wringing met vrije welving.\nFiguur B → Distorsie (schranken).",
     "uitleg": "In A draait de doorsnede en kunnen punten langs de brugas verschillend verplaatsen. In B verandert ook de vorm van de doorsnede: de ene diagonaal wordt langer en de andere korter. Daaraan herken je distorsie.",
     "bron": "p. 157–158, fig. 13.7 en 13.9.  “de lengte van één van beide diagonalen te vergroten en de lengte van de ander te verkleinen.”",
-    "image": "img/final/a8f556fa7a503e2e.png",
+    "image": "img/tibe-hxiii-doc20.png",
     "kind": "match",
     "left": [
       "Figuur A",
@@ -490,25 +440,26 @@ Spel.registreer([
     ]
   },
   {
-    "id": "hxiii-doc21",
+    "id": "hxii-doc24",
     "auteur": "Tibe",
     "hoofdstuk": "XIII",
     "soort": "minigame",
     "type": "doe",
-    "onderwerp": "XIII · bronvraag 21 · Begrijp het diafragmamodel",
-    "instructie": "Een diafragma helpt de koker zijn vorm te behouden. In een rekenmodel zie je een doorlopende verende bedding en op enkele plaatsen een extra veer. Wat stellen die twee voor?",
-    "tijd": 65,
-    "minimumtijd": 65,
+    "onderwerp": "XIII · bronvraag XII-24 · Herken het brugtype",
+    "instructie": "Welk brugtype wordt op de afbeeldingen weergegeven?",
+    "tijd": 55,
+    "minimumtijd": 55,
     "showCorrect": true,
-    "antwoord": "Bedding: de dwarse stijfheid van de koker. Veren: de diafragma’s.",
-    "uitleg": "De wanden van de koker bieden in élke doorsnede weerstand tegen schranken. Daarom worden ze voorgesteld door een doorlopende bedding. Een diafragma zit op één bepaalde plaats: daar komt in het model een extra veer.",
-    "bron": "p. 158, §4.4.  “de verende bedding de normale dwarse stijfheid van de koker die zich verzet tegen de schrankvervorming en zijn de discrete veren de diafragma’s.”",
+    "antwoord": "Stalen kokerliggerbrug",
+    "uitleg": "Bij de oorspronkelijke Britannia-brug reden de treinen door een gesloten, holle koker. De boven- en onderplaat en beide zijwanden vormen samen de dragende kokerdoorsnede. Dat onderscheidt de brug van een open vollewandligger- of vakwerkbrug.",
+    "bron": "p. 152",
+    "image": "img/tibe-hxii-doc24.png",
     "kind": "choice",
     "options": [
-      "Bedding: de dwarse stijfheid van de koker. Veren: de diafragma’s.",
-      "Bedding: de diafragma’s. Veren: de dwarse stijfheid van de koker.",
-      "Bedding: de langse buigstijfheid van de koker. Veren: de diafragma’s.",
-      "Bedding: de dwarse stijfheid van de koker. Veren: de oplegtoestellen."
+      "Stalen kokerliggerbrug",
+      "Vollewandliggerbrug met laaggelegen rijvloer",
+      "Vakwerkbrug met laaggelegen rijvloer",
+      "Vollewandliggerbrug met hooggelegen rijvloer"
     ],
     "key": 0
   }

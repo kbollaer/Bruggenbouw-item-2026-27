@@ -7,10 +7,10 @@ Spel.registreer([
     "soort": "minigame",
     "type": "doe",
     "kind": "choice",
-    "onderwerp": "S355: wat betekent 355?",
-    "instructie": "S355: wat betekent 355?",
+    "onderwerp": "Betekenis van S355",
+    "instructie": "Welke materiaaleigenschap wordt aangeduid door het getal in de staalsoort S355?",
     "antwoord": "Nominale vloeigrens (N/mm²)",
-    "uitleg": "S355 duidt de nominale vloeigrens van 355 N/mm² aan.",
+    "uitleg": "S355 is constructiestaal met een nominale vloeigrens van 355 N/mm² voor de referentiedikte. De toepasselijke vloeigrens kan bij grotere plaatdiktes lager zijn.",
     "tijd": 35,
     "minimumtijd": 35,
     "bron": "Herlezen vragenbundel H X, vraag 1",
@@ -32,7 +32,7 @@ Spel.registreer([
     "onderwerp": "Schat E en ν van constructiestaal.",
     "instructie": "Schat E en ν van constructiestaal.",
     "antwoord": "E = 210.000 N/mm²; ν = 0,30. Aanvaard E 190.000–230.000 en ν 0,25–0,35.",
-    "uitleg": "De cursus hanteert vaste rekenwaarden. De ruimere marge geldt alleen voor deze schattingsopdracht.",
+    "uitleg": "Voor constructiestaal gebruik je als rekenwaarden E = 210.000 N/mm² voor de elasticiteitsmodulus en ν = 0,30 voor de dwarscontractiecoëfficiënt. De ruimere marge geldt alleen voor deze schattingsopdracht.",
     "tijd": 65,
     "minimumtijd": 65,
     "bron": "Herlezen vragenbundel H X, vraag 3",
@@ -69,7 +69,7 @@ Spel.registreer([
     "onderwerp": "Vergelijk de aangegeven volumes staal en normaal beton. Tik op de zwaarste schaal.",
     "instructie": "Vergelijk de aangegeven volumes staal en normaal beton. Tik op de zwaarste schaal.",
     "antwoord": "Staal is ongeveer 3,1 keer zo zwaar per m³ als normaal beton.",
-    "uitleg": "Reken met 7.850 kg/m³ voor staal en ca. 2.500 kg/m³ voor normaal beton.",
+    "uitleg": "Bij gelijke volumes is de massaverhouding 7.850/2.500 ≈ 3,14. Staal is dus ongeveer 3,1 keer zo zwaar als normaal beton per volume-eenheid.",
     "tijd": 45,
     "minimumtijd": 45,
     "bron": "Herlezen vragenbundel H X, vraag 6",
@@ -86,7 +86,7 @@ Spel.registreer([
     "onderwerp": "Wat beperkt de optimalisatie van een gewalst staalprofiel voor een brug?",
     "instructie": "Wat beperkt de optimalisatie van een gewalst staalprofiel voor een brug?",
     "antwoord": "Constante doorsnede en catalogusmaten",
-    "uitleg": "De beschikbare standaardprofielen beperken de vrijheid van de doorsnede.",
+    "uitleg": "Een gewalst profiel heeft over zijn lengte een vaste doorsnede uit een beperkt aanbod standaardmaten. Met samengestelde gelaste liggers kun je hoogte en plaatdiktes beter afstemmen op de krachtswerking.",
     "tijd": 35,
     "minimumtijd": 35,
     "bron": "Herlezen vragenbundel H X, vraag 9",
@@ -121,38 +121,6 @@ Spel.registreer([
     "key": 2
   },
   {
-    "id": "hx-v16",
-    "auteur": "Tibe",
-    "hoofdstuk": "X",
-    "soort": "minigame",
-    "type": "doe",
-    "kind": "force",
-    "onderwerp": "De gatspeling is opgenomen. Tik het krachtpad door de op stuik belaste boutverbinding aan. Kies daarna de belasting op de bout.",
-    "instructie": "De gatspeling is opgenomen. Tik het krachtpad door de op stuik belaste boutverbinding aan. Kies daarna de belasting op de bout.",
-    "antwoord": "Plaat → gatwand → boutschacht → gatwand → plaat.",
-    "uitleg": "Na opname van gatspeling verloopt de overdracht via stuikdruk; de bout wordt op afschuiving belast.",
-    "tijd": 75,
-    "minimumtijd": 75,
-    "bron": "Herlezen vragenbundel H X, vraag 16",
-    "tip": "Volg de contactvlakken tussen plaat en schacht."
-  },
-  {
-    "id": "hx-v17",
-    "auteur": "Tibe",
-    "hoofdstuk": "X",
-    "soort": "minigame",
-    "type": "doe",
-    "kind": "slip",
-    "onderwerp": "Verschuif de cursor op het kracht-vervormingsdiagram van een op stuik belaste boutverbinding naar de fase van plots glijden.",
-    "instructie": "Verschuif de cursor op het kracht-vervormingsdiagram van een op stuik belaste boutverbinding naar de fase van plots glijden.",
-    "antwoord": "Gebied II.",
-    "uitleg": "In gebied II wordt de gatspeling opgenomen bij vrijwel constante kracht.",
-    "tijd": 60,
-    "minimumtijd": 60,
-    "bron": "Herlezen vragenbundel H X, vraag 17",
-    "tip": "Zoek grote verplaatsing bij bijna constante kracht."
-  },
-  {
     "id": "hx-v18",
     "auteur": "Tibe",
     "hoofdstuk": "X",
@@ -162,7 +130,7 @@ Spel.registreer([
     "onderwerp": "Waarom is een op stuik belaste bout minder geschikt bij wisselende belastingen?",
     "instructie": "Waarom is een op stuik belaste bout minder geschikt bij wisselende belastingen?",
     "antwoord": "Gatspeling kan relatieve verplaatsingen veroorzaken",
-    "uitleg": "Wisselende belastingen kunnen door gatspeling relatieve verplaatsingen veroorzaken.",
+    "uitleg": "Bij wisselende belastingsrichting kan de bout opnieuw tegen de tegenoverliggende gatwand komen te liggen. Door de gatspeling kunnen de verbonden platen daarbij relatief verschuiven.",
     "tijd": 35,
     "minimumtijd": 35,
     "bron": "Herlezen vragenbundel H X, vraag 18",
@@ -175,42 +143,6 @@ Spel.registreer([
     "key": 1
   },
   {
-    "id": "hx-v19",
-    "auteur": "Tibe",
-    "hoofdstuk": "X",
-    "soort": "minigame",
-    "type": "doe",
-    "kind": "preload",
-    "onderwerp": "Pas de grens van gebied I aan: hoe verandert het kracht-vervormingsdiagram wanneer een boutverbinding wordt voorgespannen?",
-    "instructie": "Pas de grens van gebied I aan: hoe verandert het kracht-vervormingsdiagram wanneer een boutverbinding wordt voorgespannen?",
-    "antwoord": "Gebied I wordt groter.",
-    "uitleg": "De voorspanning verhoogt de weerstand tegen glijden; het diagram is kwalitatief.",
-    "tijd": 50,
-    "minimumtijd": 50,
-    "bron": "Herlezen vragenbundel H X, vraag 19",
-    "tip": "Voorspanning vergroot de klemkracht."
-  },
-  {
-    "id": "hx-v20",
-    "auteur": "Tibe",
-    "hoofdstuk": "X",
-    "soort": "minigame",
-    "type": "doe",
-    "kind": "sequence",
-    "onderwerp": "Zet de stappen van het aanbrengen van een warme klinknagel in de juiste volgorde.",
-    "instructie": "Zet de stappen van het aanbrengen van een warme klinknagel in de juiste volgorde.",
-    "antwoord": "Roodgloeiend verhitten en plaatsen → Schacht aan uiteinde platkloppen → Afkoelen: verhinderde krimp en voorspankracht",
-    "uitleg": "Verhinderde krimp zorgt voor voorspanning, met plaatselijk vloeien.",
-    "tijd": 55,
-    "minimumtijd": 55,
-    "bron": "Herlezen vragenbundel H X, vraag 20",
-    "steps": [
-      "Roodgloeiend verhitten en plaatsen",
-      "Schacht aan uiteinde platkloppen",
-      "Afkoelen: verhinderde krimp en voorspankracht"
-    ]
-  },
-  {
     "id": "hx-v21",
     "auteur": "Tibe",
     "hoofdstuk": "X",
@@ -219,7 +151,7 @@ Spel.registreer([
     "kind": "choice",
     "onderwerp": "Waarom worden klinknagels nauwelijks nog gebruikt bij nieuwe bruggen?",
     "instructie": "Waarom worden klinknagels nauwelijks nog gebruikt bij nieuwe bruggen?",
-    "antwoord": "Zeer arbeidsintensief aanbrengen",
+    "antwoord": "Het aanbrengen is zeer arbeidsintensief",
     "uitleg": "Elke klinknagel moet worden verhit, geplaatst en vervormd.",
     "tijd": 35,
     "minimumtijd": 35,
@@ -228,10 +160,10 @@ Spel.registreer([
       "Geen wisselende belastingen mogelijk",
       "Kunnen geen staal verbinden",
       "Geen klemkracht mogelijk",
-      "Zeer arbeidsintensief aanbrengen"
+      "Het aanbrengen is zeer arbeidsintensief"
     ],
     "key": 3,
-    "image": "img/review/klinknagel.jpg"
+    "image": "img/tibe-klinknagel.jpg"
   },
   {
     "id": "hx-v23",
@@ -269,7 +201,7 @@ Spel.registreer([
     "onderwerp": "Sorteer de voor- en nadelen van lassen tegenover bout- en klinknagelverbindingen.",
     "instructie": "Sorteer de voor- en nadelen van lassen tegenover bout- en klinknagelverbindingen.",
     "antwoord": "Voordeel: Minder voorbewerking, Lichtere verbindingen, Rechtstreekse krachtoverdracht, Intrinsiek stijvere verbinding; Nadeel: Niet demonteerbaar, Grotere kans op scheurvorming",
-    "uitleg": "Lassen heeft constructieve voordelen, maar kan scheurvorming bevorderen.",
+    "uitleg": "Lassen maakt een rechtstreekse krachtoverdracht mogelijk zonder boutgaten of bijkomende verbindingsplaten. De verbinding kan daardoor lichter en stijver zijn, maar is niet eenvoudig demonteerbaar. Lasfouten, eigenspanningen en geometrische overgangen kunnen scheurvorming bevorderen.",
     "tijd": 70,
     "minimumtijd": 70,
     "bron": "Herlezen vragenbundel H X, vraag 23b",
@@ -315,7 +247,7 @@ Spel.registreer([
       "De elektrode geeft geen toevoegmateriaal af, waardoor alle warmte naar de plaat gaat."
     ],
     "key": 0,
-    "image": "img/review/poederdek.jpg"
+    "image": "img/tibe-poederdek.jpg"
   },
   {
     "id": "hx-v28",
@@ -356,7 +288,8 @@ Spel.registreer([
       "Condensatorlassen",
       "Vlambooglassen"
     ],
-    "key": 1
+    "key": 1,
+    "image": "img/tibe-stiftlassen-cursus-10-12.jpg"
   },
   {
     "id": "hx-v32",
@@ -368,7 +301,7 @@ Spel.registreer([
     "onderwerp": "Waarom bereid je de plaatranden bij een stompe las voor?",
     "instructie": "Waarom bereid je de plaatranden bij een stompe las voor?",
     "antwoord": "Juiste naadgeometrie en voldoende penetratie",
-    "uitleg": "Randvoorbereiding maakt voldoende penetratie mogelijk.",
+    "uitleg": "Bij een stompe las wordt de randgeometrie afgestemd op de plaatdikte en het lasprocédé. Zo kan het lasmetaal voldoende diep in de naad doordringen, tot de vereiste inbranding is bereikt.",
     "tijd": 35,
     "minimumtijd": 35,
     "bron": "Herlezen vragenbundel H X, vraag 32",
@@ -388,7 +321,7 @@ Spel.registreer([
     "type": "doe",
     "onderwerp": "Verbind de twee onderdelen van een beklede laselektrode met hun functie.",
     "instructie": "Verbind de twee onderdelen van een beklede laselektrode met hun functie.",
-    "uitleg": "De kerndraad en de bekleding smelten beide geleidelijk af; ze hebben verschillende functies.",
+    "uitleg": "De metalen kerndraad geleidt de stroom en smelt als toevoegmateriaal in de las. De bekleding helpt de boog stabiel te houden en vormt beschermende gassen en slak, die het lasbad afschermen.",
     "antwoord": "Kerndraad: stroom geleiden en toevoegmateriaal; bekleding: gassen voor boog en bescherming, en slak.",
     "tijd": 55,
     "minimumtijd": 55,
@@ -440,7 +373,7 @@ Spel.registreer([
     "minimumtijd": 45,
     "bron": "Cursus p. 108–109",
     "kind": "choice",
-    "image": "img/review/keeldikte-keuze.svg",
+    "image": "img/tibe-keeldikte-keuze.svg",
     "options": [
       "A",
       "B",

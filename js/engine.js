@@ -108,6 +108,7 @@
       }
       ids[item.id] = true;
       romeinseHoofdstukken(item);
+      syllabusBron(item);
       Spel.items.push(item);
     });
   };
@@ -118,6 +119,22 @@
     ['onderwerp', 'bron'].forEach(function (k) {
       if (typeof item[k] === 'string') item[k] = item[k].replace(/\bH\s?(\d{1,2})\b/g, function (m, n) { return 'H ' + naarRomeins(+n); });
     });
+  }
+
+  // Elke verwijzing naar de cursus begint met "Syllabus" en het hoofdstuk: "p. 225, §2.3" → "Syllabus H XXI, p. 225, §2.3",
+  // "Cursus p. 128" → "Syllabus H XI, p. 128", "Syllabus Bruggenbouw, H III" → "Syllabus H III". Andere bronnen blijven ongewijzigd.
+  function syllabusBron(item) {
+    var b = item.bron;
+    if (typeof b !== 'string' || !b) return;
+    var h = Spel.hoofdstukVan(item), hst = h ? 'H ' + naarRomeins(h) : '';
+    b = b.replace(/\b[Ss]yllabus\s+Bruggenbouw\s*,?\s*/g, 'Syllabus ').replace(/;\s*syllabus\s+/g, '; Syllabus ');
+    if (/^\s*(Cursus|Syllabus)\b/.test(b)) {
+      b = b.replace(/^\s*(Cursus|Syllabus)\s*,?\s*/, '');
+      b = 'Syllabus ' + (/^H\s+[IVXL]+\b/.test(b) || !hst ? b : hst + ', ' + b);
+    } else if (/^\s*pp?\.\s*\d/.test(b)) {
+      b = 'Syllabus ' + (hst ? hst + ', ' : '') + b.trim();
+    }
+    item.bron = b;
   }
 
   function controleer(item) {
@@ -158,6 +175,7 @@
     if (Spel.muziek) { Spel.muziek.inSpel = true; Spel.muziek.start(); }
     st.max = leesLevens();
     st.levens = st.max;
+    stressMuziek();
     // de levens zijn willekeurige figuurtjes uit de bouwploeg van zes
     st.ploeg = Spel.decor ? Spel.schud(Spel.decor.cast).slice(0, st.max) : [];
     while (Spel.decor && st.ploeg.length < st.max) st.ploeg.push(Spel.decor.cast[st.ploeg.length % 6]);
@@ -579,7 +597,7 @@
       var leven = null, nodig = C.levenTerugNaReeks || 0;
       if (nodig && st.levens < st.max) {
         st.reeks++;
-        if (st.reeks >= nodig) { st.levens++; st.reeks = 0; if (Spel.geluid) Spel.geluid('leven'); leven = el('p', { class: 'leven-terug', text: nodig + ' keer juist na elkaar: je krijgt een leven terug! ♥' }); }
+        if (st.reeks >= nodig) { st.levens++; st.reeks = 0; stressMuziek(); if (Spel.geluid) Spel.geluid('leven'); leven = el('p', { class: 'leven-terug', text: nodig + ' keer juist na elkaar: je krijgt een leven terug! ♥' }); }
         else { var nog = nodig - st.reeks; leven = el('p', { class: 'reeks-info', text: 'Nog ' + nog + ' keer juist na elkaar voor een extra leven' }); }
       } else st.reeks = 0;
       st.juistNa = (st.juistNa || 0) + 1;
@@ -610,6 +628,7 @@
     }
     st.levens--;
     st.reeks = 0;
+    stressMuziek();
     st.juistNa = 0;
     if (Spel.muziek && Spel.muziek.tempo) Spel.muziek.tempo(1);
     st.fouten.push(item);
@@ -749,6 +768,9 @@
         el('button', { class: 'knop knop-tweede', type: 'button', onclick: startscherm, text: 'Menu' })));
     houdPassend(sch, inhoud, 0.5);
   }
+
+  // Nog maar één leven over: het muziekje wordt een gejaagde, gespannen variant
+  function stressMuziek() { if (Spel.muziek && Spel.muziek.stress) Spel.muziek.stress(st.levens === 1); }
 
   /* ---------- Figuurtjes op het dek van een getekende brug zetten ---------- */
   function opDek(houder, rij) {

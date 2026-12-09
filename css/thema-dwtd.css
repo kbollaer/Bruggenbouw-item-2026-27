@@ -97,7 +97,7 @@ body { background: var(--achtergrond-buiten); font-family: var(--lettertype); }
 .decor-golven { animation: golf 3s ease-in-out infinite alternate; }
 .decor-baken { animation: baken 1s steps(2) infinite; }
 @keyframes rijHeen { from { transform: translate(-70px, var(--dek)); } to { transform: translate(860px, var(--dek)); } }
-@keyframes rijTerug { from { transform: translate(860px, calc(var(--dek) - 3px)) scale(-0.82, 0.82); } to { transform: translate(-70px, calc(var(--dek) - 3px)) scale(-0.82, 0.82); } }
+@keyframes rijTerug { from { transform: translate(860px, var(--dek)) scale(-0.82, 0.82); } to { transform: translate(-70px, var(--dek)) scale(-0.82, 0.82); } }
 /* ophaalbrug: de kleppen gaan open voor een zeilboot */
 .brug-ophaal:not(.instort) .b-klep-l { animation: klepL 12s ease-in-out infinite; }
 .brug-ophaal:not(.instort) .b-klep-r { animation: klepR 12s ease-in-out infinite; }

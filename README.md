@@ -43,6 +43,8 @@ Leerspel voor het vak Bruggenbouw (UGent), in de stijl van *Dumb Ways to Die*: k
 | Rekenmachine | spelletjes waarvan de id in `rekenmachine` in `js/config.js` staat (of met `rekenmachine: true`) krijgen onder het speelveld een rekenmachine (+ − × ÷, eerst × en ÷). Bij elke tik draait ze, verschuift ze of verschaalt ze tussen 0,67 en 1,5 keer, altijd binnen haar eigen vak (`js/rekenmachine.js`) |
 | Spel verlaten | kleine ✕-knop rechtsboven tijdens een spel; vraagt eerst bevestiging (de tijd loopt intussen door) en gaat dan terug naar het menu |
 | Hoofdstukken | verwijzingen in `onderwerp` en `bron` worden altijd getoond als H + Romeins cijfer ("H 20" → "H XX") |
+| Bronnen | verwijzingen naar de cursus beginnen altijd met "Syllabus" en het hoofdstuk ("p. 225" → "Syllabus H XXI, p. 225"; "Cursus p. 128" → "Syllabus H XI, p. 128") |
+| Stressmuziek | met nog één leven speelt een gejaagde variant van het muziekje (sneller, mineur, alarmpiepje) |
 | Alles op één scherm | is een speelveld, feedback of eindscherm te hoog, dan zoomt het automatisch kleiner (tot 50 %) in plaats van te scrollen; gesleepte stukken en verbindingslijnen blijven kloppen |
 
 ## Mappenstructuur
@@ -57,7 +59,7 @@ inhoud/tibe.js          inhoud van Tibe (verwijzing)
 inhoud/tibe-h*.js       inhoud van Tibe per hoofdstuk (H VIII – H XIII)
 inhoud/kidd.js          inhoud van Kidd
 inhoud/mountassir.js    inhoud van Mountassir
-img/                    figuren (SVG of PNG); Tibe gebruikt de submappen img/review, img/final en img/xi
+img/                    figuren (SVG, PNG, JPG), met naamvoorvoegsels per groepslid
 css/basis.css           indeling             → niet aanpassen
 css/thema.css           kleuren en lettertypes → wordt op het einde herwerkt
 css/interactief.css     opmaak van de interactieve spelvormen van Tibe
@@ -194,10 +196,10 @@ steunpunten: [{ naam: 'A', x: 1 }, ...]  (soort: 'inklemming' kan ook),  scharni
 | Groepslid | Hoofdstukken | Spelletjes | Bestand(en) |
 |---|---|---|---|
 | Eline | H I – H VII (+ invloedslijnen, rijstroken) | 172 | `inhoud/eline.js` |
-| Tibe | H VIII – H XIII | 194 | `inhoud/tibe-hviii.js` … `tibe-hxiii.js` |
+| Tibe | H VIII – H XIII | 171 | `inhoud/tibe-hviii.js` … `tibe-hxiii.js` |
 | Kidd | H XIV – H XIX (+ 4 voorbeelden over H IV) | 144 | `inhoud/kidd.js` |
 | Mountassir | H XX – H XXV | 136 | `inhoud/mountassir.js` |
-| **Totaal** | | **646** | |
+| **Totaal** | | **623** | |
 
 ### Spelvormen van Tibe
 
@@ -205,7 +207,7 @@ Tibe gebruikt vier eigen, uitgebreide spelvormen (`js/types/doe.js`, `interactie
 
 - `doe`: keuzevragen, koppelen, sorteren, ramingen met schuifregelaar en live tekening, getallen invullen, foto's aantikken, momentenlijnen kiezen, enz. (veld `kind`).
 - `interactief`: Guyon-Massonnet-aflezingen (13 varianten op dezelfde bemate doorsnede, r = 2,08 m), voorspanning, lassen.
-- `kerflookup`: kerfklasse opzoeken in de cursustabellen p. 126–132 (lokaal in `img/xi/tabellen/`). Zonder timer en zonder tijdsbonus; **Sla vraag over** kost geen leven en geeft geen punten.
+- `kerflookup`: kerfklasse opzoeken in de cursustabellen p. 126–132 (lokaal als `img/tibe-kerfklasse-p126.png` t.e.m. `img/tibe-kerfklasse-p132.png`). Zonder timer en zonder tijdsbonus; **Sla vraag over** kost geen leven en geeft geen punten.
 - `cycli`: cycli tellen met de waterdruppelmethode (5 curven) en de methode van Frýba (8 curven).
 
 Extra velden die de motor hiervoor ondersteunt:
