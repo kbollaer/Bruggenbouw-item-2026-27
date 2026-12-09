@@ -334,3 +334,9 @@ body { background: var(--achtergrond-buiten); font-family: var(--lettertype); }
 .wolk { position: absolute; left: 0; width: calc(9rem * var(--grootte, .6) + 3rem); height: auto; opacity: .92;
   animation: drijf var(--duur, 50s) linear var(--wacht, 0s) infinite; }
 @keyframes drijf { from { transform: translateX(-12rem); } to { transform: translateX(min(100vw, 1000px)); } }
+
+/* Knop en uitleg om het spel als app op de gsm te zetten (js/app.js) */
+.app-knop { background: rgba(255,255,255,.9); color: var(--inkt); border: none; border-radius: 999px; font: inherit; font-weight: 900; font-size: .95rem;
+  padding: .5rem 1.1rem; box-shadow: 0 3px 0 rgba(0,0,0,.2); cursor: pointer; width: auto !important; }
+.app-uitleg { background: #fff; color: var(--inkt); border-radius: 1rem; padding: .7rem 1rem; text-align: left; box-shadow: var(--schaduw); font-size: .9rem; }
+.app-uitleg ol { margin: .3rem 0 0; padding-left: 1.2rem; }

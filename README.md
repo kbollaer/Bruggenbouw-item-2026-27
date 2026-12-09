@@ -1,3 +1,16 @@
+# 🌉 Bruggenbouw – het spel
+
+## ▶ [Speel het spel](https://kbollaer.github.io/Bruggenbouw-item-2026-27/)
+
+**Studenten:** klik op de link hierboven of scan de QR-code met de camera van je gsm. Je hoeft niets te installeren.
+Wil je het als app? Tik in het spel op **📲 Zet op je gsm als app**.
+
+<img src="img/app/qr-spel.png" alt="QR-code naar het spel" width="220">
+
+> Open `index.html` niet hier op GitHub: dan zie je enkel de code. Het spel zelf speel je via de link hierboven.
+
+---
+
 # Bruggenbouw – het spel
 
 Leerspel voor het vak Bruggenbouw (UGent), in de stijl van *Dumb Ways to Die*: korte minigames en flashcards na elkaar, steeds sneller, 3 levens.
