@@ -356,3 +356,20 @@ body { background: var(--achtergrond-buiten); font-family: var(--lettertype); }
 .rm-wis { background: #ff8a65; grid-column: span 4; }
 /* Staat er een rekenmachine onder het spel, dan mogen tekeningen iets lager, zodat de tekst groot genoeg blijft op een gsm */
 .veld:has(.rm-vak) > svg { max-height: 18vh; }
+
+/* Stopknop in het spel en het waarschuwingsvenster (de tijd loopt door) */
+.statusbalk .score { margin-left: auto; }
+.stop-knop { flex: 0 0 auto; width: 2rem; height: 2rem; margin-left: .45rem; border-radius: 50%; border: none; background: rgba(255,255,255,.88); color: var(--inkt);
+  font: 900 .95rem/1 var(--lettertype); box-shadow: 0 3px 0 rgba(0,0,0,.22); cursor: pointer; padding: 0; }
+.stop-knop:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.22); }
+.stop-venster { position: absolute; inset: 0; z-index: 60; background: rgba(18,18,28,.55); display: flex; align-items: center; justify-content: center; padding: 1rem;
+  animation: schermIn .2s ease-out backwards; }
+.stop-kaart { background: #fff; color: var(--inkt); border-radius: 1.4rem; padding: 1.1rem 1.2rem 1.2rem; max-width: 22rem; width: 100%; text-align: center; box-shadow: 0 8px 0 rgba(0,0,0,.25);
+  animation: popIn .35s cubic-bezier(.2,1.6,.4,1) both; }
+.stop-kaart h2 { margin: .2rem 0 .3rem; font-size: 1.6rem; font-weight: 900; }
+.stop-kaart p { margin: .2rem 0; }
+.stop-let-op { color: var(--fout); font-weight: 900; }
+.stop-fig { width: 4rem; margin: 0 auto; }
+.stop-kaart .knoppenrij { margin-top: .8rem; }
+.stop-kaart .knop { flex: 1 1 7rem; white-space: nowrap; font-size: .95rem; padding: .6rem .8rem; }
+.stop-ja { background: var(--fout); }

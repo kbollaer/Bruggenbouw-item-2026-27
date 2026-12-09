@@ -41,6 +41,8 @@ Leerspel voor het vak Bruggenbouw (UGent), in de stijl van *Dumb Ways to Die*: k
 | Leven kwijt | een object uit de bruggenbouw valt op een figuurtje (stalen I-ligger, betonnen voorgespannen ligger, stalen kokerligger of prefab brugmoot) |
 | Bouwploeg op een brug | elke game staat de bouwploeg op een willekeurig brugtype uit de cursus (tussenscherm); op het einde stort precies die brug in met de figuurtjes erop (eigen animatie per brugtype; tik om over te slaan), daarna score, jouw brug en wat je nog eens moet herhalen |
 | Rekenmachine | spelletjes waarvan de id in `rekenmachine` in `js/config.js` staat (of met `rekenmachine: true`) krijgen onder het speelveld een rekenmachine (+ − × ÷, eerst × en ÷). Bij elke tik draait ze, verschuift ze of verschaalt ze tussen 0,67 en 1,5 keer, altijd binnen haar eigen vak (`js/rekenmachine.js`) |
+| Spel verlaten | kleine ✕-knop rechtsboven tijdens een spel; vraagt eerst bevestiging (de tijd loopt intussen door) en gaat dan terug naar het menu |
+| Hoofdstukken | verwijzingen in `onderwerp` en `bron` worden altijd getoond als H + Romeins cijfer ("H 20" → "H XX") |
 | Alles op één scherm | is een speelveld, feedback of eindscherm te hoog, dan zoomt het automatisch kleiner (tot 50 %) in plaats van te scrollen; gesleepte stukken en verbindingslijnen blijven kloppen |
 
 ## Mappenstructuur

@@ -107,9 +107,18 @@
         return;
       }
       ids[item.id] = true;
+      romeinseHoofdstukken(item);
       Spel.items.push(item);
     });
   };
+
+  // Verwijzingen naar hoofdstukken altijd als H + Romeins cijfer tonen: "H 20 – ..." en "H20" worden "H XX – ...".
+  // Enkel in het onderwerp en de bron, zodat formules met een grootheid H (bv. "H = 3000 kN") nooit veranderen.
+  function romeinseHoofdstukken(item) {
+    ['onderwerp', 'bron'].forEach(function (k) {
+      if (typeof item[k] === 'string') item[k] = item[k].replace(/\bH\s?(\d{1,2})\b/g, function (m, n) { return 'H ' + naarRomeins(+n); });
+    });
+  }
 
   function controleer(item) {
     if (!item || typeof item !== 'object') return 'geen geldig object';
@@ -456,9 +465,13 @@
     var instrEl = el('p', { class: 'instructie' + (lang(item) ? ' instructie-lang' : ''), text: item.instructie });
     var bedEl = uitlegBediening ? el('p', { class: 'bediening', text: uitlegBediening }) : null;
     var tijdEl = item.geenTimer ? null : el('p', { class: 'tijd-label' });
+    // Kleine stopknop bovenaan: spel verlaten (met waarschuwing; de tijd loopt intussen door)
+    var balk = statusbalk();
+    var stopKnop = el('button', { class: 'stop-knop', type: 'button', 'aria-label': 'Spel verlaten', title: 'Spel verlaten', text: '✕' });
+    balk.appendChild(stopKnop);
     scherm('spel',
       item.geenTimer ? null : el('div', { class: 'timer' }, vulling),
-      statusbalk(),
+      balk,
       instrEl,
       bedEl,
       tijdEl,
@@ -482,6 +495,30 @@
       // info.skip: de speler slaat het spel over (zonder punten, zonder levensverlies)
       setTimeout(function () { if (info && info.skip) { volgendeRonde(); return; } afhandelen(item, !!ok, rest, limiet, info || {}); }, wacht * 1000);
     }
+
+    function afbreken() {   // spel verlaten: alles van dit spel stopzetten zonder afhandeling
+      gemeld = true;
+      cancelAnimationFrame(raf);
+      if (typeof opruim === 'function') { try { opruim(); } catch (e) { console.error(e); } }
+      if (rm) rm.opruim();
+    }
+    stopKnop.addEventListener('click', function () {
+      if (gemeld || app.querySelector('.stop-venster')) return;
+      if (Spel.geluid) Spel.geluid('pop');
+      var nee = el('button', { class: 'knop knop-tweede', type: 'button', text: 'Verder spelen' });
+      var ja = el('button', { class: 'knop stop-ja', type: 'button', text: 'Ja, stoppen' });
+      var venster = el('div', { class: 'stop-venster', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Spel verlaten?' },
+        el('div', { class: 'stop-kaart' },
+          Spel.decor ? Spel.decor.figuur((st.ploeg && st.ploeg[0]) || 'kegel', 'bang', { klasse: 'stop-fig' }) : null,
+          el('h2', { text: 'Spel verlaten?' }),
+          el('p', { text: 'Je score van ' + Spel.getal(st.score, 1) + ' pt gaat verloren.' }),
+          el('p', { class: 'stop-let-op', text: 'Let op: de tijd loopt intussen gewoon door!' }),
+          el('div', { class: 'knoppenrij' }, nee, ja)));
+      nee.addEventListener('click', function () { venster.remove(); });
+      ja.addEventListener('click', function () { afbreken(); startscherm(); });
+      app.appendChild(venster);
+      nee.focus();
+    });
 
     function tik() {
       var verstreken = (performance.now() - t0) / 1000;
