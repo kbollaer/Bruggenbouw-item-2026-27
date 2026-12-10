@@ -255,54 +255,101 @@
   function q(p0, c, p2, t) { var u = 1 - t; return [u * u * p0[0] + 2 * u * t * c[0] + t * t * p2[0], u * u * p0[1] + 2 * u * t * c[1] + t * t * p2[1]]; }
   function lijn(a, b, kleur, w) { return '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="' + kleur + '" stroke-width="' + w + '" stroke-linecap="round"/>'; }
 
+  // Straatlantaarn op het dek (cartoon: paal, arm en lichtgevende kop)
+  function lantaarn(x, dek, kant) {
+    var k = kant || 1;
+    return '<path d="M' + x + ' ' + (dek - 7) + ' V' + (dek - 24) + ' q0 -3 ' + (3 * k) + ' -3 h' + (4 * k) + '" fill="none" stroke="#5d6678" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<ellipse cx="' + (x + 7 * k) + '" cy="' + (dek - 26.2) + '" rx="3.4" ry="1.6" fill="#5d6678"/><ellipse cx="' + (x + 7 * k) + '" cy="' + (dek - 25) + '" rx="2.6" ry="1.1" fill="#fff3b0"/>';
+  }
+  function lantaarns(x0, x1, dek, stap, behalve) {
+    var z = '';
+    for (var x = x0; x <= x1; x += stap) if (!behalve || behalve.every(function (b) { return Math.abs(x - b) > 14; })) z += lantaarn(x, dek, (Math.round(x / stap) % 2) ? 1 : -1);
+    return z;
+  }
+  // Funderingsblok met stootrand in het water
+  function sokkel(x, b) {
+    return '<rect x="' + (x - b / 2) + '" y="236" width="' + b + '" height="14" rx="4" fill="#8a94a6"/><rect x="' + (x - b / 2) + '" y="236" width="' + b + '" height="3" rx="1.5" fill="#a9b2c1"/>';
+  }
+
   var TYPES = {
     tui: function () {
-      var dek = 196, top = 52, s = { dek: dek, achter: '', steun: '', dek_: '' };
-      [250, 550].forEach(function (px, k) {
-        var kab = '';
-        for (var i = 0; i < 9; i++) {
-          var ay = top + 10 + i * 5, d = 26 + i * 22;
-          kab += lijn([px, ay], [px - d, dek], '#ffffff', 1.6) + lijn([px, ay], [px + d, dek], '#ffffff', 1.6);
+      // Tuibrug: slanke naaldpylonen (hoogte boven het dek ≈ 0,3 × hoofdoverspanning, met spits), semi-waaier van 12 tuien per kant
+      // die elkaar nooit kruisen, stalen kokerdek met lantaarns.
+      var dek = 186, top = 96, spits = 70, s = { dek: dek, achter: '', steun: '', dek_: '' };
+      [245, 555].forEach(function (px, k) {
+        var kab = '', n = 12, binnen = k ? -1 : 1;
+        for (var i = 0; i < n; i++) {
+          var ay = top + 4 + (n - 1 - i) * 3.6;
+          var dm = 16 + i * (136 / (n - 1)), dz = 14 + i * (112 / (n - 1));
+          kab += lijn([px, ay], [px + binnen * dm, dek], '#ffffff', 1.3) + lijn([px, ay], [px - binnen * dz, dek], '#ffffff', 1.3);
         }
         s.achter += grp('b-kabel b-kabel-' + (k ? 'r' : 'l'), kab);
         s.steun += grp('b-pyloon b-pyloon-' + (k ? 'r' : 'l'),
-          '<path d="M' + (px - 10) + ' 246 L' + (px - 5) + ' ' + top + ' H' + (px + 5) + ' L' + (px + 10) + ' 246 Z" fill="#eef1f6"/>' +
-          '<path d="M' + px + ' 246 L' + px + ' ' + top + ' H' + (px + 5) + ' L' + (px + 10) + ' 246 Z" fill="#c9d0db"/>' +
-          '<rect x="' + (px - 22) + '" y="240" width="44" height="10" rx="3" fill="#8a94a6"/>' +
-          '<rect class="decor-baken" x="' + (px - 4) + '" y="' + (top - 7) + '" width="8" height="8" rx="2" fill="#ef4b3f"/>', px, 246);
+          sokkel(px, 50) +
+          '<path d="M' + (px - 11) + ' 238 L' + (px - 8) + ' ' + (dek + 12) + ' L' + (px - 6) + ' ' + top + ' L' + (px - 1.6) + ' ' + spits + ' H' + (px + 1.6) + ' L' + (px + 6) + ' ' + top + ' L' + (px + 8) + ' ' + (dek + 12) + ' L' + (px + 11) + ' 238 Z" fill="#f2f4f8"/>' +
+          '<path d="M' + px + ' 238 V' + spits + ' H' + (px + 1.6) + ' L' + (px + 6) + ' ' + top + ' L' + (px + 8) + ' ' + (dek + 12) + ' L' + (px + 11) + ' 238 Z" fill="#d3d9e3"/>' +
+          '<rect x="' + (px - 5.5) + '" y="' + (top + 2) + '" width="11" height="44" rx="2" fill="#c3cad6"/>' +                       // verankeringszone van de tuien
+          '<rect x="' + (px - 18) + '" y="' + (dek + 6) + '" width="36" height="6" rx="1" fill="#b3bbc7"/>' +
+          '<circle class="decor-baken" cx="' + px + '" cy="' + (spits - 2) + '" r="2.6" fill="#ef4b3f"/><circle class="decor-baken" cx="' + px + '" cy="' + (top + 20) + '" r="1.8" fill="#ef4b3f"/>', px, 246);
       });
-      s.steun += pijler(110, dek + 12, 12) + pijler(690, dek + 12, 12);
-      s.dek_ = grp('b-dek b-dek-l', dekband(0, 400, dek) + leuning(0, 400, dek), 250, dek) + grp('b-dek b-dek-r', dekband(400, 800, dek) + leuning(400, 800, dek), 550, dek);
+      s.steun += pijler(117, dek + 12, 16) + pijler(683, dek + 12, 16) + pijler(172, dek + 12, 10) + pijler(628, dek + 12, 10);
+      function dekdeel(x0, x1) {
+        return '<rect x="' + x0 + '" y="' + dek + '" width="' + (x1 - x0) + '" height="4" fill="' + GRIJS + '"/>' +
+          '<rect x="' + x0 + '" y="' + (dek + 4) + '" width="' + (x1 - x0) + '" height="7" fill="#eef1f6"/>' +
+          '<rect x="' + x0 + '" y="' + (dek + 6) + '" width="' + (x1 - x0) + '" height="1.6" fill="#2f80ed"/>' +
+          '<rect x="' + x0 + '" y="' + (dek + 11) + '" width="' + (x1 - x0) + '" height="3" fill="#a9b2c1"/>';
+      }
+      s.dek_ = grp('b-dek b-dek-l', dekdeel(0, 400) + leuning(0, 400, dek) + lantaarns(20, 399, dek, 46, [245]), 245, dek) +
+        grp('b-dek b-dek-r', dekdeel(400, 800) + leuning(400, 800, dek) + lantaarns(434, 800, dek, 46, [555]), 555, dek);
       return s;
     },
     hang: function () {
-      var dek = 200, s = { dek: dek, achter: '', steun: '', dek_: '' };
-      var T1 = [190, 36], T2 = [610, 36], C = [400, 330], kab = '';
-      kab += '<path d="M0 150 Q100 96 190 36 Q400 330 610 36 Q700 96 800 150" fill="none" stroke="#e8453c" stroke-width="4"/>';
-      for (var x = 206; x < 600; x += 18) { var t = (x - 190) / 420, y = q(T1, C, T2, t)[1]; kab += lijn([x, y], [x, dek], '#e8453c', 1.2); }
+      // Hangbrug in art-deco-stijl: getrapte torens met verticale groeven en luchtvaartlichten, hoofdkabel met een (voor het cartoon-effect overdreven) pijl ≈ 1/5 van de overspanning,
+      // opgehangen zijoverspanningen, massieve verankeringsblokken, oranje stalen verstijvingsligger met lantaarns, hoog boven het water voor de scheepvaart.
+      var dek = 150, s = { dek: dek, achter: '', steun: '', dek_: '' };
+      var ROOD = '#e2482f', SCHADUW = '#bb3a25', DONKER = '#93301f';
+      var TL = [245, 80], TR = [555, 80], C = [400, 208], AL = [56, dek - 6], AR = [744, dek - 6], CL = [160, dek - 8], CR = [640, dek - 8];
+      var pad = 'M' + AL[0] + ' ' + AL[1] + ' Q' + CL[0] + ' ' + CL[1] + ' ' + TL[0] + ' ' + TL[1] + ' Q' + C[0] + ' ' + C[1] + ' ' + TR[0] + ' ' + TR[1] + ' Q' + CR[0] + ' ' + CR[1] + ' ' + AR[0] + ' ' + AR[1];
+      function hangers(p0, c, p2, x0, x1, stap) {
+        var h = '';
+        for (var t = 0; t <= 1.0001; t += 0.004) {
+          var p = q(p0, c, p2, t);
+          if (p[0] >= x0 && p[0] <= x1 && Math.abs((p[0] - x0) % stap) < 2.2 && p[1] < dek - 3) { h += lijn(p, [p[0], dek], SCHADUW, 1); x0 = p[0] + stap - 2.2; }
+        }
+        return h;
+      }
+      var kab = hangers(TL, C, TR, 254, 546, 9) + hangers(AL, CL, TL, 74, 236, 9) + hangers(TR, CR, AR, 564, 726, 9) +
+        '<path d="' + pad + '" fill="none" stroke="' + ROOD + '" stroke-width="4.5"/><path d="' + pad + '" fill="none" stroke="#ff8a6e" stroke-width="1.2" transform="translate(0,-1.2)"/>';
       s.achter = grp('b-kabel', kab);
-      [190, 610].forEach(function (px, k) {
-        s.steun += grp('b-toren b-toren-' + (k ? 'r' : 'l'),
-          '<path d="M' + (px - 11) + ' 248 L' + (px - 7) + ' 30 H' + (px + 7) + ' L' + (px + 11) + ' 248 Z" fill="#e8453c"/>' +
-          '<path d="M' + px + ' 248 L' + px + ' 30 H' + (px + 7) + ' L' + (px + 11) + ' 248 Z" fill="#c8362c"/>' +
-          '<rect x="' + (px - 10) + '" y="70" width="20" height="6" fill="#ff8a80"/><rect x="' + (px - 10) + '" y="130" width="20" height="6" fill="#ff8a80"/>' +
-          '<rect x="' + (px - 24) + '" y="240" width="48" height="10" rx="3" fill="#8a94a6"/>', px, 248);
+      [245, 555].forEach(function (px, k) {
+        var trap = [[250, dek + 26, 22], [dek + 26, dek - 22, 18], [dek - 22, 96, 15], [96, 76, 12]], z = sokkel(px, 52);
+        trap.forEach(function (t) {
+          z += '<rect x="' + (px - t[2] / 2) + '" y="' + t[1] + '" width="' + t[2] + '" height="' + (t[0] - t[1]) + '" fill="' + ROOD + '"/>' +
+            '<rect x="' + px + '" y="' + t[1] + '" width="' + (t[2] / 2) + '" height="' + (t[0] - t[1]) + '" fill="' + SCHADUW + '"/>' +
+            '<rect x="' + (px - t[2] / 2 - 1) + '" y="' + t[1] + '" width="' + (t[2] + 2) + '" height="2.4" fill="' + DONKER + '"/>';
+        });
+        z += '<path d="M' + (px - 4) + ' ' + (dek - 4) + ' V98 M' + (px - 7) + ' ' + (dek - 4) + ' V' + (dek - 24) + '" stroke="#ff8a6e" stroke-width="1" opacity=".8"/>' +   // art-deco-groeven
+          '<rect x="' + (px - 9) + '" y="' + (dek - 30) + '" width="18" height="3" fill="' + DONKER + '"/><rect x="' + (px - 8) + '" y="' + (dek - 60) + '" width="16" height="3" fill="' + DONKER + '"/>' +
+          '<rect x="' + (px - 7) + '" y="72" width="14" height="5" rx="2" fill="' + DONKER + '"/>' +                                   // zadel
+          '<circle class="decor-baken" cx="' + px + '" cy="69" r="2.6" fill="#ef4b3f"/>';
+        s.steun += grp('b-toren b-toren-' + (k ? 'r' : 'l'), z, px, 248);
       });
-      // Stalen verstijvingsligger (vakwerk met stijlen en diagonalen) onder een betonnen rijvloer: open, je ziet de lucht erdoor
+      // verankeringsblokken bovenop de landhoofden: daar verdwijnen de hoofdkabels in de grond
+      s.steun += '<path d="M22 ' + (dek + 8) + ' V' + (dek - 12) + ' L34 ' + (dek - 16) + ' H62 V' + (dek + 8) + ' Z" fill="#c9ced8"/><path d="M48 ' + (dek + 8) + ' V' + (dek - 16) + ' H62 V' + (dek + 8) + ' Z" fill="#000" opacity=".08"/>' +
+        '<path d="M778 ' + (dek + 8) + ' V' + (dek - 12) + ' L766 ' + (dek - 16) + ' H738 V' + (dek + 8) + ' Z" fill="#c9ced8"/><path d="M752 ' + (dek + 8) + ' V' + (dek - 16) + ' H738 V' + (dek + 8) + ' Z" fill="#000" opacity=".08"/>';
       function vakwerkband(x0, x1) {
-        var o = dek + 7, u = dek + 21, stijl = '', diag = '';
-        for (var x = x0, i = 0; x < x1; x += 12, i++) {
+        var o = dek + 7, u = dek + 20, stijl = '', diag = '';
+        for (var x = x0, i = 0; x < x1; x += 11, i++) {
           stijl += 'M' + x + ' ' + o + ' V' + u + ' ';
-          diag += i % 2 ? 'M' + x + ' ' + o + ' L' + (x + 12) + ' ' + u + ' ' : 'M' + x + ' ' + u + ' L' + (x + 12) + ' ' + o + ' ';
+          diag += i % 2 ? 'M' + x + ' ' + o + ' L' + (x + 11) + ' ' + u + ' ' : 'M' + x + ' ' + u + ' L' + (x + 11) + ' ' + o + ' ';
         }
         return '<rect x="' + x0 + '" y="' + dek + '" width="' + (x1 - x0) + '" height="4" fill="' + GRIJS + '"/>' +
           '<rect x="' + x0 + '" y="' + (dek + 4) + '" width="' + (x1 - x0) + '" height="3" fill="#c9ced8"/>' +
-          '<path d="' + diag + '" fill="none" stroke="#8a94a6" stroke-width="1.3"/>' +
-          '<path d="' + stijl + '" fill="none" stroke="#6b7487" stroke-width="1.5"/>' +
-          '<rect x="' + x0 + '" y="' + o + '" width="' + (x1 - x0) + '" height="2" fill="#5d6678"/>' +
-          '<rect x="' + x0 + '" y="' + (u - 1) + '" width="' + (x1 - x0) + '" height="2.4" fill="#4a5163"/>';
+          '<path d="' + diag + '" fill="none" stroke="' + SCHADUW + '" stroke-width="1.3"/><path d="' + stijl + '" fill="none" stroke="' + ROOD + '" stroke-width="1.5"/>' +
+          '<rect x="' + x0 + '" y="' + o + '" width="' + (x1 - x0) + '" height="2" fill="' + ROOD + '"/><rect x="' + x0 + '" y="' + (u - 1) + '" width="' + (x1 - x0) + '" height="2.6" fill="' + DONKER + '"/>';
       }
-      s.dek_ = grp('b-dek b-dek-l', vakwerkband(0, 400) + leuning(0, 400, dek), 190, dek) + grp('b-dek b-dek-r', vakwerkband(400, 800) + leuning(400, 800, dek), 610, dek);
+      s.dek_ = grp('b-dek b-dek-l', vakwerkband(0, 400) + leuning(0, 400, dek) + lantaarns(30, 399, dek, 38, [245]), 245, dek) +
+        grp('b-dek b-dek-r', vakwerkband(400, 800) + leuning(400, 800, dek) + lantaarns(420, 800, dek, 38, [555]), 555, dek);
       return s;
     },
     boog: function () {
@@ -350,20 +397,40 @@
       return s;
     },
     vakwerk: function () {
-      var dek = 196, H = 58, s = { dek: dek, achter: '', steun: pijler(270, dek + 12, 22) + pijler(530, dek + 12, 22), dek_: '' };
-      function vakwerk(a, b, x0, x1) {   // Warren-vakwerk van a tot b, enkel getekend tussen x0 en x1
-        var n = Math.round((b - a) / 40), w = (b - a) / n, z = '';
-        function in_(x) { return x >= x0 - 0.1 && x <= x1 + 0.1; }
-        for (var i = 0; i < n; i++) {
-          var b0 = [a + i * w, dek + 2], b1 = [a + (i + 1) * w, dek + 2], tp = [a + (i + 0.5) * w, dek - H];
-          if (in_(tp[0])) { z += lijn(b0, tp, '#2f8f6b', 3) + lijn(tp, b1, '#2f8f6b', 3); if (i < n - 1 && in_(tp[0] + w)) z += lijn(tp, [tp[0] + w, dek - H], '#2f8f6b', 5); }
-        }
-        return z;
+      // Drie Parker-vakwerkliggers (veelhoekige bovenrand, hoger in het midden) met knoopplaten, schuine eindportalen
+      // en opleggingen op natuurstenen pijlers met ijsbrekers.
+      var dek = 190, Hr = 24, Hm = 50, S = [60, 286, 514, 740];
+      var s = { dek: dek, achter: '', steun: '', dek_: '' };
+      var GROEN = '#2f9a72', DONKER = '#1f6e51', PLAAT = '#175640';
+      function steenpijler(x) {
+        var z = '<path d="M' + (x - 15) + ' ' + (dek + 14) + ' H' + (x + 15) + ' V244 H' + (x - 15) + ' Z" fill="#d9c9a3"/><path d="M' + x + ' ' + (dek + 14) + ' H' + (x + 15) + ' V244 H' + x + ' Z" fill="#c4b289"/>' +
+          '<rect x="' + (x - 18) + '" y="' + (dek + 11) + '" width="36" height="5" fill="#bfae86"/>';
+        for (var y = dek + 22; y < 244; y += 8) z += '<line x1="' + (x - 15) + '" y1="' + y + '" x2="' + (x + 15) + '" y2="' + y + '" stroke="#b09d74" stroke-width=".8"/>';
+        return z + sokkel(x, 40);
       }
-      s.dek_ += grp('b-span b-span-1', dekband(0, 270, dek, '#2f8f6b') + vakwerk(40, 270, 0, 270) + leuning(0, 270, dek), 270, dek);
-      s.dek_ += grp('b-span b-span-2l', dekband(270, 400, dek, '#2f8f6b') + vakwerk(270, 530, 270, 400) + leuning(270, 400, dek), 270, dek);
-      s.dek_ += grp('b-span b-span-2r', dekband(400, 530, dek, '#2f8f6b') + vakwerk(270, 530, 400, 530) + leuning(400, 530, dek), 530, dek);
-      s.dek_ += grp('b-span b-span-3', dekband(530, 800, dek, '#2f8f6b') + vakwerk(530, 760, 530, 800) + leuning(530, 800, dek), 530, dek);
+      function oplegging(x) { return '<path d="M' + (x - 5) + ' ' + (dek + 13) + ' L' + x + ' ' + (dek + 8) + ' L' + (x + 5) + ' ' + (dek + 13) + ' Z" fill="#4a5163"/>'; }
+      s.steun = steenpijler(286) + steenpijler(514) + oplegging(64) + oplegging(280) + oplegging(292) + oplegging(508) + oplegging(520) + oplegging(736);
+      function vakwerk(a, b, x0, x1) {
+        var n = 8, w = (b - a) / n, o = dek + 8, z = '', knopen = '';
+        function hoog(i) { var r = (i * w) / (b - a) * 2 - 1; return dek - (Hr + (Hm - Hr) * (1 - r * r)); }   // parabolische bovenrand
+        function in_(p, r) { return Math.min(p[0], r[0]) >= x0 - 0.1 && Math.max(p[0], r[0]) <= x1 + 0.1; }
+        function m(p, r, k, d) { if (in_(p, r)) z += lijn(p, r, k, d); }
+        function knoop(p) { if (p[0] >= x0 - 0.1 && p[0] <= x1 + 0.1) knopen += '<rect x="' + (p[0] - 3) + '" y="' + (p[1] - 3) + '" width="6" height="6" rx="1" fill="' + PLAAT + '"/>'; }
+        for (var i = 1; i < n; i++) m([a + i * w, o], [a + i * w, hoog(i)], GROEN, 2.4);                                      // stijlen
+        for (i = 1; i < n - 1; i++) {                                                                                         // diagonalen (Pratt)
+          if (i < n / 2) m([a + i * w, hoog(i)], [a + (i + 1) * w, o], GROEN, 2.2); else m([a + (i + 1) * w, hoog(i + 1)], [a + i * w, o], GROEN, 2.2);
+        }
+        for (i = 0; i < n; i++) m([a + i * w, o], [a + (i + 1) * w, o], DONKER, 4.5);                                        // onderrand
+        for (i = 1; i < n - 1; i++) m([a + i * w, hoog(i)], [a + (i + 1) * w, hoog(i + 1)], DONKER, 5);                      // bovenrand
+        m([a, o], [a + w, hoog(1)], DONKER, 5.5); m([b, o], [b - w, hoog(n - 1)], DONKER, 5.5);                              // eindportalen
+        for (i = 1; i < n; i++) { knoop([a + i * w, hoog(i)]); knoop([a + i * w, o]); }
+        return z + knopen;
+      }
+      function rijvloer(x0, x1) { return '<rect x="' + x0 + '" y="' + dek + '" width="' + (x1 - x0) + '" height="4" fill="' + GRIJS + '"/><rect x="' + x0 + '" y="' + (dek + 4) + '" width="' + (x1 - x0) + '" height="5" fill="#9aa3b2"/>'; }
+      s.dek_ += grp('b-span b-span-1', rijvloer(0, 284) + vakwerk(S[0], S[1] - 6, 0, 284) + leuning(0, 284, dek), 286, dek);
+      s.dek_ += grp('b-span b-span-2l', rijvloer(288, 400) + vakwerk(S[1] + 6, S[2] - 6, 288, 400) + leuning(288, 400, dek), 288, dek);
+      s.dek_ += grp('b-span b-span-2r', rijvloer(400, 512) + vakwerk(S[1] + 6, S[2] - 6, 400, 512) + leuning(400, 512, dek), 512, dek);
+      s.dek_ += grp('b-span b-span-3', rijvloer(516, 800) + vakwerk(S[2] + 6, S[3], 516, 800) + leuning(516, 800, dek), 514, dek);
       return s;
     },
     balk: function () {
@@ -374,44 +441,100 @@
       var grenzen = [0, 160, 320, 480, 640, 800];
       for (var i = 0; i < 5; i++) {
         var a = grenzen[i], b = grenzen[i + 1];
-        s.dek_ += grp('b-ligger b-ligger-' + i, dekband(a + 1, b - 1, dek, '#c9d0db', 12) + '<rect x="' + (a + 1) + '" y="' + (dek + 13) + '" width="' + (b - a - 2) + '" height="3" fill="#9aa3b2"/>' + leuning(a, b, dek),
+        s.dek_ += grp('b-ligger b-ligger-' + i, dekband(a + 1, b - 1, dek, '#c9d0db', 12) + '<rect x="' + (a + 1) + '" y="' + (dek + 13) + '" width="' + (b - a - 2) + '" height="3" fill="#9aa3b2"/>' + leuning(a, b, dek) + lantaarn(a + 80, dek, i % 2 ? 1 : -1),
           i < 2 ? a : (i > 2 ? b : a), dek);
       }
       return s;
     },
     koker: function () {
-      var dek = 176, s = { dek: dek, achter: '', steun: pijler(250, dek + 30, 34) + pijler(550, dek + 30, 34), dek_: '' };
+      // Hoge viaductbrug: voorgespannen kokerligger in vrije uitbouw (L/17 boven de pijlers, L/40 in het midden),
+      // overstekende dekplaat met schaduw, ranke taps toelopende dubbele pijlerwanden, lantaarns.
+      var dek = 158, s = { dek: dek, achter: '', steun: '', dek_: '' };
+      [250, 550].forEach(function (x) {
+        s.steun += '<path d="M' + (x - 13) + ' ' + (dek + 22) + ' H' + (x - 5) + ' L' + (x - 4) + ' 238 H' + (x - 16) + ' Z" fill="#dfe3ea"/>' +
+          '<path d="M' + (x + 5) + ' ' + (dek + 22) + ' H' + (x + 13) + ' L' + (x + 16) + ' 238 H' + (x + 4) + ' Z" fill="#b8c0cc"/>' +
+          '<rect x="' + (x - 15) + '" y="' + (dek + 22) + '" width="30" height="3" fill="#a9b2c1"/>' + sokkel(x, 46);
+      });
+      [124, 676].forEach(function (x) {
+        s.steun += '<path d="M' + (x - 5) + ' ' + (dek + 13) + ' H' + (x + 5) + ' L' + (x + 7) + ' 238 H' + (x - 7) + ' Z" fill="#d3d8e0"/><path d="M' + x + ' ' + (dek + 13) + ' H' + (x + 5) + ' L' + (x + 7) + ' 238 H' + x + ' Z" fill="#b8c0cc"/>';
+      });
       function helft(x0, x1, p) {
         var pts = [];
-        for (var x = x0; x <= x1; x += 10) { var r = Math.max(0, 1 - Math.abs(x - p) / 150); pts.push([x, dek + 4 + 12 + 40 * r * r]); }
-        var d = 'M' + x0 + ' ' + (dek + 4) + ' L' + x1 + ' ' + (dek + 4) + ' ' + pts.slice().reverse().map(function (q) { return 'L' + q[0] + ' ' + q[1].toFixed(1); }).join(' ') + ' Z';
-        return '<rect x="' + x0 + '" y="' + dek + '" width="' + (x1 - x0) + '" height="4" fill="' + GRIJS + '"/><path d="' + d + '" fill="#d3d8e0"/>' +
-          '<path d="' + pts.map(function (q, i) { return (i ? 'L' : 'M') + q[0] + ' ' + (q[1] - 3).toFixed(1); }).join(' ') + '" fill="none" stroke="#aab2bf" stroke-width="2"/>' + leuning(x0, x1, dek);
+        for (var x = x0; x <= x1; x += 5) { var r = Math.max(0, 1 - Math.abs(x - p) / 150); pts.push([x, dek + 9 + 7 + 14 * r * r]); }
+        var d = 'M' + x0 + ' ' + (dek + 9) + ' L' + x1 + ' ' + (dek + 9) + ' ' + pts.slice().reverse().map(function (q) { return 'L' + q[0] + ' ' + q[1].toFixed(1); }).join(' ') + ' Z';
+        return '<rect x="' + x0 + '" y="' + dek + '" width="' + (x1 - x0) + '" height="4" fill="' + GRIJS + '"/>' +
+          '<rect x="' + x0 + '" y="' + (dek + 4) + '" width="' + (x1 - x0) + '" height="4" fill="#f4f6f9"/>' +                                    // witte randbalk
+          '<rect x="' + x0 + '" y="' + (dek + 8) + '" width="' + (x1 - x0) + '" height="2" fill="#8a94a6"/>' +                                    // schaduw onder de overstekende dekplaat
+          '<path d="' + d + '" fill="#d3d8e0"/>' +
+          '<path d="' + pts.map(function (q, i) { return (i ? 'L' : 'M') + q[0] + ' ' + (q[1] - 1.5).toFixed(1); }).join(' ') + '" fill="none" stroke="#aab2bf" stroke-width="3"/>' +
+          leuning(x0, x1, dek);
       }
-      s.dek_ = grp('b-dek b-dek-l', helft(0, 400, 250), 250, dek) + grp('b-dek b-dek-r', helft(400, 800, 550), 550, dek);
+      s.dek_ = grp('b-dek b-dek-l', helft(0, 400, 250) + lantaarns(26, 399, dek, 50), 250, dek) + grp('b-dek b-dek-r', helft(400, 800, 550) + lantaarns(426, 800, dek, 50), 550, dek);
       return s;
     },
     ophaal: function () {
-      var dek = 200, s = { dek: dek, achter: '', steun: '', dek_: '', geenAutos: true };
+      // Dubbele basculebrug: stalen kleppen (dieper bij de draaias) met rood-witte waarschuwingsstrepen aan de punt, tegengewicht dat in de kelder
+      // zakt, brede basculepijlers met een hoge bedieningstoren en een machinehuis, slagbomen, verkeerslichten en lantaarns.
+      var dek = 196, s = { dek: dek, achter: '', steun: '', dek_: '', geenAutos: true };
       s.steun += pijler(150, dek + 12, 14) + pijler(650, dek + 12, 14);
-      s.steun += '<rect x="288" y="' + (dek + 10) + '" width="48" height="' + (246 - dek - 10) + '" fill="#b3bbc7"/><rect x="464" y="' + (dek + 10) + '" width="48" height="' + (246 - dek - 10) + '" fill="#b3bbc7"/>';
-      s.steun += '<rect x="292" y="' + (dek - 34) + '" width="30" height="27" fill="#ffffff"/><path d="M288 ' + (dek - 34) + ' L307 ' + (dek - 48) + ' L326 ' + (dek - 34) + ' Z" fill="#ef4b3f"/><rect x="298" y="' + (dek - 28) + '" width="18" height="8" fill="#bfe8ff"/>';
-      // zeilboot: vaart van achter de brug door de opening naar voor de brug (twee kopieën: achter en voor het dek)
+      [[274, 336], [464, 526]].forEach(function (k) {
+        s.steun += '<rect x="' + k[0] + '" y="' + (dek + 8) + '" width="' + (k[1] - k[0]) + '" height="' + (240 - dek - 8) + '" fill="#d3d8e0"/>' +
+          '<rect x="' + ((k[0] + k[1]) / 2) + '" y="' + (dek + 8) + '" width="' + ((k[1] - k[0]) / 2) + '" height="' + (240 - dek - 8) + '" fill="#000" opacity=".07"/>' +
+          '<rect x="' + (k[0] + (k[0] < 400 ? 36 : 4)) + '" y="' + (dek + 12) + '" width="22" height="24" fill="#8a94a6"/>' + sokkel((k[0] + k[1]) / 2, 70);
+      });
+      // bedieningstoren (links) en machinehuis (rechts): staan vóór het dek op een console die uit de basculepijler steekt
+      var D = '#9c5640', B = '#b5654a';
+      var toren = '<path d="M272 ' + (dek + 12) + ' H312 V' + (dek + 17) + ' H300 L292 ' + (dek + 30) + ' H286 L282 ' + (dek + 17) + ' H272 Z" fill="#8a94a6"/>' +
+        '<rect x="278" y="' + (dek - 52) + '" width="28" height="64" fill="' + B + '"/><rect x="292" y="' + (dek - 52) + '" width="14" height="64" fill="' + D + '"/>' +
+        '<g fill="#e9d7c9">' + [0, 1, 2, 3, 4, 5].map(function (r) { return '<rect x="278" y="' + (dek - 46 + r * 10) + '" width="28" height="1"/>'; }).join('') + '</g>' +
+        '<rect x="287" y="' + (dek - 4) + '" width="10" height="16" rx="1" fill="#5d3a2c"/>' +
+        '<rect x="275" y="' + (dek - 70) + '" width="34" height="18" rx="2" fill="#f4f1ea"/><rect x="278" y="' + (dek - 66) + '" width="28" height="9" fill="#7fc8f0"/>' +
+        '<path d="M272 ' + (dek - 70) + ' L292 ' + (dek - 84) + ' L312 ' + (dek - 70) + ' Z" fill="#3d5a80"/>' +
+        '<line x1="292" y1="' + (dek - 84) + '" x2="292" y2="' + (dek - 98) + '" stroke="#4a5163" stroke-width="1.4"/><path d="M292 ' + (dek - 98) + ' l12 3 l-12 3 z" fill="#ef4b3f"/>';
+      var machinehuis = '<path d="M488 ' + (dek + 12) + ' H526 V' + (dek + 17) + ' H516 L508 ' + (dek + 28) + ' H502 L498 ' + (dek + 17) + ' H488 Z" fill="#8a94a6"/>' +
+        '<rect x="493" y="' + (dek - 22) + '" width="28" height="34" fill="' + B + '"/><rect x="507" y="' + (dek - 22) + '" width="14" height="34" fill="' + D + '"/>' +
+        '<path d="M490 ' + (dek - 22) + ' L507 ' + (dek - 33) + ' L524 ' + (dek - 22) + ' Z" fill="#3d5a80"/><rect x="497" y="' + (dek - 16) + '" width="8" height="6" fill="#7fc8f0"/>' +
+        '<rect x="509" y="' + (dek - 2) + '" width="8" height="14" rx="1" fill="#5d3a2c"/>';
+      // slagbomen en verkeerslichten
+      [[262, 1], [538, -1]].forEach(function (b) {
+        var x = b[0];
+        s.steun += '<rect x="' + (x - 1.5) + '" y="' + (dek - 20) + '" width="3" height="20" fill="#4a5163"/><rect x="' + (x - 3) + '" y="' + (dek - 30) + '" width="6" height="11" rx="1.5" fill="#2b3040"/>' +
+          '<circle class="decor-baken" cx="' + x + '" cy="' + (dek - 27) + '" r="1.8" fill="#ef4b3f"/><circle class="decor-baken" cx="' + x + '" cy="' + (dek - 22) + '" r="1.8" fill="#ef4b3f" style="animation-delay:.5s"/>' +
+          '<rect x="' + (x + (b[1] > 0 ? 3 : -27)) + '" y="' + (dek - 10) + '" width="24" height="2.6" fill="#ffffff"/>' +
+          [0, 8, 16].map(function (o) { return '<rect x="' + (x + (b[1] > 0 ? 5 + o : -25 + o)) + '" y="' + (dek - 10) + '" width="4" height="2.6" fill="#ef4b3f"/>'; }).join('');
+      });
       var boot = '<g transform="translate(-35,-14)"><path d="M0 0 H70 L60 14 H8 Z" fill="#ffffff"/><rect x="18" y="-12" width="26" height="12" fill="#ffc21a"/><line x1="34" y1="-12" x2="34" y2="-78" stroke="#4a5163" stroke-width="2.5"/><path d="M36 -74 L64 -20 H36 Z" fill="#ff7a1a"/></g>';
       s.boot = '<g class="b-boot b-boot-achter">' + boot + '</g>';
       s.bootVoor = '<g class="b-boot b-boot-voor">' + boot + '</g>';
-      s.dek_ = grp('b-dek b-dek-l', dekband(0, 336, dek) + leuning(0, 336, dek), 150, dek) + grp('b-dek b-dek-r', dekband(464, 800, dek) + leuning(464, 800, dek), 650, dek) +
-        grp('b-klep b-klep-l', dekband(336, 399, dek, '#ffc21a') + leuning(336, 399, dek) + '<rect x="326" y="' + (dek + 4) + '" width="14" height="22" fill="#6b7487"/>', 336, dek + 6) +
-        grp('b-klep b-klep-r', dekband(401, 464, dek, '#ffc21a') + leuning(401, 464, dek) + '<rect x="460" y="' + (dek + 4) + '" width="14" height="22" fill="#6b7487"/>', 464, dek + 6);
+      function vast(x0, x1) { return '<rect x="' + x0 + '" y="' + dek + '" width="' + (x1 - x0) + '" height="4" fill="' + GRIJS + '"/><rect x="' + x0 + '" y="' + (dek + 4) + '" width="' + (x1 - x0) + '" height="8" fill="#d3d8e0"/>'; }
+      function klep(x0, x1, as) {
+        var l = as === x0, punt = l ? x1 : x0, achter = l ? as - 20 : as, strepen = '';
+        for (var i = 0; i < 4; i++) strepen += '<rect x="' + (l ? punt - 4 - i * 4 : punt + i * 4) + '" y="' + (dek + 4) + '" width="2" height="5" fill="' + (i % 2 ? '#ffffff' : '#ef4b3f') + '"/>';
+        return '<rect x="' + x0 + '" y="' + dek + '" width="' + (x1 - x0) + '" height="4" fill="' + GRIJS + '"/>' +
+          '<path d="M' + as + ' ' + (dek + 4) + ' L' + punt + ' ' + (dek + 4) + ' L' + punt + ' ' + (dek + 9) + ' L' + as + ' ' + (dek + 15) + ' Z" fill="#3f6ea3"/>' +
+          '<path d="M' + as + ' ' + (dek + 12) + ' L' + punt + ' ' + (dek + 8) + '" stroke="#2c5482" stroke-width="1.4"/>' + strepen +
+          '<rect x="' + achter + '" y="' + (dek + 4) + '" width="20" height="20" fill="#6b7487"/>' +
+          '<circle cx="' + as + '" cy="' + (dek + 8) + '" r="3.2" fill="#2b3040"/>' +
+          '<circle class="decor-baken" cx="' + punt + '" cy="' + (dek - 8) + '" r="1.6" fill="#ef4b3f"/>';
+      }
+      s.dek_ = grp('b-dek b-dek-l', vast(0, 336) + leuning(0, 336, dek) + lantaarns(40, 250, dek, 52) + toren, 150, dek) +
+        grp('b-dek b-dek-r', vast(464, 800) + leuning(464, 800, dek) + lantaarns(552, 790, dek, 52) + machinehuis, 650, dek) +
+        grp('b-klep b-klep-l', klep(336, 399, 336) + leuning(336, 399, dek), 336, dek + 8) +
+        grp('b-klep b-klep-r', klep(401, 464, 464) + leuning(401, 464, dek), 464, dek + 8);
       return s;
     }
   };
 
+  var KADERS = { tui: [195, 605], hang: [195, 605], boog: [150, 650], boogboven: [60, 740], vakwerk: [250, 550], koker: [205, 595], ophaal: [240, 560], balk: [140, 660] };
   function brug(type, opties) {
     opties = opties || {};
     if (!TYPES[type]) type = 'tui';
     var b = TYPES[type](), dek = b.dek, s = [];
-    s.push('<svg class="decor-brug brug-' + type + (opties.instort ? ' instort' : '') + '" xmlns="' + NS + '" viewBox="' + (opties.uitsnede || '0 0 800 300') + '" preserveAspectRatio="' + (opties.passend || 'xMidYMax slice') + '" style="--dek:' + (dek + 1) + 'px" aria-hidden="true">');
+    // Zonder eigen uitsnede (startscherm): kader rond de hele brug, zodat pylonen en torens ook op een smalle gsm volledig in beeld staan;
+    // op een breed scherm komt er gewoon meer landschap naast.
+    var kader = KADERS[type] || [0, 800];
+    var vb = opties.uitsnede || (kader[0] + ' 30 ' + (kader[1] - kader[0]) + ' 270');
+    s.push('<svg class="decor-brug brug-' + type + (opties.instort ? ' instort' : '') + '" xmlns="' + NS + '" viewBox="' + vb + '" preserveAspectRatio="' + (opties.passend || 'xMidYMax meet') + '" style="--dek:' + (dek + 1) + 'px" aria-hidden="true">');
     s.push(landschap());
     s.push(aanloop(dek));
     if (!b.geenOevers) s.push(oevers(dek));
@@ -425,6 +548,8 @@
     if (b.boot && opties.autos) s.push(b.boot);
     s.push(b.steun);
     s.push(b.dek_);
+    if (!opties.instort) s.push('<g class="b-spiegel" opacity=".16" clip-path="url(#water-' + type + ')" transform="matrix(1 0 0 -1 0 466)">' + (b.achter + b.steun + b.dek_).replace(/class="[^"]*"/g, '') + '</g>' +
+      '<clipPath id="water-' + type + '"><rect x="-700" y="0" width="2200" height="232"/></clipPath>');
     if (b.bootVoor && opties.autos) s.push(b.bootVoor);
     s.push('<rect class="b-dekmarker" x="390" y="' + dek + '" width="20" height="1" fill="none"/>');
     if (autos) {
