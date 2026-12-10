@@ -502,24 +502,27 @@
           '<rect x="' + (x + (b[1] > 0 ? 3 : -27)) + '" y="' + (dek - 10) + '" width="24" height="2.6" fill="#ffffff"/>' +
           [0, 8, 16].map(function (o) { return '<rect x="' + (x + (b[1] > 0 ? 5 + o : -25 + o)) + '" y="' + (dek - 10) + '" width="4" height="2.6" fill="#ef4b3f"/>'; }).join('');
       });
-      // Zeilboot (waterlijn op y = 0): romp met streep en patrijspoorten, kajuit, grootzeil en fok, wimpel; boeggolf, kielzog en zachte weerspiegeling
-      var schip = '<path d="M-38 -13 H40 Q36 -1 27 0 H-29 Q-35 -4 -38 -13 Z" fill="#ffffff"/>' +
-        '<path d="M-37 -10 H39 L38.2 -7.5 H-36 Z" fill="#ef4b3f"/><path d="M-31 -2 H31 Q29 0 27 0 H-29 Z" fill="#2f5f8f"/>' +
-        '<circle cx="-18" cy="-4.5" r="1.4" fill="#7fc8f0"/><circle cx="-10" cy="-4.5" r="1.4" fill="#7fc8f0"/><circle cx="-2" cy="-4.5" r="1.4" fill="#7fc8f0"/>' +
-        '<rect x="-16" y="-22" width="24" height="9" rx="2" fill="#f4f1ea"/><rect x="-13" y="-20" width="7" height="4" rx="1" fill="#7fc8f0"/><rect x="-3" y="-20" width="7" height="4" rx="1" fill="#7fc8f0"/>' +
-        '<path d="M-18 -22 H10 L8 -24 H-16 Z" fill="#c9ced8"/>' +
-        '<line x1="2" y1="-22" x2="2" y2="-88" stroke="#4a5163" stroke-width="2.2"/><line x1="2" y1="-26" x2="34" y2="-26" stroke="#4a5163" stroke-width="1.8"/>' +
-        '<path d="M4 -85 Q24 -56 33 -28 H4 Z" fill="#ffffff"/><path d="M4 -85 Q24 -56 33 -28" fill="none" stroke="#d3d9e3" stroke-width="1.2"/>' +
-        '<path d="M7 -70 Q14 -60 19 -48" fill="none" stroke="#e6ebf2" stroke-width="1"/>' +
-        '<path d="M0 -82 Q-16 -50 -34 -14 H0 Z" fill="#ff9f1c"/><path d="M0 -82 Q-16 -50 -34 -14" fill="none" stroke="#e07f00" stroke-width="1"/>' +
-        '<path class="boot-wimpel" d="M2 -88 l11 3 l-11 3 z" fill="#ef4b3f"/>';
-      var boot = '<g class="boot-spiegel" opacity=".22" transform="scale(1,-0.75)">' + schip.replace(/ class="[^"]*"/g, '') + '</g>' +
-        '<g class="boot-zog" fill="none" stroke="#ffffff" stroke-linecap="round">' +
-        '<path style="--i:0" d="M-44 1 q8 -3 16 0" stroke-width="2.4"/><path style="--i:1" d="M30 1 q8 -3 16 0" stroke-width="2.4"/>' +
-        '<path style="--i:2" d="M-60 4 q9 -3 18 0" stroke-width="1.8"/><path style="--i:3" d="M44 4 q9 -3 18 0" stroke-width="1.8"/>' +
-        '<path style="--i:4" d="M-76 7 q10 -3 20 0" stroke-width="1.4"/><path style="--i:5" d="M58 7 q10 -3 20 0" stroke-width="1.4"/></g>' +
+      // Zeilboot die door de opening op ons af vaart: vooraanzicht (boeg naar de kijker), waterlijn op y = 0.
+      // Zeilen bollen op door wind van links; V-vormig kielzog achter de boot, boeggolf, schuim en zachte weerspiegeling.
+      var schip = '<path d="M-21 -13 H21 Q20 -3 0 1 Q-20 -3 -21 -13 Z" fill="#ffffff"/>' +
+        '<path d="M-20.6 -10 H20.6 Q20.2 -7.6 19.4 -6.6 H-19.4 Q-20.2 -7.6 -20.6 -10 Z" fill="#ef4b3f"/>' +
+        '<path d="M-14 -2.4 Q0 2 14 -2.4 Q8 0.6 0 1 Q-8 0.6 -14 -2.4 Z" fill="#2f5f8f"/>' +
+        '<path d="M0 -13 V0.8" stroke="#d3d9e3" stroke-width="1.2"/>' +                                                  // boeg
+        '<rect x="-21.5" y="-14.5" width="43" height="2" rx="1" fill="#c9ced8"/>' +                                    // reling
+        '<rect x="-10" y="-22" width="20" height="8" rx="2" fill="#f4f1ea"/><path d="M-8 -20 H8 V-17 H-8 Z" fill="#7fc8f0"/><path d="M-11 -22 H11 L9 -24 H-9 Z" fill="#c9ced8"/>' +
+        '<line x1="0" y1="-22" x2="0" y2="-90" stroke="#4a5163" stroke-width="2.2"/>' +
+        '<path d="M1.5 -86 Q26 -58 16 -25 H1.5 Z" fill="#ffffff"/><path d="M1.5 -86 Q26 -58 16 -25" fill="none" stroke="#d3d9e3" stroke-width="1.3"/>' +   // grootzeil
+        '<path d="M5 -66 Q13 -52 12 -38" fill="none" stroke="#e6ebf2" stroke-width="1"/>' +
+        '<path d="M-1.5 -82 Q-22 -50 -3 -15 H-1.5 Z" fill="#ff9f1c"/><path d="M-1.5 -82 Q-22 -50 -3 -15" fill="none" stroke="#e07f00" stroke-width="1"/>' +       // fok
+        '<path class="boot-wimpel" d="M0 -90 l11 3 l-11 3 z" fill="#ef4b3f"/>';
+      var boot = '<g class="boot-zog" fill="none" stroke="#ffffff" stroke-linecap="round">' +                            // kielzog: V achter de boot (naar de horizon)
+        '<path d="M-17 -3 L-64 -15" stroke-width="2.2" opacity=".8"/><path d="M17 -3 L64 -15" stroke-width="2.2" opacity=".8"/>' +
+        '<path style="--i:0" d="M-30 -7 q5 -2 10 0" stroke-width="1.6"/><path style="--i:1" d="M20 -7 q5 -2 10 0" stroke-width="1.6"/>' +
+        '<path style="--i:2" d="M-48 -12 q5 -2 10 0" stroke-width="1.3"/><path style="--i:3" d="M38 -12 q5 -2 10 0" stroke-width="1.3"/></g>' +
+        '<g class="boot-spiegel" opacity=".22" transform="scale(1,-0.75)">' + schip.replace(/ class="[^"]*"/g, '') + '</g>' +
         schip +
-        '<g class="boot-schuim" fill="#ffffff"><ellipse cx="-30" cy="0" rx="9" ry="2.6"/><ellipse cx="0" cy="0.6" rx="26" ry="1.8"/><ellipse cx="30" cy="0" rx="9" ry="2.6"/></g>';
+        '<g class="boot-schuim" fill="#ffffff"><path d="M-24 -1 Q-12 4 0 2 Q12 4 24 -1 Q14 5 0 4.6 Q-14 5 -24 -1 Z"/>' +       // boeggolf
+        '<ellipse cx="-24" cy="-0.5" rx="5" ry="2"/><ellipse cx="24" cy="-0.5" rx="5" ry="2"/></g>';
       s.boot = '<g class="b-boot b-boot-achter">' + boot + '</g>';
       s.bootVoor = '<g class="b-boot b-boot-voor">' + boot + '</g>';
       function vast(x0, x1) { return '<rect x="' + x0 + '" y="' + dek + '" width="' + (x1 - x0) + '" height="4" fill="' + GRIJS + '"/><rect x="' + x0 + '" y="' + (dek + 4) + '" width="' + (x1 - x0) + '" height="8" fill="#d3d8e0"/>'; }
