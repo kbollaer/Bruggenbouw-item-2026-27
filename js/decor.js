@@ -288,10 +288,19 @@
           '<rect x="' + (px - 10) + '" y="70" width="20" height="6" fill="#ff8a80"/><rect x="' + (px - 10) + '" y="130" width="20" height="6" fill="#ff8a80"/>' +
           '<rect x="' + (px - 24) + '" y="240" width="48" height="10" rx="3" fill="#8a94a6"/>', px, 248);
       });
+      // Stalen verstijvingsligger (vakwerk met stijlen en diagonalen) onder een betonnen rijvloer: open, je ziet de lucht erdoor
       function vakwerkband(x0, x1) {
-        var z = '';
-        for (var x = x0; x < x1; x += 14) z += 'M' + x + ' ' + (dek + 4) + ' L' + (x + 7) + ' ' + (dek + 15) + ' L' + (x + 14) + ' ' + (dek + 4);
-        return dekband(x0, x1, dek, '#f2b84b', 11) + '<path d="' + z + '" fill="none" stroke="#c98f1e" stroke-width="1.4"/>';
+        var o = dek + 7, u = dek + 21, stijl = '', diag = '';
+        for (var x = x0, i = 0; x < x1; x += 12, i++) {
+          stijl += 'M' + x + ' ' + o + ' V' + u + ' ';
+          diag += i % 2 ? 'M' + x + ' ' + o + ' L' + (x + 12) + ' ' + u + ' ' : 'M' + x + ' ' + u + ' L' + (x + 12) + ' ' + o + ' ';
+        }
+        return '<rect x="' + x0 + '" y="' + dek + '" width="' + (x1 - x0) + '" height="4" fill="' + GRIJS + '"/>' +
+          '<rect x="' + x0 + '" y="' + (dek + 4) + '" width="' + (x1 - x0) + '" height="3" fill="#c9ced8"/>' +
+          '<path d="' + diag + '" fill="none" stroke="#8a94a6" stroke-width="1.3"/>' +
+          '<path d="' + stijl + '" fill="none" stroke="#6b7487" stroke-width="1.5"/>' +
+          '<rect x="' + x0 + '" y="' + o + '" width="' + (x1 - x0) + '" height="2" fill="#5d6678"/>' +
+          '<rect x="' + x0 + '" y="' + (u - 1) + '" width="' + (x1 - x0) + '" height="2.4" fill="#4a5163"/>';
       }
       s.dek_ = grp('b-dek b-dek-l', vakwerkband(0, 400) + leuning(0, 400, dek), 190, dek) + grp('b-dek b-dek-r', vakwerkband(400, 800) + leuning(400, 800, dek), 610, dek);
       return s;
