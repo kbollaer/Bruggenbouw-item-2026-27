@@ -344,14 +344,6 @@
     else if (u < 12) r.push(kies(['Goeiemorgen! ☀️', 'Goeiemorgen! Koffie al op? ☕', 'Goeiemorgen, bruggenbouwer!']));
     else if (u < 18) r.push(kies(['Goeiemiddag!', 'Goeiemiddag, bruggenbouwer!', 'Goeiemiddag! Klaar om te bouwen?']));
     else r.push(kies(['Goeienavond! 🌙', 'Goeienavond, bruggenbouwer!', 'Goeienavond! Nog even oefenen?']));
-    // aftelling naar het examen (enkel als C.examenDatum ingevuld is)
-    if (C.examenDatum) {
-      var ex = new Date(C.examenDatum + 'T00:00:00'), vandaag = new Date(nu.getFullYear(), nu.getMonth(), nu.getDate());
-      var dagen = Math.round((ex - vandaag) / 86400000);
-      if (dagen === 0) r.push('Vandaag examen: veel succes! 🍀');
-      else if (dagen === 1) r.push('Morgen examen! Nog één keer oefenen?');
-      else if (dagen > 1 && dagen <= (C.examenAftellen || 60)) r.push('Nog ' + dagen + ' dagen tot het examen');
-    }
     return r;
   }
   // Hemel achter alles (sterren en maan 's nachts, een lage zon bij zonsopgang en -ondergang), sneeuwvlokken en confetti
@@ -387,7 +379,7 @@
     var b = el('div', { class: 'begroeting', role: 'status' }, regels.map(function (r) { return el('span', { text: r }); }));
     b.style.setProperty('--pos', ((i + 0.5) / figs.length * 100).toFixed(1) + '%');
     ploeg.appendChild(b);
-    setTimeout(function () { b.classList.add('weg'); setTimeout(function () { b.remove(); }, 600); }, (C.begroetingDuur || 7) * 1000);
+    setTimeout(function () { b.classList.add('weg'); setTimeout(function () { b.remove(); }, 600); }, (C.begroetingDuur || 5) * 1000);
   }
 
   // Startscherm: tik op een figuurtje en het toont een willekeurige emotie, met een uitdrukking, iets visueels en een geluidje
