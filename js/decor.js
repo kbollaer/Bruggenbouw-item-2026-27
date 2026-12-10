@@ -166,6 +166,15 @@
   }
   var EMOTIES = ['verliefd', 'boos', 'verdrietig', 'slaperig', 'duizelig', 'lach', 'verrast', 'juich', 'bang'];
 
+  // Feesthoedje (oudejaar en nieuwjaar), bovenop het hoofd van een figuurtje (viewBox 0 0 60 80)
+  var HOED_Y = { balk: 14, bout: 14, pyloon: 6, kegel: 7, beton: 14, kabel: 15 };
+  function feesthoed(naam) {
+    var y = HOED_Y[naam] != null ? HOED_Y[naam] : 6;
+    return '<g class="feesthoed"><path d="M21 ' + y + ' L30 ' + (y - 20) + ' L39 ' + y + ' Z" fill="#ff4f7b"/>' +
+      '<path d="M24.5 ' + (y - 7) + ' L35.5 ' + (y - 7) + ' M27.3 ' + (y - 14) + ' L32.7 ' + (y - 14) + '" stroke="#ffd23f" stroke-width="2.4"/>' +
+      '<circle cx="30" cy="' + (y - 21) + '" r="3" fill="#ffd23f"/><path d="M20 ' + y + ' H40" stroke="#c93a63" stroke-width="2" stroke-linecap="round"/></g>';
+  }
+
   /* ---------- Reddende engel met harp ---------- */
   function engel() {
     return maak('<svg class="engel" xmlns="' + NS + '" viewBox="0 0 120 150" aria-hidden="true">' +
@@ -256,8 +265,11 @@
   function lijn(a, b, kleur, w) { return '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="' + kleur + '" stroke-width="' + w + '" stroke-linecap="round"/>'; }
 
   // Straatlantaarn op het dek (cartoon: paal, arm en lichtgevende kop)
+  var LICHTEN = null;   // [x, y, soort] van alles wat 's avonds en 's nachts brandt; gevuld tijdens brug()
+  function licht(x, y, soort) { if (LICHTEN) LICHTEN.push([x, y, soort]); }
   function lantaarn(x, dek, kant) {
     var k = kant || 1;
+    licht(x + 7 * k, dek - 25, 'lamp');
     return '<path d="M' + x + ' ' + (dek - 7) + ' V' + (dek - 24) + ' q0 -3 ' + (3 * k) + ' -3 h' + (4 * k) + '" fill="none" stroke="#5d6678" stroke-width="1.6" stroke-linecap="round"/>' +
       '<ellipse cx="' + (x + 7 * k) + '" cy="' + (dek - 26.2) + '" rx="3.4" ry="1.6" fill="#5d6678"/><ellipse cx="' + (x + 7 * k) + '" cy="' + (dek - 25) + '" rx="2.6" ry="1.1" fill="#fff3b0"/>';
   }
@@ -289,7 +301,7 @@
           '<path d="M' + px + ' 238 V' + spits + ' H' + (px + 1.6) + ' L' + (px + 6) + ' ' + top + ' L' + (px + 8) + ' ' + (dek + 12) + ' L' + (px + 11) + ' 238 Z" fill="#d3d9e3"/>' +
           '<rect x="' + (px - 5.5) + '" y="' + (top + 2) + '" width="11" height="44" rx="2" fill="#c3cad6"/>' +                       // verankeringszone van de tuien
           '<rect x="' + (px - 18) + '" y="' + (dek + 6) + '" width="36" height="6" rx="1" fill="#b3bbc7"/>' +
-          '<circle class="decor-baken" cx="' + px + '" cy="' + (spits - 2) + '" r="2.6" fill="#ef4b3f"/><circle class="decor-baken" cx="' + px + '" cy="' + (top + 20) + '" r="1.8" fill="#ef4b3f"/>' + sokkel(px, 50), px, 246);
+          (licht(px, spits - 2, 'baken'), '') + '<circle class="decor-baken" cx="' + px + '" cy="' + (spits - 2) + '" r="2.6" fill="#ef4b3f"/><circle class="decor-baken" cx="' + px + '" cy="' + (top + 20) + '" r="1.8" fill="#ef4b3f"/>' + sokkel(px, 50), px, 246);
       });
       s.steun += pijler(117, dek + 12, 16) + pijler(683, dek + 12, 16) + pijler(172, dek + 12, 10) + pijler(628, dek + 12, 10);
       function dekdeel(x0, x1) {
@@ -331,6 +343,7 @@
           '<rect x="' + (px - 9) + '" y="' + (dek - 30) + '" width="18" height="3" fill="' + DONKER + '"/><rect x="' + (px - 8) + '" y="' + (dek - 60) + '" width="16" height="3" fill="' + DONKER + '"/>' +
           '<rect x="' + (px - 7) + '" y="72" width="14" height="5" rx="2" fill="' + DONKER + '"/>' +                                   // zadel
           '<circle class="decor-baken" cx="' + px + '" cy="69" r="2.6" fill="#ef4b3f"/>' + sokkel(px, 52);
+        licht(px, 69, 'baken');
         s.steun += grp('b-toren b-toren-' + (k ? 'r' : 'l'), z, px, 248);
       });
       // verankeringsblokken bovenop de landhoofden: daar verdwijnen de hoofdkabels in de grond
@@ -483,6 +496,7 @@
       });
       // bedieningstoren (links) en machinehuis (rechts): staan vóór het dek op een console die uit de basculepijler steekt
       var D = '#9c5640', B = '#b5654a';
+      licht(292, dek - 61.5, 'raam'); licht(501, dek - 13, 'raam-klein'); licht(292, dek - 98, 'baken');
       var toren = '<path d="M272 ' + (dek + 12) + ' H312 V' + (dek + 17) + ' H300 L292 ' + (dek + 30) + ' H286 L282 ' + (dek + 17) + ' H272 Z" fill="#8a94a6"/>' +
         '<rect x="278" y="' + (dek - 52) + '" width="28" height="64" fill="' + B + '"/><rect x="292" y="' + (dek - 52) + '" width="14" height="64" fill="' + D + '"/>' +
         '<g fill="#e9d7c9">' + [0, 1, 2, 3, 4, 5].map(function (r) { return '<rect x="278" y="' + (dek - 46 + r * 10) + '" width="28" height="1"/>'; }).join('') + '</g>' +
@@ -552,13 +566,20 @@
   function brug(type, opties) {
     opties = opties || {};
     if (!TYPES[type]) type = 'tui';
-    var b = TYPES[type](), dek = b.dek, s = [];
+    LICHTEN = [];
+    var b = TYPES[type](), dek = b.dek, s = [], lichten = LICHTEN;
+    LICHTEN = null;
+    var startscherm = !opties.instort && !opties.uitsnede;
     // Zonder eigen uitsnede (startscherm): kader rond de hele brug, zodat pylonen en torens ook op een smalle gsm volledig in beeld staan;
     // op een breed scherm komt er gewoon meer landschap naast.
     var kader = KADERS[type] || [0, 800];
     var vb = opties.uitsnede || (kader[0] + ' 30 ' + (kader[1] - kader[0]) + ' 270');
     s.push('<svg class="decor-brug brug-' + type + (opties.instort ? ' instort' : '') + '" xmlns="' + NS + '" viewBox="' + vb + '" preserveAspectRatio="' + (opties.passend || 'xMidYMax meet') + '" style="--dek:' + (dek + 1) + 'px" aria-hidden="true">');
     s.push(landschap());
+    // sneeuw op de heuvelkammen (december, startscherm), achter de brug
+    if (opties.sneeuw && !opties.instort && !opties.uitsnede) s.push('<g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M-700 200 Q-500 170 -300 196 T0 206" stroke-width="6"/><path d="M0 206 Q100 160 200 196 T420 186 T620 194 T800 176" stroke-width="6"/><path d="M800 176 Q1000 160 1200 192 T1500 200" stroke-width="6"/>' +
+      '<path d="M-700 222 H1500" stroke-width="2" opacity=".7"/></g>');
     // weerspiegeling: direct na het water getekend, zodat pijlers, sokkels, oevers en het dek ze afdekken (enkel zichtbaar op het water)
     if (!opties.instort) s.push('<g class="b-spiegel" opacity=".16" clip-path="url(#water-' + type + ')" transform="matrix(1 0 0 -1 0 466)">' + (b.achter + b.steun + b.dek_).replace(/class="[^"]*"/g, '') + '</g>' +
       '<clipPath id="water-' + type + '"><rect x="-700" y="0" width="2200" height="232"/></clipPath>');
@@ -580,6 +601,23 @@
       s.push('<g class="decor-rijbaan decor-heen">');
       for (var c = 0; c < 5; c++) s.push('<g class="decor-auto" style="--duur:' + (10 + c * 2.3) + 's; --wacht:-' + (c * 3.3) + 's">' + auto(KLEUREN[c % KLEUREN.length], c === 3 ? 'vracht' : '') + '</g>');
       s.push('</g>');
+    }
+    if (startscherm) {
+      // Sneeuw (december): witte kammen op de heuvels en een sneeuwrandje op de leuning (niet op de kleppen van de ophaalbrug)
+      if (opties.sneeuw) {
+        var leuningSneeuw = type === 'ophaal' ? 'M-700 ' + (dek - 8) + ' H336 M464 ' + (dek - 8) + ' H1500' : 'M-700 ' + (dek - 8) + ' H1500';
+        s.push('<path class="b-sneeuw" d="' + leuningSneeuw + '" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="2.6"/>');
+      }
+      // Avond en nacht: een donkere (of warme) laag over het landschap, met de lichten die er bovenuit gloeien
+      s.push('<defs><radialGradient id="gloed-' + type + '"><stop offset="0" stop-color="#fff4b8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd76a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="rood-' + type + '"><stop offset="0" stop-color="#ff6b5b" stop-opacity=".9"/><stop offset="1" stop-color="#ff6b5b" stop-opacity="0"/></radialGradient></defs>');
+      s.push('<rect class="b-nacht" x="-700" y="-200" width="2200" height="600"/>');
+      s.push('<g class="b-lichten">' + lichten.map(function (l) {
+        if (l[2] === 'lamp') return '<circle class="b-gloed" cx="' + l[0] + '" cy="' + (l[1] + 4) + '" r="11" fill="url(#gloed-' + type + ')"/><ellipse cx="' + l[0] + '" cy="' + l[1] + '" rx="2.6" ry="1.2" fill="#fff6c8"/>';
+        if (l[2] === 'baken') return '<circle class="b-gloed decor-baken" cx="' + l[0] + '" cy="' + l[1] + '" r="7" fill="url(#rood-' + type + ')"/>';
+        if (l[2] === 'raam') return '<rect x="' + (l[0] - 14) + '" y="' + (l[1] - 4.5) + '" width="28" height="9" fill="#ffe38a"/><circle class="b-gloed" cx="' + l[0] + '" cy="' + l[1] + '" r="22" fill="url(#gloed-' + type + ')"/>';
+        return '<rect x="' + (l[0] - 4) + '" y="' + (l[1] - 3) + '" width="8" height="6" fill="#ffe38a"/><circle class="b-gloed" cx="' + l[0] + '" cy="' + l[1] + '" r="10" fill="url(#gloed-' + type + ')"/>';
+      }).join('') + '</g>');
     }
     if (opties.instort) {
       s.push('<g class="b-plons" fill="#ffffff">' + [300, 360, 420, 480, 540].map(function (x, i) {
@@ -639,5 +677,5 @@
   window.Spel = window.Spel || {};
   Spel.decor = { figuur: figuur, ploeg: PLOEG, cast: Object.keys(FIG), brug: brug, brugtypes: BRUGTYPES, balk: balk, vallend: vallend,
     vallers: Object.keys(VALLERS), podiumBrug: podiumBrug, instorting: instorting, wolk: wolk,
-    emoties: EMOTIES, engel: engel, vliegtuig: vliegtuig, vliegtuigen: Object.keys(VLIEGTUIGEN), werkman: werkman };
+    emoties: EMOTIES, engel: engel, feesthoed: feesthoed, vliegtuig: vliegtuig, vliegtuigen: Object.keys(VLIEGTUIGEN), werkman: werkman };
 })();

@@ -55,6 +55,12 @@ window.SPEL_CONFIG = {
   // Startscherm: elke vliegtuigInterval seconden een kans vliegtuigKans dat er een vliegtuigje overvliegt
   vliegtuigKans: 1 / 5,
   vliegtuigInterval: 10,
+  // Startscherm volgens de klok van het toestel: dag/nacht, begroeting en speciale dagen (sneeuw in december, feest op 31/12 en 1/1)
+  begroeting: true,
+  begroetingDuur: 7,            // seconden dat de tekstballon zichtbaar blijft
+  // Datum van het examen ('JJJJ-MM-DD'), voor de aftelling in de begroeting; null = geen aftelling
+  examenDatum: null,
+  examenAftellen: 60,           // vanaf hoeveel dagen voor het examen de aftelling verschijnt
 
   // Duur van de tussenschermen (s)
   overgangDuur: 1.5,     // scherm met de instructie vóór elk spel

@@ -313,9 +313,87 @@
       el('span', { class: 'score', text: Spel.punten(st.score) + ' pt' }));
   }
 
+  /* ---------- Tijd van de dag (klok van het toestel) ----------
+   * Spel.nu(): de huidige datum en tijd. Om te testen: ?tijd=2026-12-31T23:30 in de adresbalk.
+   * dagdeel(): 'ochtend' (zonsopgang), 'dag', 'avond' (zonsondergang) of 'nacht', volgens de zonsopgang en -ondergang in België per maand. */
+  Spel.nu = function () {
+    try {
+      var t = new URLSearchParams(location.search).get('tijd');
+      if (t) { var d = new Date(t.length <= 5 ? new Date().toISOString().slice(0, 11) + t : t); if (!isNaN(d)) return d; }
+    } catch (e) { /* gewone klok */ }
+    return new Date();
+  };
+  // zonsopgang en zonsondergang in Brussel (lokale tijd, zomeruur inbegrepen) rond het midden van elke maand
+  var ZON = [[8.67, 17.0], [8.0, 17.83], [7.0, 18.67], [7.0, 20.5], [6.08, 21.25], [5.5, 21.97], [5.83, 21.83], [6.58, 21.0], [7.42, 19.83], [8.25, 18.75], [8.08, 17.0], [8.67, 16.67]];
+  function dagdeel(nu) {
+    var z = ZON[nu.getMonth()], u = nu.getHours() + nu.getMinutes() / 60;
+    if (u < z[0] - 0.75 || u > z[1] + 1) return 'nacht';
+    if (u < z[0] + 1) return 'ochtend';
+    if (u >= z[1] - 1) return 'avond';
+    return 'dag';
+  }
+  function speciaal(nu) {
+    var m = nu.getMonth() + 1, d = nu.getDate();
+    return { sneeuw: m === 12, feest: (m === 12 && d === 31) || (m === 1 && d === 1), nieuwjaar: m === 1 && d === 1, oudejaar: m === 12 && d === 31 };
+  }
+  function begroetingTekst(nu, sp) {
+    var u = nu.getHours(), r = [];
+    if (sp.nieuwjaar) r.push('Gelukkig nieuwjaar! 🎉');
+    else if (sp.oudejaar) r.push(u >= 18 ? 'Fijne oudejaarsavond! 🎉' : 'Laatste dag van het jaar! 🎉');
+    else if (u < 5) r.push(kies(['Al ' + u + 'u \'s nachts… nog aan het blokken? 🦉', 'Het is ' + u + 'u \'s nachts! Nog één spelletje dan? 🌙', u + 'u \'s nachts? Respect voor de inzet! 🦉']));
+    else if (u < 12) r.push(kies(['Goeiemorgen! ☀️', 'Goeiemorgen! Koffie al op? ☕', 'Goeiemorgen, bruggenbouwer!']));
+    else if (u < 18) r.push(kies(['Goeiemiddag!', 'Goeiemiddag, bruggenbouwer!', 'Goeiemiddag! Klaar om te bouwen?']));
+    else r.push(kies(['Goeienavond! 🌙', 'Goeienavond, bruggenbouwer!', 'Goeienavond! Nog even oefenen?']));
+    // aftelling naar het examen (enkel als C.examenDatum ingevuld is)
+    if (C.examenDatum) {
+      var ex = new Date(C.examenDatum + 'T00:00:00'), vandaag = new Date(nu.getFullYear(), nu.getMonth(), nu.getDate());
+      var dagen = Math.round((ex - vandaag) / 86400000);
+      if (dagen === 0) r.push('Vandaag examen: veel succes! 🍀');
+      else if (dagen === 1) r.push('Morgen examen! Nog één keer oefenen?');
+      else if (dagen > 1 && dagen <= (C.examenAftellen || 60)) r.push('Nog ' + dagen + ' dagen tot het examen');
+    }
+    return r;
+  }
+  // Hemel achter alles (sterren en maan 's nachts, een lage zon bij zonsopgang en -ondergang), sneeuwvlokken en confetti
+  function tijdVanDeDag(sch, achter, lucht) {
+    var nu = Spel.nu(), deel = dagdeel(nu), sp = speciaal(nu);
+    sch.classList.add('tijd-' + deel);
+    if (sp.sneeuw) sch.classList.add('seizoen-sneeuw');
+    if (sp.feest) sch.classList.add('feest');
+    var hemel = el('div', { class: 'start-hemel', 'aria-hidden': 'true' });
+    if (deel === 'nacht') {
+      for (var i = 0; i < 46; i++) hemel.appendChild(el('i', { class: 'ster', style: 'left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 62).toFixed(1) + '%;--g:' + (1 + Math.random() * 2).toFixed(1) + 'px;--w:' + (-Math.random() * 3).toFixed(2) + 's' }));
+      hemel.appendChild(el('i', { class: 'maan' }));
+    } else if (deel === 'ochtend' || deel === 'avond') {
+      hemel.appendChild(el('i', { class: 'zon zon-' + deel }));
+    }
+    sch.insertBefore(hemel, sch.firstChild);
+    if (sp.sneeuw || sp.feest) {
+      var vlokken = el('div', { class: 'start-vlokken', 'aria-hidden': 'true' });
+      var n = sp.feest ? 40 : 36, kleuren = ['#ff4f7b', '#ffd23f', '#3fbf5a', '#2f80ed', '#a259ff', '#ff7a1a'];
+      for (var j = 0; j < n; j++) {
+        var conf = sp.feest && j % 2 === 0;
+        vlokken.appendChild(el('i', { class: conf ? 'confetti' : 'vlok', style: 'left:' + (Math.random() * 100).toFixed(1) + '%;--g:' + (conf ? 6 : 3 + Math.random() * 4).toFixed(1) + 'px;--d:' + (6 + Math.random() * 8).toFixed(1) + 's;--w:' + (-Math.random() * 14).toFixed(1) + 's;--x:' + ((Math.random() - 0.5) * 60).toFixed(0) + 'px' + (conf ? ';background:' + kleuren[j % kleuren.length] : '') }));
+      }
+      sch.insertBefore(vlokken, lucht.nextSibling);
+    }
+    return { nu: nu, deel: deel, sp: sp };
+  }
+  // Begroeting: tekstballon boven een figuurtje, verschijnt even en verdwijnt dan weer
+  function begroet(ploeg, nu, sp) {
+    if (!ploeg || C.begroeting === false) return;
+    var regels = begroetingTekst(nu, sp);
+    var figs = ploeg.querySelectorAll(".fig"), i = Math.min(figs.length - 1, Math.floor(figs.length / 2) - 1 + Math.floor(Math.random() * 2));
+    var b = el('div', { class: 'begroeting', role: 'status' }, regels.map(function (r) { return el('span', { text: r }); }));
+    b.style.setProperty('--pos', ((i + 0.5) / figs.length * 100).toFixed(1) + '%');
+    ploeg.appendChild(b);
+    setTimeout(function () { b.classList.add('weg'); setTimeout(function () { b.remove(); }, 600); }, (C.begroetingDuur || 7) * 1000);
+  }
+
   // Startscherm: tik op een figuurtje en het toont een willekeurige emotie, met een uitdrukking, iets visueels en een geluidje
   function emotieFiguur(n, i, emotie) {
     var f = Spel.decor.figuur(n, emotie || (i === 2 ? 'juich' : 'blij'), { klasse: emotie ? 'fig-emotie' : '' });
+    if (speciaal(Spel.nu()).feest && Spel.decor.feesthoed) (f.querySelector('.fig-hupje') || f).insertAdjacentHTML('beforeend', Spel.decor.feesthoed(n));
     f.style.setProperty('--i', i);
     f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0');
     f.setAttribute('aria-label', 'Tik op ' + n);
@@ -357,6 +435,7 @@
     var duur = (soort === 'lijnvliegtuig' || soort === 'zakenjet' ? 9 : 13) + Math.random() * 4;
     var v = el('div', { class: 'vlieger vlieger-' + soort });
     v.appendChild(Spel.decor.vliegtuig(soort));
+    v.appendChild(el('i', { class: 'navlicht' }));
     v.style.width = w + 'px';
     lucht.appendChild(v);
     var t0 = performance.now(), laatstePluim = 0;
@@ -458,11 +537,13 @@
       var types = Object.keys(Spel.decor.brugtypes).filter(function (t) { return t !== st.vorigeBrug; });
       var type = types[Math.floor(Math.random() * types.length)];
       st.vorigeBrug = type;
-      var achter = el('div', { class: 'start-achtergrond' }, Spel.decor.brug(type, { autos: true }),
+      var achter = el('div', { class: 'start-achtergrond' }, Spel.decor.brug(type, { autos: true, sneeuw: speciaal(Spel.nu()).sneeuw }),
         el('span', { class: 'brugtype-label', text: Spel.decor.brugtypes[type] }));
       var sch = app.querySelector('.scherm-start');
       sch.insertBefore(achter, sch.firstChild);
-      vliegtuigen(sch, achter);
+      var lucht = vliegtuigen(sch, achter);
+      var tijd = tijdVanDeDag(sch, achter, lucht);
+      setTimeout(function () { if (ploeg && ploeg.isConnected) begroet(ploeg, tijd.nu, tijd.sp); }, 700);
       // wolken drijven traag door de lucht, achter het menu (bovenaan en boven de brug, niet achter de knoppen)
       var wolken = el('div', { class: 'start-wolken' });
       sch.insertBefore(wolken, sch.firstChild);
