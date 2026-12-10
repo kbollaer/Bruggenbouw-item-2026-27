@@ -503,18 +503,22 @@
           [0, 8, 16].map(function (o) { return '<rect x="' + (x + (b[1] > 0 ? 5 + o : -25 + o)) + '" y="' + (dek - 10) + '" width="4" height="2.6" fill="#ef4b3f"/>'; }).join('');
       });
       // Zeilboot die door de opening op ons af vaart: vooraanzicht (boeg naar de kijker), waterlijn op y = 0.
-      // Zeilen bollen op door wind van links; V-vormig kielzog achter de boot, boeggolf, schuim en zachte weerspiegeling.
+      // Zeilen gestreken (varen op de motor door de brug); V-vormig kielzog achter de boot, boeggolf, schuim en zachte weerspiegeling.
       var schip = '<path d="M-21 -13 H21 Q20 -3 0 1 Q-20 -3 -21 -13 Z" fill="#ffffff"/>' +
         '<path d="M-20.6 -10 H20.6 Q20.2 -7.6 19.4 -6.6 H-19.4 Q-20.2 -7.6 -20.6 -10 Z" fill="#ef4b3f"/>' +
         '<path d="M-14 -2.4 Q0 2 14 -2.4 Q8 0.6 0 1 Q-8 0.6 -14 -2.4 Z" fill="#2f5f8f"/>' +
         '<path d="M0 -13 V0.8" stroke="#d3d9e3" stroke-width="1.2"/>' +                                                  // boeg
         '<rect x="-21.5" y="-14.5" width="43" height="2" rx="1" fill="#c9ced8"/>' +                                    // reling
         '<rect x="-10" y="-22" width="20" height="8" rx="2" fill="#f4f1ea"/><path d="M-8 -20 H8 V-17 H-8 Z" fill="#7fc8f0"/><path d="M-11 -22 H11 L9 -24 H-9 Z" fill="#c9ced8"/>' +
-        '<line x1="0" y1="-22" x2="0" y2="-90" stroke="#4a5163" stroke-width="2.2"/>' +
-        '<path d="M1.5 -86 Q26 -58 16 -25 H1.5 Z" fill="#ffffff"/><path d="M1.5 -86 Q26 -58 16 -25" fill="none" stroke="#d3d9e3" stroke-width="1.3"/>' +   // grootzeil
-        '<path d="M5 -66 Q13 -52 12 -38" fill="none" stroke="#e6ebf2" stroke-width="1"/>' +
-        '<path d="M-1.5 -82 Q-22 -50 -3 -15 H-1.5 Z" fill="#ff9f1c"/><path d="M-1.5 -82 Q-22 -50 -3 -15" fill="none" stroke="#e07f00" stroke-width="1"/>' +       // fok
-        '<path class="boot-wimpel" d="M0 -90 l11 3 l-11 3 z" fill="#ef4b3f"/>';
+        // gesloten zeilen: zoals echte zeilboten door een ophaalbrug varen (op de motor): want, zalingen, opgerolde fok en grootzeil onder een huik op de giek
+        '<path d="M-19 -14 L-13 -62 M19 -14 L13 -62 M-19 -14 L0 -90 M19 -14 L0 -90" stroke="#9aa3b2" stroke-width=".8" fill="none"/>' +      // want
+        '<line x1="0" y1="-22" x2="0" y2="-90" stroke="#4a5163" stroke-width="2.4"/>' +
+        '<line x1="-13" y1="-62" x2="13" y2="-62" stroke="#4a5163" stroke-width="1.6"/>' +                                                     // zalingen
+        '<path d="M-2.4 -84 Q-4.2 -50 -3 -16 H-0.6 Q-1.4 -50 -0.8 -84 Z" fill="#ffffff"/>' +                                                  // opgerolde fok
+        '<path d="M-3.9 -76 l3 -2 M-4.1 -66 l3 -2 M-4.2 -56 l3 -2 M-4.2 -46 l3 -2 M-4 -36 l3 -2 M-3.7 -26 l3 -2" stroke="#ff9f1c" stroke-width="1.4"/>' +
+        '<path d="M-7 -30 Q0 -34 7 -30 Q8 -24 0 -23 Q-8 -24 -7 -30 Z" fill="#2f5f8f"/><path d="M-6 -27.5 H6" stroke="#244c73" stroke-width="1"/>' +   // grootzeil onder de huik
+        '<circle cx="0" cy="-48" r="1.6" fill="#ffffff"/><circle cx="0" cy="-92" r="1.6" fill="#ef4b3f" class="decor-baken"/>' +                  // stoom- en toplicht
+        '<path class="boot-wimpel" d="M0 -88 l11 3 l-11 3 z" fill="#ef4b3f"/>';
       var boot = '<g class="boot-zog" fill="none" stroke="#ffffff" stroke-linecap="round">' +                            // kielzog: V achter de boot (naar de horizon)
         '<path d="M-17 -3 L-64 -15" stroke-width="2.2" opacity=".8"/><path d="M17 -3 L64 -15" stroke-width="2.2" opacity=".8"/>' +
         '<path style="--i:0" d="M-30 -7 q5 -2 10 0" stroke-width="1.6"/><path style="--i:1" d="M20 -7 q5 -2 10 0" stroke-width="1.6"/>' +
