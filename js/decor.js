@@ -285,12 +285,11 @@
         }
         s.achter += grp('b-kabel b-kabel-' + (k ? 'r' : 'l'), kab);
         s.steun += grp('b-pyloon b-pyloon-' + (k ? 'r' : 'l'),
-          sokkel(px, 50) +
           '<path d="M' + (px - 11) + ' 238 L' + (px - 8) + ' ' + (dek + 12) + ' L' + (px - 6) + ' ' + top + ' L' + (px - 1.6) + ' ' + spits + ' H' + (px + 1.6) + ' L' + (px + 6) + ' ' + top + ' L' + (px + 8) + ' ' + (dek + 12) + ' L' + (px + 11) + ' 238 Z" fill="#f2f4f8"/>' +
           '<path d="M' + px + ' 238 V' + spits + ' H' + (px + 1.6) + ' L' + (px + 6) + ' ' + top + ' L' + (px + 8) + ' ' + (dek + 12) + ' L' + (px + 11) + ' 238 Z" fill="#d3d9e3"/>' +
           '<rect x="' + (px - 5.5) + '" y="' + (top + 2) + '" width="11" height="44" rx="2" fill="#c3cad6"/>' +                       // verankeringszone van de tuien
           '<rect x="' + (px - 18) + '" y="' + (dek + 6) + '" width="36" height="6" rx="1" fill="#b3bbc7"/>' +
-          '<circle class="decor-baken" cx="' + px + '" cy="' + (spits - 2) + '" r="2.6" fill="#ef4b3f"/><circle class="decor-baken" cx="' + px + '" cy="' + (top + 20) + '" r="1.8" fill="#ef4b3f"/>', px, 246);
+          '<circle class="decor-baken" cx="' + px + '" cy="' + (spits - 2) + '" r="2.6" fill="#ef4b3f"/><circle class="decor-baken" cx="' + px + '" cy="' + (top + 20) + '" r="1.8" fill="#ef4b3f"/>' + sokkel(px, 50), px, 246);
       });
       s.steun += pijler(117, dek + 12, 16) + pijler(683, dek + 12, 16) + pijler(172, dek + 12, 10) + pijler(628, dek + 12, 10);
       function dekdeel(x0, x1) {
@@ -322,7 +321,7 @@
         '<path d="' + pad + '" fill="none" stroke="' + ROOD + '" stroke-width="4.5"/><path d="' + pad + '" fill="none" stroke="#ff8a6e" stroke-width="1.2" transform="translate(0,-1.2)"/>';
       s.achter = grp('b-kabel', kab);
       [245, 555].forEach(function (px, k) {
-        var trap = [[250, dek + 26, 22], [dek + 26, dek - 22, 18], [dek - 22, 96, 15], [96, 76, 12]], z = sokkel(px, 52);
+        var trap = [[237, dek + 26, 22], [dek + 26, dek - 22, 18], [dek - 22, 96, 15], [96, 76, 12]], z = '';
         trap.forEach(function (t) {
           z += '<rect x="' + (px - t[2] / 2) + '" y="' + t[1] + '" width="' + t[2] + '" height="' + (t[0] - t[1]) + '" fill="' + ROOD + '"/>' +
             '<rect x="' + px + '" y="' + t[1] + '" width="' + (t[2] / 2) + '" height="' + (t[0] - t[1]) + '" fill="' + SCHADUW + '"/>' +
@@ -331,7 +330,7 @@
         z += '<path d="M' + (px - 4) + ' ' + (dek - 4) + ' V98 M' + (px - 7) + ' ' + (dek - 4) + ' V' + (dek - 24) + '" stroke="#ff8a6e" stroke-width="1" opacity=".8"/>' +   // art-deco-groeven
           '<rect x="' + (px - 9) + '" y="' + (dek - 30) + '" width="18" height="3" fill="' + DONKER + '"/><rect x="' + (px - 8) + '" y="' + (dek - 60) + '" width="16" height="3" fill="' + DONKER + '"/>' +
           '<rect x="' + (px - 7) + '" y="72" width="14" height="5" rx="2" fill="' + DONKER + '"/>' +                                   // zadel
-          '<circle class="decor-baken" cx="' + px + '" cy="69" r="2.6" fill="#ef4b3f"/>';
+          '<circle class="decor-baken" cx="' + px + '" cy="69" r="2.6" fill="#ef4b3f"/>' + sokkel(px, 52);
         s.steun += grp('b-toren b-toren-' + (k ? 'r' : 'l'), z, px, 248);
       });
       // verankeringsblokken bovenop de landhoofden: daar verdwijnen de hoofdkabels in de grond
@@ -536,6 +535,9 @@
     var vb = opties.uitsnede || (kader[0] + ' 30 ' + (kader[1] - kader[0]) + ' 270');
     s.push('<svg class="decor-brug brug-' + type + (opties.instort ? ' instort' : '') + '" xmlns="' + NS + '" viewBox="' + vb + '" preserveAspectRatio="' + (opties.passend || 'xMidYMax meet') + '" style="--dek:' + (dek + 1) + 'px" aria-hidden="true">');
     s.push(landschap());
+    // weerspiegeling: direct na het water getekend, zodat pijlers, sokkels, oevers en het dek ze afdekken (enkel zichtbaar op het water)
+    if (!opties.instort) s.push('<g class="b-spiegel" opacity=".16" clip-path="url(#water-' + type + ')" transform="matrix(1 0 0 -1 0 466)">' + (b.achter + b.steun + b.dek_).replace(/class="[^"]*"/g, '') + '</g>' +
+      '<clipPath id="water-' + type + '"><rect x="-700" y="0" width="2200" height="232"/></clipPath>');
     s.push(aanloop(dek));
     if (!b.geenOevers) s.push(oevers(dek));
     s.push(b.achter);
@@ -548,8 +550,6 @@
     if (b.boot && opties.autos) s.push(b.boot);
     s.push(b.steun);
     s.push(b.dek_);
-    if (!opties.instort) s.push('<g class="b-spiegel" opacity=".16" clip-path="url(#water-' + type + ')" transform="matrix(1 0 0 -1 0 466)">' + (b.achter + b.steun + b.dek_).replace(/class="[^"]*"/g, '') + '</g>' +
-      '<clipPath id="water-' + type + '"><rect x="-700" y="0" width="2200" height="232"/></clipPath>');
     if (b.bootVoor && opties.autos) s.push(b.bootVoor);
     s.push('<rect class="b-dekmarker" x="390" y="' + dek + '" width="20" height="1" fill="none"/>');
     if (autos) {
