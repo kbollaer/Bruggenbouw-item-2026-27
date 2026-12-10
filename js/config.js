@@ -51,7 +51,7 @@ window.SPEL_CONFIG = {
   reeksBonus: 10,
   maxReeksBonus: 100,
   // Kans dat bij een fout antwoord een reddende engel het leven terug geeft
-  engelKans: 1 / 40,
+  engelKans: 1 / 20,
   // Startscherm: elke vliegtuigInterval seconden een kans vliegtuigKans dat er een vliegtuigje overvliegt
   vliegtuigKans: 1 / 5,
   vliegtuigInterval: 10,
