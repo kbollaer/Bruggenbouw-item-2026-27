@@ -54,7 +54,7 @@ window.SPEL_CONFIG = {
   engelKans: 1 / 40,
   // Startscherm: elke vliegtuigInterval seconden een kans vliegtuigKans dat er een vliegtuigje overvliegt
   vliegtuigKans: 1 / 5,
-  vliegtuigInterval: 20,
+  vliegtuigInterval: 10,
 
   // Duur van de tussenschermen (s)
   overgangDuur: 1.5,     // scherm met de instructie vóór elk spel

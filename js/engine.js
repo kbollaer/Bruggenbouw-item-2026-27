@@ -336,7 +336,7 @@
     return f;
   }
 
-  // Startscherm: om de C.vliegtuigInterval seconden een kans C.vliegtuigKans dat er een klein vliegtuigje overvliegt,
+  // Startscherm: om de C.vliegtuigInterval seconden (standaard 10) een kans C.vliegtuigKans dat er een klein vliegtuigje overvliegt,
   // achter de tekst maar voor de brug, met een witte rookpluim die vervaagt
   function vliegtuigen(sch, achter) {
     var lucht = el('div', { class: 'start-lucht', 'aria-hidden': 'true' });
