@@ -273,9 +273,13 @@
     return '<path d="M' + x + ' ' + (dek - 7) + ' V' + (dek - 24) + ' q0 -3 ' + (3 * k) + ' -3 h' + (4 * k) + '" fill="none" stroke="#5d6678" stroke-width="1.6" stroke-linecap="round"/>' +
       '<ellipse cx="' + (x + 7 * k) + '" cy="' + (dek - 26.2) + '" rx="3.4" ry="1.6" fill="#5d6678"/><ellipse cx="' + (x + 7 * k) + '" cy="' + (dek - 25) + '" rx="2.6" ry="1.1" fill="#fff3b0"/>';
   }
+  // Lantaarns op een vast raster (om de LAMP_STAP, ook op de aanloopwegen), zodat ze over de hele weg gelijk verdeeld staan
+  var LAMP_STAP = 80;
   function lantaarns(x0, x1, dek, stap, behalve) {
-    var z = '';
-    for (var x = x0; x <= x1; x += stap) if (!behalve || behalve.every(function (b) { return Math.abs(x - b) > 14; })) z += lantaarn(x, dek, (Math.round(x / stap) % 2) ? 1 : -1);
+    var z = '', k0 = Math.ceil((x0 - 40) / LAMP_STAP);
+    for (var k = k0, x = 40 + k * LAMP_STAP; x <= x1; k++, x += LAMP_STAP) {
+      if (!behalve || behalve.every(function (b) { return Math.abs(x - b) > 20; })) z += lantaarn(x, dek, k % 2 ? 1 : -1);
+    }
     return z;
   }
   // Funderingsblok met stootrand in het water
@@ -453,7 +457,7 @@
       var grenzen = [0, 160, 320, 480, 640, 800];
       for (var i = 0; i < 5; i++) {
         var a = grenzen[i], b = grenzen[i + 1];
-        s.dek_ += grp('b-ligger b-ligger-' + i, dekband(a + 1, b - 1, dek, '#c9d0db', 12) + '<rect x="' + (a + 1) + '" y="' + (dek + 13) + '" width="' + (b - a - 2) + '" height="3" fill="#9aa3b2"/>' + leuning(a, b, dek) + lantaarn(a + 80, dek, i % 2 ? 1 : -1),
+        s.dek_ += grp('b-ligger b-ligger-' + i, dekband(a + 1, b - 1, dek, '#c9d0db', 12) + '<rect x="' + (a + 1) + '" y="' + (dek + 13) + '" width="' + (b - a - 2) + '" height="3" fill="#9aa3b2"/>' + leuning(a, b, dek) + lantaarns(a + 1, b - 1, dek),
           i < 2 ? a : (i > 2 ? b : a), dek);
       }
       return s;
@@ -567,7 +571,9 @@
     opties = opties || {};
     if (!TYPES[type]) type = 'tui';
     LICHTEN = [];
-    var b = TYPES[type](), dek = b.dek, s = [], lichten = LICHTEN;
+    var b = TYPES[type](), dek = b.dek, s = [];
+    var aanloopLampen = leuning(-700, 0, dek) + leuning(800, 1500, dek) + lantaarns(-700, -1, dek) + lantaarns(801, 1500, dek);
+    var lichten = LICHTEN;
     LICHTEN = null;
     var startscherm = !opties.instort && !opties.uitsnede;
     // Zonder eigen uitsnede (startscherm): kader rond de hele brug, zodat pylonen en torens ook op een smalle gsm volledig in beeld staan;
@@ -584,6 +590,7 @@
     if (!opties.instort) s.push('<g class="b-spiegel" opacity=".16" clip-path="url(#water-' + type + ')" transform="matrix(1 0 0 -1 0 466)">' + (b.achter + b.steun + b.dek_).replace(/class="[^"]*"/g, '') + '</g>' +
       '<clipPath id="water-' + type + '"><rect x="-700" y="0" width="2200" height="232"/></clipPath>');
     s.push(aanloop(dek));
+    s.push(aanloopLampen);
     if (!b.geenOevers) s.push(oevers(dek));
     s.push(b.achter);
     var autos = opties.autos && !b.geenAutos;
